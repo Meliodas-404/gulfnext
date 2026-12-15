@@ -43,7 +43,7 @@ export function CookieBanner() {
           </div>
           <p className="text-sm leading-[22px] text-muted">
             We use necessary cookies to run this site. With your consent we also use analytics to improve it.{" "}
-            <Link href="/legal" className="text-accent underline-offset-2 hover:underline">Cookie policy</Link>
+            <Link href="/legal" className="text-accent underline underline-offset-2">Cookie policy</Link>
           </p>
 
           {prefs && (

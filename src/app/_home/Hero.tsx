@@ -17,7 +17,7 @@ export function Hero() {
     <section aria-labelledby="hero-title" className="relative flex min-h-[100svh] p-2 md:p-3">
       <div className="relative flex w-full min-w-0 flex-col justify-between gap-16 overflow-hidden rounded-sm px-5 pt-32 pb-10 md:px-10 md:pt-[150px] md:pb-14 lg:px-16">
         <div className="absolute inset-0 -z-0 overflow-hidden">
-          <Image src="/img/home-hero-chevron.webp" alt="" fill priority sizes="100vw" data-parallax="0.15" className="scale-110 object-cover" />
+          <Image src="/img/home-hero-chevron.webp" alt="" fill priority quality={60} sizes="100vw" data-parallax="0.15" className="scale-110 object-cover" />
           <div className="absolute inset-0 bg-[linear-gradient(90deg,#05070deb_0%,#05070d8c_45%,#05070d00_75%)] max-md:bg-[#05070d99]" />
         </div>
         <svg viewBox="0 0 800 876" aria-hidden className="pointer-events-none absolute top-0 left-[44%] hidden h-full w-auto lg:block">

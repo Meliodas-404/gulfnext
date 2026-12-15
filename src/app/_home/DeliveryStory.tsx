@@ -83,7 +83,7 @@ export function DeliveryStory() {
               <Eyebrow>How we deliver</Eyebrow>
               <h2 id="story-title" className="font-display text-[clamp(44px,5.4vw,80px)] leading-[1] font-medium tracking-[-0.03em] text-fg">
                 {steps.map((s, i) => (
-                  <span key={s.n} className={clsx("transition-colors duration-500", i === active ? "text-fg" : i < active ? "text-accent" : "text-line-strong")}>
+                  <span key={s.n} className={clsx("transition-colors duration-500", i === active ? "text-fg" : i < active ? "text-accent" : "text-subtle")}>
                     {s.word}{" "}
                   </span>
                 ))}
@@ -91,7 +91,7 @@ export function DeliveryStory() {
             </div>
             <ol className="flex flex-col">
               {steps.map((s, i) => (
-                <li key={s.n} className={clsx("flex gap-6 border-t border-line py-6 transition-opacity duration-500", i === active ? "opacity-100" : "opacity-35")}>
+                <li key={s.n} className={clsx("flex gap-6 border-t border-line py-6 transition-opacity duration-500", i === active ? "opacity-100" : "opacity-70")}>
                   <span className="font-mono text-sm text-accent">{s.n}</span>
                   <div className="flex flex-1 flex-col gap-2">
                     <h3 className="font-display text-xl font-bold text-fg">{s.title}</h3>

@@ -48,7 +48,7 @@ export function SmoothScroll() {
       });
 
       // Section headings: lines rise from behind a mask (Musemind style, our type scale).
-      gsap.utils.toArray<HTMLElement>(".h2, main h1:not(#hero-title)").forEach((el) => {
+      gsap.utils.toArray<HTMLElement>(".h2:not([data-words]), main h1:not(#hero-title)").forEach((el) => {
         SplitText.create(el, {
           type: "lines", mask: "lines", autoSplit: true, linesClass: "split-line",
           onSplit: (self) => gsap.from(self.lines, {
