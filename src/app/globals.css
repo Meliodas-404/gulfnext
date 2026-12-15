@@ -1,26 +1,160 @@
 @import "tailwindcss";
 
+/* ───────── Design tokens (mirrors the Paper design system) ───────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #05070d;
+  --surface: #0a0f1a;
+  --surface-2: #111827;
+  --line: #1e293b;
+  --line-strong: #2a3446;
+  --text: #ffffff;
+  --text-muted: #94a3b8;
+  --text-subtle: #8190a5; /* 5.9:1 on --bg (WCAG AA) */
+  --body: #cbd5e1;
+  --ink: #05070d;
+  --accent: #45b1e5;      /* accent TEXT colour: 8.2:1 on dark */
+  --primary: #45b1e5;     /* accent FILL colour (buttons, bars) */
+  --primary-strong: #0b5fb8;
+  --navy: #061a3a;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --glass: rgba(5, 7, 13, 0.72);
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f3f7fb;
+  --surface-2: #e8eef5;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --text: #05070d;
+  --text-muted: #475569;
+  --text-subtle: #5b6b80; /* 5.6:1 on white */
+  --body: #334155;
+  --ink: #05070d;
+  --accent: #0a5aad;      /* 6.6:1 on white, sky blue would fail */
+  --navy: #eaf3fb;
+  --glass: rgba(255, 255, 255, 0.8);
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--text);
+  --color-muted: var(--text-muted);
+  --color-subtle: var(--text-subtle);
+  --color-body: var(--body);
+  --color-ink: var(--ink);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --color-primary-strong: var(--primary-strong);
+  --color-navy: var(--navy);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+
+  --font-display: var(--font-montserrat), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-arabic: var(--font-plex-arabic), system-ui, sans-serif;
+
+  --radius-sm: 2px;
+  --radius-DEFAULT: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ───────── Base ───────── */
+html {
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
-
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  overflow-x: hidden;
+}
+::selection { background: var(--primary); color: var(--ink); }
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ───────── Layout helpers ───────── */
+.container-x {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+@media (min-width: 768px) { .container-x { padding-inline: 40px; } }
+@media (min-width: 1280px) { .container-x { padding-inline: 76px; } }
+
+.section-y { padding-block: 96px; }
+@media (min-width: 1024px) { .section-y { padding-block: 160px; } }
+
+/* Type scale, identical to Paper: H1 92/92, H2 56/60 on desktop, fluid below */
+.h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(44px, 6.4vw, 92px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(34px, 3.9vw, 56px);
+  line-height: 1.07;
+  letter-spacing: -0.045em;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Skip link (keyboard users) */
+.skip-link { position: absolute; left: 16px; top: -60px; z-index: 200; padding: 12px 16px; background: var(--primary); color: var(--ink); font-weight: 600; border-radius: 2px; transition: top .2s; }
+.skip-link:focus { top: 16px; }
+
+/* Minimum touch target 44px (WCAG 2.5.5) on coarse pointers */
+@media (pointer: coarse) { a, button { min-height: 44px; } }
+.lead { font-size: clamp(17px, 1.35vw, 19px); line-height: 1.6; }
+
+/* Reveal defaults (GSAP takes over when JS runs) */
+.js [data-reveal] { opacity: 0; transform: translateY(28px); }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] { opacity: 1 !important; transform: none !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Marquee */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 40s linear infinite; width: max-content; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* Focus */
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+
+/* Glow wordmark (footer) follows the pointer via --mx / --my */
+.glow-word {
+  color: transparent;
+  background-image: radial-gradient(circle at var(--mx, 38%) var(--my, 55%), #8fd4f5 0%, #45b1e5 6%, rgba(69,177,229,0.35) 14%, #101827 28%, #0c1220 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+:root[data-theme="light"] .glow-word {
+  background-image: radial-gradient(circle at var(--mx, 38%) var(--my, 55%), #0b5fb8 0%, #45b1e5 8%, rgba(69,177,229,0.35) 16%, #dbe5ef 30%, #e8eef5 100%);
 }

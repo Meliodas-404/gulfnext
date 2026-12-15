@@ -1,0 +1,20 @@
+import type { MetadataRoute } from "next";
+import { site } from "@/lib/site";
+
+export const routes = [
+  "/", "/services", "/industries", "/about", "/contact", "/partners",
+  "/platforms/joya", "/platforms/business-brain", "/platforms/beto",
+  "/case-studies", "/case-studies/ai-dispatch-routing-uae",
+  "/insights", "/insights/arabic-ai-2027",
+  "/careers", "/careers/senior-ai-engineer-arabic-nlp", "/legal", "/ar",
+];
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const now = new Date();
+  return routes.map((r) => ({
+    url: `${site.url}${r}`,
+    lastModified: now,
+    changeFrequency: r.startsWith("/insights") ? "weekly" : "monthly",
+    priority: r === "/" ? 1 : r.split("/").length > 2 ? 0.6 : 0.8,
+  }));
+}

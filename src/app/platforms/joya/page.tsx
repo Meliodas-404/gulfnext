@@ -1,0 +1,170 @@
+import Image from "next/image";
+import { Languages, Globe, Mic, Eye, ListOrdered, ShoppingBag, BookOpen, RefreshCw, Settings, type LucideIcon } from "lucide-react";
+import clsx from "clsx";
+import { pageMeta } from "@/lib/seo";
+import { site } from "@/lib/site";
+import { JsonLd } from "@/components/JsonLd";
+import { Eyebrow, SectionHead } from "@/components/ui";
+import { JoyaHero } from "./_components/JoyaHero";
+import { KioskUseCases } from "./_components/KioskUseCases";
+import { ConversationChat, Faq, DemoForm } from "./_components/JoyaInteractive";
+
+const path = "/platforms/joya";
+export const metadata = pageMeta({
+  title: "Joya AI Receptionist for the GCC",
+  description: "Joya is a bilingual Arabic and English AI receptionist that greets visitors, answers from your knowledge and manages your queue, 24/7.",
+  path,
+});
+
+const tech = ["CONVERSATIONAL AI", "ARABIC SPEECH RECOGNITION", "VOICE SYNTHESIS", "COMPUTER VISION", "ENTERPRISE KNOWLEDGE", "LIVE WEB INTELLIGENCE"];
+
+const features: { icon: LucideIcon; title: string; desc: string; hl?: boolean }[] = [
+  { icon: Languages, title: "Bilingual communication", desc: "Fluent in Arabic and English. She replies in whichever language each visitor uses." },
+  { icon: Globe, title: "Live web intelligence", desc: "When a question goes beyond your content, she searches the web for current information." },
+  { icon: Mic, title: "AI voice technology", desc: "Natural, friendly speech, with a live face that moves as she talks." },
+  { icon: Eye, title: "Visitor detection", desc: "Her camera notices people approaching, so she greets them before they say a word." },
+  { icon: ListOrdered, title: "AI queue manager", desc: "Issues tokens for the right counter, quotes the wait time, and calls visitors in Arabic and English.", hl: true },
+  { icon: ShoppingBag, title: "Product recommendations", desc: "Listens to what a visitor wants and suggests the products or services that fit." },
+  { icon: BookOpen, title: "Organisation knowledge", desc: "Answers come from your own knowledge base, so every visitor hears the same accurate information." },
+  { icon: RefreshCw, title: "Adaptive learning", desc: "Useful answers she finds can be saved, so the next visitor gets them instantly." },
+  { icon: Settings, title: "Fully configurable", desc: "Choose her voice, languages, uniform, camera settings and knowledge to suit your brand." },
+];
+
+const deploy = [
+  { n: "01", img: "/img/joya-deploy-kiosk.webp", title: "Floor kiosk", desc: "Camera, mic, touch and token printer" },
+  { n: "02", img: "/img/joya-deploy-screen.webp", title: "Reception screen", desc: "Works with the displays you already have" },
+  { n: "03", img: "/img/joya-deploy-phone.webp", title: "Website & WhatsApp", desc: "The same Joya, available 24/7 online" },
+];
+
+const faqs = [
+  { q: "Does Joya understand Gulf Arabic dialects?", a: "Yes. Joya is tuned for Emirati, Saudi and wider Gulf Arabic as well as Modern Standard Arabic and English, and she replies in the visitor's language." },
+  { q: "Where is visitor data stored?", a: "In the UAE or KSA, on our in region cloud or on your own servers. Data handling follows UAE and KSA PDPL." },
+  { q: "Can Joya wear our brand uniform?", a: "Yes. Her uniform, colours, voice and greeting are all set to match your brand." },
+  { q: "What hardware do we need?", a: "Our floor kiosk includes camera, mic, touch screen and token printer. Joya also runs on reception screens you already own and on your website." },
+  { q: "How long does it take to go live?", a: "Most teams go live in a few weeks, once we load your knowledge and set up the kiosk." },
+];
+
+const useCases = ["Hotel concierge", "Banking queue", "Hospital check in", "Mall wayfinding", "Government services", "Expo & tradeshow"];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Joya",
+    applicationCategory: "BusinessApplication", operatingSystem: "Kiosk, Web",
+    description: "Bilingual Arabic and English AI receptionist and digital human for front desks in the GCC.",
+    url: `${site.url}${path}`, image: `${site.url}/img/logo-joya.webp`, inLanguage: ["ar", "en"],
+    publisher: { "@type": "Organization", name: site.name, url: site.url },
+  },
+  {
+    "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+      { "@type": "ListItem", position: 2, name: "Platforms", item: `${site.url}/platforms` },
+      { "@type": "ListItem", position: 3, name: "Joya", item: `${site.url}${path}` },
+    ],
+  },
+  {
+    "@context": "https://schema.org", "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+];
+
+export default function JoyaPage() {
+  return (
+    <>
+      <JsonLd data={jsonLd} />
+      <JoyaHero />
+
+      {/* Tech marquee */}
+      <div className="marquee overflow-hidden border-b border-line py-[30px]" aria-label="Joya technology">
+        <ul className="marquee-track flex items-center gap-8">
+          {[...tech, ...tech, ...tech, ...tech].map((t, i) => (
+            <li key={i} aria-hidden={i >= tech.length} className="flex items-center gap-8 font-mono text-xs tracking-[0.16em] whitespace-nowrap text-muted">
+              {t}<span aria-hidden className="text-lg text-primary">›</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Features */}
+      <section aria-labelledby="joya-features" className="section-y">
+        <div className="container-x flex flex-col gap-16">
+          <SectionHead eyebrow="INTELLIGENT FEATURES" title={<span id="joya-features">Built for reception.</span>} aside="Understands each visitor and gives the right answer." />
+          <ul className="grid border-t border-l border-line sm:grid-cols-2 lg:grid-cols-3">
+            {features.map((f) => (
+              <li key={f.title} data-reveal className={clsx("group flex flex-col gap-4 border-r border-b border-line p-7 transition-colors md:p-9", f.hl ? "bg-primary-strong" : "hover:bg-surface")}>
+                <f.icon aria-hidden strokeWidth={1.6} className={clsx("size-[26px] transition-transform duration-300 group-hover:-translate-y-0.5", f.hl ? "text-white" : "text-primary")} />
+                <h3 className={clsx("font-display text-xl leading-6 font-bold", f.hl ? "text-white" : "text-fg")}>{f.title}</h3>
+                <p className={clsx("text-[15px] leading-6", f.hl ? "text-[#dcebfa]" : "text-muted")}>{f.desc}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <KioskUseCases />
+
+      {/* Conversation */}
+      <section id="conversation" aria-labelledby="joya-conv" className="section-y border-y border-line bg-surface">
+        <div className="container-x flex flex-col items-center gap-12 lg:flex-row lg:gap-16">
+          <div data-reveal className="flex flex-1 flex-col gap-6">
+            <Eyebrow>ARABIC + ENGLISH, NATURALLY</Eyebrow>
+            <h2 id="joya-conv" className="h2 text-fg">Arabic. English. Both.</h2>
+            <p className="max-w-[520px] text-[17px] leading-7 text-muted">Joya follows your visitors in either language.</p>
+          </div>
+          <ConversationChat />
+        </div>
+      </section>
+
+      {/* Deploy anywhere */}
+      <section aria-labelledby="joya-deploy" className="section-y">
+        <div className="container-x flex flex-col gap-12">
+          <div data-reveal className="flex flex-col gap-5">
+            <Eyebrow>WHERE JOYA WORKS</Eyebrow>
+            <h2 id="joya-deploy" className="h2 text-fg">Kiosk, screen or website.</h2>
+          </div>
+          <ul className="grid gap-4 md:grid-cols-3">
+            {deploy.map((d) => (
+              <li key={d.n} data-reveal className="group relative flex h-[380px] flex-col justify-end gap-2 overflow-hidden rounded-sm p-7 lg:h-[440px]">
+                <Image src={d.img} alt={`Joya on a ${d.title.toLowerCase()}`} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,7,13,0)_45%,rgba(5,7,13,0.92)_100%)]" />
+                <span className="relative font-mono text-[11px] tracking-[0.14em] text-primary">{d.n}</span>
+                <h3 className="relative font-display text-2xl leading-[30px] font-bold text-white">{d.title}</h3>
+                <p className="relative text-sm leading-[18px] text-white/70">{d.desc}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section aria-labelledby="joya-faq" className="pb-24 lg:pb-40">
+        <div className="container-x flex flex-col gap-10 lg:flex-row lg:gap-20">
+          <div data-reveal className="flex flex-col gap-5 lg:w-[440px] lg:shrink-0">
+            <Eyebrow>FAQ</Eyebrow>
+            <h2 id="joya-faq" className="h2 text-fg">Common questions.</h2>
+          </div>
+          <Faq items={faqs} />
+        </div>
+      </section>
+
+      {/* Demo form CTA (brand gradient, white text in both themes) */}
+      <section aria-labelledby="joya-cta" className="bg-[linear-gradient(160deg,#0b5fb8_0%,#061a3a_70%)] pt-24 pb-16 lg:pt-40">
+        <div className="container-x flex flex-col gap-12 lg:flex-row lg:gap-20">
+          <div data-reveal className="flex flex-1 flex-col gap-7">
+            <span className="font-mono text-xs tracking-[0.16em] text-[#a9d8f2]">[ SEE JOYA LIVE ]</span>
+            <h2 id="joya-cta" className="h2 text-white">Talk to her yourself.</h2>
+            <ol className="flex flex-col gap-4">
+              {["Leave your details", "We call you within one working day", "Ask her anything, out loud or with a tap"].map((s, i) => (
+                <li key={s} className="flex items-center gap-3.5">
+                  <span className="font-mono text-[13px] text-[#45b1e5]">0{i + 1}</span>
+                  <span className="text-base text-[#dcebfa]">{s}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <DemoForm useCases={useCases} />
+        </div>
+      </section>
+    </>
+  );
+}
