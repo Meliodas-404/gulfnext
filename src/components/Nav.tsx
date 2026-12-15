@@ -43,7 +43,15 @@ function ThemeToggle({ className }: { className?: string }) {
   );
 }
 
+const features = [
+  { key: "Joya", href: "/platforms/joya", img: "/img/joya-hero-airport.webp", alt: "Joya digital human greeting travellers at an airport", tag: "MEET JOYA", title: "A front desk that speaks Arabic and English", cta: "Meet Joya" },
+  { key: "Business Brain", href: "/platforms/business-brain", img: "/img/bb-shot-ask.webp", alt: "Business Brain Ask the Brain screen", tag: "NEW IN BUSINESS BRAIN", title: "Ask the Brain anything, in Arabic", cta: "See it work" },
+  { key: "Beto", href: "/platforms/beto", img: "/img/beto-run-dc.webp", alt: "Beto private AI running in a data centre", tag: "BETO PRIVATE CLOUD", title: "Your own AI, on your own servers", cta: "Explore Beto" },
+];
+
 function MegaMenu({ onClose }: { onClose: () => void }) {
+  const [active, setActive] = useState(1);
+  const f = features[active];
   return (
     <motion.div
       initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
@@ -56,6 +64,8 @@ function MegaMenu({ onClose }: { onClose: () => void }) {
           <span className="px-3 py-2 font-mono text-[11px] tracking-[0.14em] text-subtle">OUR PLATFORMS</span>
           {platforms.map((p) => (
             <Link key={p.name} href={p.href} onClick={onClose}
+              onMouseEnter={() => setActive(Math.max(0, features.findIndex((x) => x.key === p.name)))}
+              onFocus={() => setActive(Math.max(0, features.findIndex((x) => x.key === p.name)))}
               className="group flex gap-3.5 rounded-sm p-3 transition-colors hover:bg-primary/[0.08]">
               <Image src={p.logo} alt="" width={40} height={40} className="size-10 shrink-0 rounded-sm" />
               <span className="flex flex-col gap-1">
@@ -71,16 +81,23 @@ function MegaMenu({ onClose }: { onClose: () => void }) {
             <Link key={s} href="/industries" onClick={onClose} className="py-2 text-sm text-body transition-colors hover:text-accent">{s}</Link>
           ))}
         </div>
-        <Link href="/platforms/business-brain" onClick={onClose}
+        <Link href={f.href} onClick={onClose}
           className="group hidden w-[260px] flex-col justify-between gap-3 bg-navy p-5 lg:flex">
           <span className="relative h-[140px] w-full overflow-hidden rounded-sm border border-line">
-            <Image src="/img/bb-shot-ask.webp" alt="Business Brain Ask the Brain screen" fill sizes="220px" className="object-cover object-top transition-transform duration-500 group-hover:scale-105" />
+            <AnimatePresence initial={false}>
+              <motion.span key={f.key} className="absolute inset-0"
+                initial={{ opacity: 0, scale: 1.06 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
+                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}>
+                <Image src={f.img} alt={f.alt} fill sizes="220px" className="object-cover object-top transition-transform duration-500 group-hover:scale-105" />
+              </motion.span>
+            </AnimatePresence>
           </span>
-          <span className="flex flex-col gap-1.5">
-            <span className="font-mono text-[11px] tracking-[0.14em] text-accent">NEW IN BUSINESS BRAIN</span>
-            <span className="font-display text-[17px] font-bold leading-[22px] text-fg">Ask the Brain anything, in Arabic</span>
-            <span className="text-[13px] font-semibold text-accent">See it work →</span>
-          </span>
+          <motion.span key={f.key} className="flex flex-col gap-1.5"
+            initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
+            <span className="font-mono text-[11px] tracking-[0.14em] text-accent">{f.tag}</span>
+            <span className="font-display text-[17px] font-medium leading-[22px] text-fg">{f.title}</span>
+            <span className="text-[13px] font-semibold text-accent">{f.cta} →</span>
+          </motion.span>
         </Link>
       </div>
     </motion.div>

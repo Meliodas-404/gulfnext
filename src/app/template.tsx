@@ -1,5 +1,6 @@
 "use client";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 
 const CHEV = "M0 0 L0 33 L53 67 L0 101 L0 134 L90 76 Q100 67 90 58 Z";
@@ -24,10 +25,17 @@ function pageLabel(path: string) {
  * ink panel → chevron traces and fills with a light sweep → "GulfNext" rises letter by letter,
  * "Digital" slides in → accent line with the page name → chevron shaped wipe off → page settles in.
  */
+// The preloader covers the first load; the logo transition only plays on client navigations.
+let firstLoad = true;
+
 export default function Template({ children }: { children: React.ReactNode }) {
   const reduce = useReducedMotion();
   const path = usePathname();
-  if (reduce) return <>{children}</>;
+  const [skip] = useState(() => {
+    if (typeof window === "undefined") return true; // server render always matches the client's first load
+    const s = firstLoad; firstLoad = false; return s;
+  });
+  if (reduce || skip) return <>{children}</>;
 
   const word = "GulfNext".split("");
 

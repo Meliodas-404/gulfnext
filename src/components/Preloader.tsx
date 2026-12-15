@@ -29,7 +29,7 @@ const rows = [
 ];
 
 /**
- * Loading sequence (once per session, about 2.5s), after the "signal, not noise" reference:
+ * Loading sequence (every full page load, about 2.5s), after the "signal, not noise" reference:
  * staggered gradient columns slide through like a signal → they snap to horizontal bands →
  * the noise clears and the white GulfNext lockup holds centre → columns lift away to reveal the page.
  */
@@ -39,9 +39,8 @@ export function Preloader() {
   const [n, setN] = useState(0);
 
   useEffect(() => {
-    let seen = false;
-    try { seen = sessionStorage.getItem("gn-loaded") === "1"; } catch {}
-    if (seen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setShow(false); return; }
+    // Plays on every full page load (any route), same as the landing page.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setShow(false); return; }
     window.__lenis?.stop();
     document.documentElement.style.overflow = "hidden";
 
@@ -60,7 +59,6 @@ export function Preloader() {
       setShow(false);
       document.documentElement.style.overflow = "";
       window.__lenis?.start();
-      try { sessionStorage.setItem("gn-loaded", "1"); } catch {}
     }, TOTAL + 200);
     return () => { cancelAnimationFrame(raf); [t1, t2, t3].forEach(clearTimeout); document.documentElement.style.overflow = ""; };
   }, []);
