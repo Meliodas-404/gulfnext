@@ -7,7 +7,7 @@ import { Preloader } from "@/components/Preloader";
 import { CookieBanner } from "@/components/CookieBanner";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { JsonLd } from "@/components/JsonLd";
-import { orgJsonLd } from "@/lib/seo";
+import { orgJsonLd, websiteJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 const montserrat = Montserrat({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-montserrat", display: "swap" });
@@ -24,8 +24,8 @@ export const metadata: Metadata = {
   authors: [{ name: site.name }],
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
   alternates: { canonical: "/", languages: { "en-AE": "/", "ar-AE": "/ar", "x-default": "/" } },
-  openGraph: { type: "website", siteName: site.name, locale: "en_AE", url: "/", images: [{ url: "/og.jpg", width: 1200, height: 630 }] },
-  twitter: { card: "summary_large_image" },
+  openGraph: { type: "website", siteName: site.name, locale: "en_AE", url: "/", images: [{ url: "/og", width: 1200, height: 630, alt: "GulfNext Digital: Engineering what's next" }] },
+  twitter: { card: "summary_large_image", images: ["/og"] },
   icons: { icon: "/icon.svg", apple: "/apple-icon.png" },
   formatDetection: { telephone: false },
 };
@@ -46,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <JsonLd data={orgJsonLd} />
+        <JsonLd data={websiteJsonLd} />
       </head>
       <body>
         <a href="#main" className="skip-link">Skip to content</a>

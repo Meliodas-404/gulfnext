@@ -83,11 +83,24 @@ const faqLd = {
   mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 };
 
+const serviceLd = practices.map((p) => ({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: p.label.charAt(0) + p.label.slice(1).toLowerCase(),
+  description: p.body,
+  serviceType: p.items,
+  provider: { "@id": `${site.url}/#org` },
+  areaServed: ["AE", "SA", "QA", "KW", "OM", "BH"],
+  availableLanguage: ["en", "ar"],
+  url: `${site.url}/services#${p.id}`,
+}));
+
 export default function ServicesPage() {
   return (
     <>
       <JsonLd data={crumbs} />
       <JsonLd data={faqLd} />
+      {serviceLd.map((d, i) => <JsonLd key={i} data={d} />)}
 
       {/* Hero */}
       <section aria-labelledby="services-title" className="p-2 md:p-3">

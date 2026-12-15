@@ -22,7 +22,7 @@ export function Footer() {
   return (
     <footer
       className="relative overflow-hidden border-t border-line bg-bg bg-cover bg-[center_70%]"
-      style={{ backgroundImage: "linear-gradient(180deg, var(--bg) 0%, color-mix(in oklab, var(--bg) 70%, transparent) 30%, color-mix(in oklab, var(--bg) 25%, transparent) 65%, color-mix(in oklab, var(--bg) 75%, transparent) 100%), url(/img/footer-desert.webp)" }}
+      style={{ backgroundImage: "linear-gradient(180deg, var(--bg) 0%, color-mix(in oklab, var(--bg) var(--desert-top), transparent) 30%, color-mix(in oklab, var(--bg) var(--desert-mid), transparent) 65%, color-mix(in oklab, var(--bg) var(--desert-low), transparent) 100%), url(/img/footer-desert.webp)" }}
     >
       <div className="container-x flex flex-col gap-16 pt-[88px] pb-10">
         <div className="flex flex-col justify-between gap-12 lg:flex-row">

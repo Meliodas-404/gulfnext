@@ -1,6 +1,6 @@
 export const site = {
   name: "GulfNext Digital",
-  url: "https://gulfnextdigital.com",
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://gulfnext.vercel.app").replace(/\/$/, ""),
   description: "AI, software, cloud and cybersecurity for GCC enterprises. Built in Dubai and Riyadh.",
   email: "hello@gulfnextdigital.com",
   phoneUae: "+971 4 000 0000",

@@ -20,6 +20,7 @@
   --success: #22c55e;
   --danger: #ef4444;
   --glass: rgba(5, 7, 13, 0.72);
+  --desert-top: 70%; --desert-mid: 25%; --desert-low: 75%;
   color-scheme: dark;
 }
 
@@ -40,6 +41,8 @@
   --on-primary: #ffffff;
   --navy: #e9e6e1;
   --glass: rgba(242, 240, 237, 0.82);
+  /* Let the desert show through in light mode; text sits on the top fade. */
+  --desert-top: 55%; --desert-mid: 0%; --desert-low: 45%;
   color-scheme: light;
 }
 
