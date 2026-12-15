@@ -12,7 +12,6 @@ export const metadata = pageMeta({
   path: "/contact",
 });
 
-const intents: Intent[] = ["project", "partner", "demo", "careers"];
 
 const officeLd = [
   { city: "Dubai", street: "Business Bay", country: "AE", phone: site.phoneUae, days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] },
@@ -28,9 +27,9 @@ const officeLd = [
   openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: o.days, opens: "09:00", closes: "18:00" }],
 }));
 
-export default async function ContactPage({ searchParams }: { searchParams: Promise<{ intent?: string }> }) {
-  const { intent } = await searchParams;
-  const initial = intents.includes(intent as Intent) ? (intent as Intent) : "project";
+// Static page (CDN cached); ?intent= is read on the client by ContactForm.
+export default function ContactPage() {
+  const initial: Intent = "project";
   return (
     <>
       {officeLd.map((d, i) => <JsonLd key={i} data={d} />)}

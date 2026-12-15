@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState, type ReactNode, type KeyboardEvent, type FormEvent } from "react";
+import { useEffect, useRef, useState, type ReactNode, type KeyboardEvent, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import clsx from "clsx";
 import { ChevronDown, Wrench, Users, Monitor, Briefcase } from "lucide-react";
@@ -50,6 +50,10 @@ function Err({ id, msg }: { id: string; msg?: string }) {
 
 export function ContactForm({ initial, aside }: { initial: Intent; aside: ReactNode }) {
   const [intent, setIntent] = useState<Intent>(initial);
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("intent") as Intent | null;
+    if (q && q in titles) setIntent(q);
+  }, []);
   const [errors, setErrors] = useState<Errors>({});
   const [busy, setBusy] = useState(false);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
