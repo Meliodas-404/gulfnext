@@ -91,9 +91,9 @@ export function DeliveryStory() {
             </div>
             <ol className="flex flex-col">
               {steps.map((s, i) => (
-                <li key={s.n} className={clsx("flex gap-6 border-t border-line py-6 transition-opacity duration-500", i === active ? "opacity-100" : "opacity-70")}>
+                <li key={s.n} className="flex gap-6 border-t border-line py-6">
                   <span className="font-mono text-sm text-accent">{s.n}</span>
-                  <div className="flex flex-1 flex-col gap-2">
+                  <div className={clsx("flex flex-1 flex-col gap-2 transition-opacity duration-500", i === active ? "opacity-100" : "opacity-70")}>
                     <h3 className="font-display text-xl font-bold text-fg">{s.title}</h3>
                     <p className={clsx("max-w-[440px] text-[15px] leading-6 text-body transition-[max-height,opacity] duration-500", i === active ? "max-h-24 opacity-100" : "max-h-0 overflow-hidden opacity-0")}>{s.body}</p>
                     <span className="mt-2 h-px w-full bg-line">
