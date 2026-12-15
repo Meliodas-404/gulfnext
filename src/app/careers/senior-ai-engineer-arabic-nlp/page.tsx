@@ -50,7 +50,7 @@ export default function JobPage() {
           </div>
           {sections.map((s) => (
             <div key={s.n} data-reveal className="flex flex-col gap-4 border-t border-line pt-8">
-              <h2 className="font-display text-2xl font-bold leading-[30px] text-fg"><span className="mr-1 font-mono text-sm font-normal text-accent">{s.n}</span> {s.title}</h2>
+              <h2 className="font-display text-2xl font-medium leading-[30px] text-fg"><span className="mr-1 font-mono text-sm font-normal text-accent">{s.n}</span> {s.title}</h2>
               <ul className="flex flex-col gap-4">
                 {s.items.map((it) => (
                   <li key={it} className="text-[17px] leading-7 text-body"><span aria-hidden className="text-accent">› </span>{it}</li>
@@ -59,10 +59,10 @@ export default function JobPage() {
             </div>
           ))}
           <div data-reveal className="flex flex-col gap-4 border-t border-line pt-8">
-            <h2 className="font-display text-2xl font-bold leading-[30px] text-fg"><span className="mr-1 font-mono text-sm font-normal text-accent">03</span> Hiring process</h2>
+            <h2 className="font-display text-2xl font-medium leading-[30px] text-fg"><span className="mr-1 font-mono text-sm font-normal text-accent">03</span> Hiring process</h2>
             <ol className="grid grid-cols-2 gap-2 md:grid-cols-4">
               {steps.map((s, i) => (
-                <li key={s} className={i === 3 ? "rounded-sm bg-primary p-3.5 text-sm font-semibold leading-[18px] text-ink" : "rounded-sm border border-line-strong p-3.5 text-sm leading-[18px] text-fg transition-colors hover:border-primary"}>
+                <li key={s} className={i === 3 ? "rounded-sm bg-primary p-3.5 text-sm font-semibold leading-[18px] text-on-primary" : "rounded-sm border border-line-strong p-3.5 text-sm leading-[18px] text-fg transition-colors hover:border-primary"}>
                   {i + 1} · {s}
                 </li>
               ))}

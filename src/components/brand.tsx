@@ -27,6 +27,25 @@ export function Logo({ className, full = false }: { className?: string; full?: b
   );
 }
 
+/**
+ * Full GulfNext Digital lockup, as in the master logo: large chevron on the left,
+ * "GulfNext" with the G and N in Signal Sky, and "Digital" set beneath, right aligned.
+ * Use `className` to size it via font size (everything scales in em).
+ */
+export function Lockup({ className, mono = false }: { className?: string; mono?: boolean }) {
+  return (
+    <span className={clsx("inline-flex items-center gap-[0.32em] font-display leading-none font-extrabold tracking-[-0.035em]", className)} aria-label="GulfNext Digital">
+      <Chevron className="h-[1.62em] w-auto shrink-0" fill={mono ? "currentColor" : "#45B1E5"} />
+      <span className="flex flex-col items-end">
+        <span>
+          <span className={mono ? undefined : "text-[#45B1E5]"}>G</span>ulf<span className={mono ? undefined : "text-[#45B1E5]"}>N</span>ext
+        </span>
+        <span className="text-[0.52em] tracking-[-0.02em]">Digital</span>
+      </span>
+    </span>
+  );
+}
+
 /** Arabic eight point rosette built from eight chevrons. Decorative. */
 export function Rosette({ className }: { className?: string }) {
   const arms = [0, 45, 90, 135, 180, 225, 270, 315];

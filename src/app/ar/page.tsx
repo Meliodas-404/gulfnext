@@ -18,12 +18,12 @@ export default function ArabicPage() {
         <Rosette className="absolute -left-24 top-24 size-[360px] opacity-[0.09] lg:size-[560px]" />
         <div className="container-x relative flex flex-col items-start gap-8">
           <span data-reveal className="font-arabic text-sm tracking-normal text-accent">[ جلف نكست ديجيتال ]</span>
-          <h1 id="ar-title" data-reveal className="font-arabic text-[clamp(48px,7vw,104px)] font-bold leading-[1.15] text-fg">نهندس ما هو قادم</h1>
+          <h1 id="ar-title" data-reveal className="font-arabic text-[clamp(48px,7vw,104px)] font-medium leading-[1.15] text-fg">نهندس ما هو قادم</h1>
           <p data-reveal className="max-w-[640px] text-[clamp(18px,1.5vw,21px)] leading-[1.8] text-body">
             ذكاء اصطناعي وبرمجيات وسحابة وأمن سيبراني لمؤسسات الخليج، من دبي والرياض.
           </p>
           <div data-reveal className="flex flex-wrap gap-3">
-            <Link href="/contact" className="group inline-flex items-center gap-2 rounded-sm bg-primary px-[26px] py-4 text-[15px] font-semibold text-ink transition-colors hover:bg-[#6cc3ee]">
+            <Link href="/contact" className="group inline-flex items-center gap-2 rounded-sm bg-primary px-[26px] py-4 text-[15px] font-semibold text-on-primary transition-colors hover:bg-primary-strong hover:text-white">
               تواصل معنا <ArrowUpLeft aria-hidden className="size-4 transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
             <Link href="/" lang="en" dir="ltr" className="inline-flex items-center rounded-sm border border-line-strong px-[26px] py-4 font-sans text-[15px] font-semibold text-fg transition-colors hover:border-primary hover:text-accent">

@@ -120,8 +120,8 @@ export function Nav() {
         hidden && !mega && !mobile && "-translate-y-[140%]",
       )}
     >
-      <nav aria-label="Main" className="relative flex items-center gap-7 rounded-sm border border-white/12 bg-[var(--glass)] py-2 pr-2 pl-5 backdrop-blur-xl">
-        <Link href="/" aria-label="GulfNext Digital home" className="relative"><Logo /><span data-chev="logo" aria-hidden className="pointer-events-none absolute top-0 left-0 h-5 w-[14px]" /></Link>
+      <nav aria-label="Main" className="relative flex items-center gap-7 rounded-sm border border-line bg-[var(--glass)] py-2 pr-2 pl-5 shadow-[0_8px_30px_rgba(12,13,16,0.06)] backdrop-blur-xl backdrop-saturate-150">
+        <Link href="/" aria-label="GulfNext Digital home" className="relative"><Logo /></Link>
 
         <ul className="hidden items-center gap-7 lg:flex">
           {mainNav.map((item) => (

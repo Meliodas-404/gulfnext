@@ -56,7 +56,7 @@ export function ShareButtons({ path, title }: { path: string; title: string }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
               style={{ x: "-50%" }}
-              className="absolute -top-8 left-1/2 rounded-sm bg-primary px-2 py-1 font-mono text-[11px] whitespace-nowrap text-ink"
+              className="absolute -top-8 left-1/2 rounded-sm bg-primary px-2 py-1 font-mono text-[11px] whitespace-nowrap text-on-primary"
             >
               Copied
             </motion.span>

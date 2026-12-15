@@ -44,7 +44,7 @@ export function ConversationChat() {
             {...(m.ar ? { lang: "ar", dir: "rtl" } : {})}
             className={clsx(
               "max-w-[420px] rounded-sm px-4 py-3 text-[15px]",
-              m.me ? "bg-primary text-ink" : "bg-surface-2 text-fg",
+              m.me ? "bg-primary text-on-primary" : "bg-surface-2 text-fg",
               m.ar ? "font-arabic leading-[22px]" : "leading-[22px]",
             )}
           >
@@ -117,7 +117,7 @@ export function DemoForm({ useCases }: { useCases: string[] }) {
           <ChevronDown aria-hidden className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-muted" />
         </span>
       </label>
-      <button type="submit" className="group flex items-center justify-center gap-2 rounded-sm bg-primary p-4 text-[15px] font-semibold text-ink transition-colors hover:bg-[#6cc3ee]">
+      <button type="submit" className="group flex items-center justify-center gap-2 rounded-sm bg-primary p-4 text-[15px] font-semibold text-on-primary transition-colors hover:bg-primary-strong hover:text-white">
         Book my live demo
         <ArrowUpRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </button>

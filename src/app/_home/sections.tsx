@@ -60,7 +60,6 @@ export function LogoMarquee() {
 export function Manifesto() {
   return (
     <section aria-labelledby="manifesto-title" className="relative overflow-hidden">
-      <div data-chev="manifesto" aria-hidden className="pointer-events-none absolute inset-x-[30%] inset-y-[15%] hidden lg:block" />
       <Image src="/img/home-manifesto-dunes.webp" alt="" fill sizes="100vw" className="object-cover" />
       <div className="absolute inset-0 bg-[linear-gradient(180deg,var(--bg)_0%,color-mix(in_oklab,var(--bg)_70%,transparent)_40%,color-mix(in_oklab,var(--bg)_70%,transparent)_60%,var(--bg)_100%)]" />
       <div className="container-x relative flex flex-col items-center gap-8 py-28 text-center md:py-[180px]">
@@ -85,7 +84,6 @@ const services = [
 export function Services() {
   return (
     <section aria-labelledby="services-title" className="container-x section-y relative flex flex-col gap-14">
-      <div data-chev="services" aria-hidden className="pointer-events-none absolute top-[60px] right-[18%] hidden h-[200px] w-[40%] lg:block" />
       <SectionHead eyebrow="WHAT WE DO" title={<span id="services-title">Four practices. One partner.</span>} aside={<TextLink href="/services">All services</TextLink>} />
       <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {services.map((s) => (
@@ -362,7 +360,7 @@ export function TestimonialSecurity() {
       <div data-reveal className="flex min-h-[420px] flex-col justify-between gap-10 rounded-sm border border-line p-8 md:p-14 lg:h-[520px]">
         <div className="flex flex-col gap-4">
           <Eyebrow>SECURITY &amp; COMPLIANCE</Eyebrow>
-          <h2 id="sec-title" className="font-display text-[32px] leading-[38px] font-bold tracking-[-0.03em] text-fg">Secure by default.</h2>
+          <h2 id="sec-title" className="font-display text-[32px] leading-[38px] font-medium tracking-[-0.03em] text-fg">Secure by default.</h2>
         </div>
         <ul className="flex flex-col gap-3.5">
           {items.map((t) => (
@@ -435,8 +433,7 @@ export function Faq() {
 export function FinalCta() {
   return (
     <section aria-labelledby="cta-title" className="relative overflow-hidden">
-      <Image src="/img/home-cta-riyadh.webp" alt="" fill sizes="(min-width:1024px) 1px, 100vw" className="object-cover lg:hidden" />
-      <Image src="/img/home-cta-plain.webp" alt="" fill sizes="100vw" className="hidden object-cover lg:block" />
+      <Image src="/img/home-cta-riyadh.webp" alt="" fill sizes="100vw" className="object-cover" />
       <div className="absolute inset-0 bg-[linear-gradient(90deg,#05070df2_0%,#05070d8c_55%,#05070d26_100%)] max-md:bg-[#05070dcc]" />
       <div className="container-x relative grid items-center gap-10 py-24 lg:grid-cols-[1fr_auto] lg:pt-40 lg:pb-12">
         <div className="flex flex-col gap-10 lg:pb-24">
@@ -450,8 +447,7 @@ export function FinalCta() {
             </a>
           </div>
         </div>
-        {/* Dock for the scroll travelling 3D chevron (desktop only). */}
-        <div data-chev="cta" aria-hidden className="relative hidden h-[420px] w-[420px] lg:block" />
+
       </div>
     </section>
   );

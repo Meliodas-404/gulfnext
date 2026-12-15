@@ -1,8 +1,7 @@
 import { pageMeta } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { Hero } from "./_home/Hero";
-import { VelocityMarquee } from "@/components/motion/VelocityMarquee";
-import { LazyScrollChevron } from "@/components/three/LazyScrollChevron";
+import { DeliveryStory } from "./_home/DeliveryStory";
 import {
   Stats, LogoMarquee, Manifesto, Services, AiStack, Industries, Engagement, CaseStudies, Platforms,
   PartnerWithUs, Comparison, HowWeDeploy, TestimonialSecurity, PartnersOffices, Faq, FinalCta, faqs,
@@ -24,13 +23,12 @@ export default function Home() {
   return (
     <>
       <JsonLd data={faqLd} />
-      <LazyScrollChevron />
       <Hero />
       <Stats />
       <LogoMarquee />
       <Manifesto />
-      <VelocityMarquee items={["Engineering what's next", "AI", "Software", "Cloud", "Security"]} />
       <Services />
+      <DeliveryStory />
       <AiStack />
       <Industries />
       <Engagement />

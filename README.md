@@ -6,7 +6,7 @@ Marketing website for **GulfNext Digital**, a GCC technology company for AI, sof
 
 | | |
 |---|---|
-| **Version** | 1.1.0 |
+| **Version** | 1.2.0 |
 | **Stack** | Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS v4 |
 | **Motion** | Lenis · GSAP ScrollTrigger · Motion (Framer Motion) · three.js |
 | **Design source** | Paper file `Gulf Next`, page "01 · Website (all screens)" |

@@ -66,7 +66,7 @@ export function PracticeTabs() {
                   onClick={(e) => go(e, t.id)}
                   className={clsx(
                     "flex min-h-11 items-center rounded-sm px-[18px] py-3 font-sans text-sm whitespace-nowrap transition-colors duration-300",
-                    i === 0 ? "bg-primary font-semibold text-ink" : "text-[#e2e8f0] hover:bg-white/10 hover:text-white",
+                    i === 0 ? "bg-primary font-semibold text-on-primary" : "text-[#e2e8f0] hover:bg-white/10 hover:text-white",
                   )}
                 >
                   {t.n} {t.label}
@@ -81,7 +81,7 @@ export function PracticeTabs() {
       <nav
         aria-label="Practice progress"
         className={clsx(
-          "fixed top-1/2 left-5 z-30 hidden -translate-y-1/2 transition-opacity duration-500 xl:block",
+          "fixed top-1/2 left-5 z-30 hidden -translate-y-1/2 transition-opacity duration-500 min-[1720px]:block",
           inView ? "opacity-100" : "pointer-events-none opacity-0",
         )}
       >

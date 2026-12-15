@@ -34,7 +34,7 @@ export function Footer() {
               <div className="flex">
                 <input id="nl" type="email" required placeholder="Work email" autoComplete="email"
                   className="min-w-0 flex-1 rounded-l-sm border border-r-0 border-line-strong bg-surface px-3.5 py-3 text-sm text-fg placeholder:text-subtle focus:border-primary focus:outline-none" />
-                <button className="rounded-r-sm bg-primary px-[18px] text-sm font-semibold text-ink transition-colors hover:bg-[#6cc3ee]">Subscribe</button>
+                <button className="rounded-r-sm bg-primary px-[18px] text-sm font-semibold text-on-primary transition-colors hover:bg-primary-strong hover:text-white">Subscribe</button>
               </div>
             </form>
           </div>

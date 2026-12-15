@@ -32,7 +32,7 @@ export function InsightsIndex() {
                 className={clsx(
                   "inline-flex min-h-[44px] items-center rounded-sm px-4 py-2.5 text-sm whitespace-nowrap transition-colors duration-200",
                   "arabic" in c && "font-arabic",
-                  filter === c.id ? "bg-primary font-semibold text-ink" : "border border-line-strong text-fg hover:border-primary hover:text-accent",
+                  filter === c.id ? "bg-primary font-semibold text-on-primary" : "border border-line-strong text-fg hover:border-primary hover:text-accent",
                 )}
               >
                 {c.label}
@@ -65,10 +65,10 @@ export function InsightsIndex() {
               </div>
               <div className="flex flex-1 flex-col gap-[22px]">
                 <div className="flex gap-3">
-                  <span className="rounded-sm bg-primary px-[9px] py-[5px] font-mono text-[11px] tracking-[0.14em] text-ink">FEATURED GUIDE</span>
+                  <span className="rounded-sm bg-primary px-[9px] py-[5px] font-mono text-[11px] tracking-[0.14em] text-on-primary">FEATURED GUIDE</span>
                   <span className="py-[5px] font-mono text-[11px] tracking-[0.14em] text-subtle">{f.minutes} MIN READ</span>
                 </div>
-                <h2 id="featured-title" className="font-display text-[30px] leading-[36px] font-bold tracking-[-0.03em] text-fg transition-colors group-hover:text-accent md:text-[40px] md:leading-[46px]">
+                <h2 id="featured-title" className="font-display text-[30px] leading-[36px] font-medium tracking-[-0.03em] text-fg transition-colors group-hover:text-accent md:text-[40px] md:leading-[46px]">
                   {f.title}
                 </h2>
                 <p className="text-base leading-[26px] text-muted">{f.excerpt}</p>
@@ -118,7 +118,7 @@ export function InsightsIndex() {
           <span className="font-mono text-[11px] tracking-[0.14em] text-[#A9D8F2]">[ ANNUAL REPORT ]</span>
           <div className="flex flex-col gap-4">
             <span aria-hidden className="font-display text-[96px] leading-[90px] font-extrabold tracking-[-0.05em] text-white">2027</span>
-            <h2 id="report-title" className="font-display text-2xl leading-[30px] font-bold text-white">State of AI adoption in GCC enterprises</h2>
+            <h2 id="report-title" className="font-display text-2xl leading-[30px] font-medium text-white">State of AI adoption in GCC enterprises</h2>
             <p className="text-sm leading-[22px] text-[#DCEBFA]">Survey of 300 leaders across the UAE, KSA and Qatar.</p>
             <a
               href="/contact"

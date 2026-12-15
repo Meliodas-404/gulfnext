@@ -79,7 +79,7 @@ export default function BetoPage() {
               <div className="flex flex-wrap items-center gap-3" aria-label="Your files stay on your Beto">
                 <span className={`${box} border-line-strong text-fg`}>Your files</span>
                 <span aria-hidden className="font-mono text-sm text-accent">→</span>
-                <span className={`${box} border-primary bg-primary font-semibold text-ink`}>Your Beto · QSor GPUs or your servers</span>
+                <span className={`${box} border-primary bg-primary font-semibold text-on-primary`}>Your Beto · QSor GPUs or your servers</span>
               </div>
               <ul className="flex flex-col gap-3 text-[15px] text-fg">
                 <li>✓ Data stays on your infrastructure</li>
@@ -120,7 +120,7 @@ export default function BetoPage() {
           </div>
           <div data-reveal className="flex w-full flex-1 flex-col gap-4 rounded-sm border border-line-strong bg-surface p-5 md:p-7" aria-label="Knowledge hub answer in Arabic with sources">
             <div className="flex justify-end">
-              <p lang="ar" dir="rtl" className="rounded-sm bg-primary px-4 py-3 font-arabic text-base leading-6 text-ink">
+              <p lang="ar" dir="rtl" className="rounded-sm bg-primary px-4 py-3 font-arabic text-base leading-6 text-on-primary">
                 ما هي سياسة الإجازة السنوية للموظفين الجدد؟
               </p>
             </div>

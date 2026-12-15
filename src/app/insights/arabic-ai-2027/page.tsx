@@ -45,7 +45,7 @@ const related = [
 
 function SectionTitle({ n, id, children }: { n: string; id: string; children: string }) {
   return (
-    <h2 id={id} data-reveal className="font-display text-[28px] leading-[36px] font-bold tracking-[-0.02em] text-fg md:text-[34px] md:leading-[42px]">
+    <h2 id={id} data-reveal className="font-display text-[28px] leading-[36px] font-medium tracking-[-0.02em] text-fg md:text-[34px] md:leading-[42px]">
       <span className="mr-3 align-middle font-mono text-base font-normal tracking-normal text-accent">{n}</span>
       {children}
     </h2>

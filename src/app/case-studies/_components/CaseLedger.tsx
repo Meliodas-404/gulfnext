@@ -28,7 +28,7 @@ export function CaseLedger() {
                 onClick={() => setFilter(f)}
                 className={clsx(
                   chipBase,
-                  filter === f ? "bg-primary font-semibold text-ink" : "border border-line-strong text-fg hover:border-primary hover:text-accent",
+                  filter === f ? "bg-primary font-semibold text-on-primary" : "border border-line-strong text-fg hover:border-primary hover:text-accent",
                 )}
               >
                 {f}

@@ -128,13 +128,13 @@ export function ContactForm({ initial, aside }: { initial: Intent; aside: ReactN
         <div data-reveal className="rounded-sm border border-line-strong bg-surface p-6 md:p-10">
           {intent === "careers" ? (
             <div className="flex flex-col items-start gap-5">
-              <h2 className="font-display text-2xl font-bold leading-[30px] text-fg">{titles.careers}</h2>
+              <h2 className="font-display text-2xl font-medium leading-[30px] text-fg">{titles.careers}</h2>
               <p className="max-w-[460px] text-base leading-[26px] text-muted">We hire engineers and consultants in Dubai and Riyadh. See every open role and apply in minutes.</p>
               <Button href="/careers">View open roles</Button>
             </div>
           ) : (
             <form noValidate onSubmit={onSubmit} onBlur={onBlur} className="flex flex-col gap-4" aria-labelledby="form-title">
-              <h2 id="form-title" className="pb-2 font-display text-2xl font-bold leading-[30px] text-fg">{titles[intent]}</h2>
+              <h2 id="form-title" className="pb-2 font-display text-2xl font-medium leading-[30px] text-fg">{titles[intent]}</h2>
               <input type="hidden" name="intent" value={intent} />
               <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                 <div className="flex flex-col gap-2">

@@ -73,7 +73,7 @@ export function BetoHero() {
                 aria-current={on ? "step" : undefined}
                 className={clsx(
                   "rounded-sm border px-3 py-[9px] text-[13px] leading-4 transition-all duration-500",
-                  on ? "border-primary bg-primary font-semibold text-ink" : "border-white/10 bg-[#05070d]/60 text-white/60",
+                  on ? "border-primary bg-primary font-semibold text-on-primary" : "border-white/10 bg-[#05070d]/60 text-white/60",
                 )}>
                 {l}
               </li>

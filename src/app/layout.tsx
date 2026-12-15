@@ -6,7 +6,6 @@ import { Footer } from "@/components/Footer";
 import { Preloader } from "@/components/Preloader";
 import { CookieBanner } from "@/components/CookieBanner";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
-import { Cursor } from "@/components/motion/Cursor";
 import { JsonLd } from "@/components/JsonLd";
 import { orgJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -32,17 +31,17 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [{ media: "(prefers-color-scheme: dark)", color: "#05070D" }, { media: "(prefers-color-scheme: light)", color: "#FFFFFF" }],
+  themeColor: [{ color: "#F2F0ED" }],
   width: "device-width",
   initialScale: 1,
 };
 
 // Applies the saved or system theme before paint, so there is no flash.
-const themeScript = `(function(){try{var t=localStorage.getItem('gn-theme');if(!t){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}})()`;
+const themeScript = `(function(){try{var t=localStorage.getItem('gn-theme');if(!t){t='light'}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" dir="ltr" data-theme="dark" suppressHydrationWarning
+    <html lang="en" dir="ltr" data-theme="light" suppressHydrationWarning
       className={`${montserrat.variable} ${inter.variable} ${plexMono.variable} ${plexArabic.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
@@ -56,7 +55,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <CookieBanner />
-        <Cursor />
       </body>
     </html>
   );

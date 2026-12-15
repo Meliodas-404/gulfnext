@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented here. This project follows [Semantic Versioning](https://semver.org).
 
+## [1.2.0] - 2026-12-15
+
+### Changed
+- Light theme is the default: warm, minimal editorial palette with the GulfNext accent kept for detail. Dark stays in the theme switch.
+- All section headings share one weight; primary buttons are ink with a deep blue hover sweep; readable text on every filled button.
+- Floating page overlay chevron replaced by a contained, pinned "Design. Build. Run." chapter with a clear glass 3D chevron.
+- New "signal, not noise" loader with gradient signal bars and the white GulfNext lockup.
+- Page transitions use the full GulfNext Digital lockup.
+- Nav glass has a visible edge in light mode; the Services side index only shows where the gutter fits.
+
+### Removed
+- Custom cursor and velocity marquee.
+
 ## [1.1.0] - 2026-12-15
 
 ### Added

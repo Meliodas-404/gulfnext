@@ -23,7 +23,7 @@ export function IndustryModes() {
             <button key={k} role="tab" aria-selected={on} aria-controls="bb-modes" onClick={() => setActive(k)}
               className={clsx(
                 "rounded-sm px-4 py-2.5 text-sm leading-[18px] transition-colors duration-200",
-                on ? "bg-primary font-semibold text-ink" : "border border-line-strong text-fg hover:border-primary hover:text-accent",
+                on ? "bg-primary font-semibold text-on-primary" : "border border-line-strong text-fg hover:border-primary hover:text-accent",
               )}>
               {k}
             </button>

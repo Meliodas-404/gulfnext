@@ -90,7 +90,7 @@ export function LegalTabs() {
                   aria-selected={tab === id} aria-controls={`panel-${id}`} tabIndex={tab === id ? 0 : -1}
                   onClick={() => select(id)} onKeyDown={(e) => onKey(e, i)}
                   className={clsx("rounded-sm px-4 py-2.5 text-sm leading-[18px] transition-colors",
-                    tab === id ? "bg-primary font-semibold text-ink" : "text-fg hover:bg-surface")}>
+                    tab === id ? "bg-primary font-semibold text-on-primary" : "text-fg hover:bg-surface")}>
                   {docs[id].label}
                 </button>
               ))}
@@ -122,13 +122,13 @@ export function LegalTabs() {
             </div>
             {doc.sections.map((s, i) => (
               <div key={s.h} id={`${tab}-${slug(s.h)}`} className="flex scroll-mt-28 flex-col gap-7">
-                <h2 className="border-t border-line pt-6 font-display text-[26px] font-bold leading-8 text-fg">{i + 2}. {s.h}</h2>
+                <h2 className="border-t border-line pt-6 font-display text-[26px] font-medium leading-8 text-fg">{i + 2}. {s.h}</h2>
                 <p className="text-[17px] leading-[29px] text-body">{s.p}</p>
               </div>
             ))}
             {tab === "cookies" && (
               <button type="button" onClick={() => window.dispatchEvent(new Event("gn:cookies"))}
-                className="w-fit rounded-sm bg-primary px-[26px] py-4 text-[15px] font-semibold text-ink transition-colors hover:bg-[#6cc3ee]">
+                className="w-fit rounded-sm bg-primary px-[26px] py-4 text-[15px] font-semibold text-on-primary transition-colors hover:bg-primary-strong hover:text-white">
                 Manage cookie preferences
               </button>
             )}

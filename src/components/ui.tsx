@@ -8,9 +8,9 @@ type Variant = "primary" | "secondary" | "light" | "ghost" | "link";
 
 // Base colours, and the colour of the fill that sweeps in from the left on hover.
 const styles: Record<Variant, { base: string; fill: string; hoverText: string }> = {
-  primary: { base: "bg-primary text-ink", fill: "bg-white", hoverText: "group-hover:text-ink" },
-  light: { base: "bg-white text-ink", fill: "bg-primary", hoverText: "group-hover:text-ink" },
-  secondary: { base: "border border-line-strong text-fg", fill: "bg-primary", hoverText: "group-hover:text-ink" },
+  primary: { base: "bg-primary text-on-primary", fill: "bg-primary-strong", hoverText: "group-hover:text-white" },
+  light: { base: "bg-white text-ink", fill: "bg-primary-strong", hoverText: "group-hover:text-white" },
+  secondary: { base: "border border-line-strong text-fg", fill: "bg-primary-strong", hoverText: "group-hover:text-white" },
   ghost: { base: "border border-white/30 text-white", fill: "bg-white", hoverText: "group-hover:text-ink" },
   link: { base: "text-accent px-0! py-0!", fill: "", hoverText: "" },
 };
@@ -95,7 +95,7 @@ export function Chip({ children, active, className }: { children: ReactNode; act
     <span
       className={clsx(
         "inline-flex cursor-pointer items-center rounded-sm px-4 py-2.5 text-sm whitespace-nowrap transition-colors duration-200",
-        active ? "bg-primary font-semibold text-ink" : "border border-line-strong text-fg hover:border-primary hover:text-primary",
+        active ? "bg-primary font-semibold text-on-primary" : "border border-line-strong text-fg hover:border-primary hover:text-primary",
         className,
       )}
     >
