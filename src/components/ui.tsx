@@ -1,62 +1,60 @@
 "use client";
 import Link from "next/link";
 import clsx from "clsx";
-import { motion, useMotionValue, useSpring } from "motion/react";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
-import { useRef, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 type Variant = "primary" | "secondary" | "light" | "ghost" | "link";
 
-const styles: Record<Variant, string> = {
-  primary: "bg-primary text-ink hover:bg-[#6cc3ee]",
-  light: "bg-white text-ink hover:bg-[#e6f4fc]",
-  secondary: "border border-line-strong text-fg hover:border-primary hover:text-primary bg-transparent",
-  ghost: "border border-white/30 text-white hover:border-white hover:bg-white/10",
-  link: "text-accent px-0! py-0! hover:gap-3",
+// Base colours, and the colour of the fill that sweeps in from the left on hover.
+const styles: Record<Variant, { base: string; fill: string; hoverText: string }> = {
+  primary: { base: "bg-primary text-ink", fill: "bg-white", hoverText: "group-hover:text-ink" },
+  light: { base: "bg-white text-ink", fill: "bg-primary", hoverText: "group-hover:text-ink" },
+  secondary: { base: "border border-line-strong text-fg", fill: "bg-primary", hoverText: "group-hover:text-ink" },
+  ghost: { base: "border border-white/30 text-white", fill: "bg-white", hoverText: "group-hover:text-ink" },
+  link: { base: "text-accent px-0! py-0!", fill: "", hoverText: "" },
 };
 
-/** Button with a subtle magnetic pull and an arrow that nudges on hover. */
+/**
+ * Button that stays fixed in place on hover: a fill sweeps in from the left and the
+ * arrow flies out top right while a fresh one slides in from the bottom left.
+ */
 export function Button({
   href, children, variant = "primary", size = "md", icon = "up", className, onClick, type = "button",
 }: {
   href?: string; children: ReactNode; variant?: Variant; size?: "sm" | "md" | "lg";
   icon?: "up" | "right" | "none"; className?: string; onClick?: () => void; type?: "button" | "submit";
 }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 260, damping: 18 });
-  const sy = useSpring(y, { stiffness: 260, damping: 18 });
-
-  const onMove = (e: React.PointerEvent) => {
-    if (variant === "link" || e.pointerType !== "mouse") return;
-    const r = ref.current!.getBoundingClientRect();
-    x.set((e.clientX - r.left - r.width / 2) * 0.18);
-    y.set((e.clientY - r.top - r.height / 2) * 0.28);
-  };
-  const reset = () => { x.set(0); y.set(0); };
-
   const sizes = { sm: "px-4 py-2.5 text-sm", md: "px-[26px] py-4 text-[15px]", lg: "px-[30px] py-[18px] text-base" };
   const Icon = icon === "up" ? ArrowUpRight : ArrowRight;
+  const s = styles[variant];
+  const out = icon === "up" ? "group-hover:translate-x-4 group-hover:-translate-y-4" : "group-hover:translate-x-4";
+  const inn = icon === "up" ? "-translate-x-4 translate-y-4" : "-translate-x-4";
 
   const inner = (
-    <motion.span
-      ref={ref}
-      style={{ x: sx, y: sy }}
-      onPointerMove={onMove}
-      onPointerLeave={reset}
-      whileTap={{ scale: 0.97 }}
+    <span
       className={clsx(
-        "group relative inline-flex items-center justify-center gap-2 rounded-sm font-sans font-semibold whitespace-nowrap",
-        "transition-[background-color,border-color,color,gap] duration-300 ease-out",
-        sizes[size], styles[variant], className,
+        "group relative isolate inline-flex items-center justify-center gap-2 overflow-hidden rounded-sm font-sans font-semibold whitespace-nowrap",
+        "transition-colors duration-300 ease-out active:opacity-90",
+        sizes[size], s.base, className,
       )}
     >
-      <span>{children}</span>
-      {icon !== "none" && (
-        <Icon aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      {s.fill && (
+        <span aria-hidden className={clsx(
+          "absolute inset-0 -z-10 origin-left scale-x-0 transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-x-100",
+          s.fill,
+        )} />
       )}
-    </motion.span>
+      <span className={clsx("transition-colors duration-300", s.hoverText, variant === "link" && "bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] group-hover:bg-[length:100%_1px]")}>
+        {children}
+      </span>
+      {icon !== "none" && (
+        <span aria-hidden className={clsx("relative size-4 overflow-hidden transition-colors duration-300", s.hoverText)}>
+          <Icon className={clsx("absolute inset-0 size-4 transition-transform duration-300 ease-out", out)} />
+          <Icon className={clsx("absolute inset-0 size-4 transition-transform duration-300 ease-out group-hover:translate-x-0 group-hover:translate-y-0", inn)} />
+        </span>
+      )}
+    </span>
   );
 
   if (href) return <Link href={href} onClick={onClick} className="inline-flex rounded-sm">{inner}</Link>;

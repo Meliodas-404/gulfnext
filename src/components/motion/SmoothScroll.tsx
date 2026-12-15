@@ -4,8 +4,9 @@ import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, SplitText);
 
 declare global { interface Window { __lenis?: Lenis } }
 
@@ -44,6 +45,42 @@ export function SmoothScroll() {
         once: true,
         onEnter: (els) =>
           gsap.to(els, { opacity: 1, y: 0, duration: 1, ease: "expo.out", stagger: 0.08, overwrite: true }),
+      });
+
+      // Section headings: lines rise from behind a mask (Musemind style, our type scale).
+      gsap.utils.toArray<HTMLElement>(".h2, main h1:not(#hero-title)").forEach((el) => {
+        SplitText.create(el, {
+          type: "lines", mask: "lines", autoSplit: true, linesClass: "split-line",
+          onSplit: (self) => gsap.from(self.lines, {
+            yPercent: 110, duration: 1.15, ease: "expo.out", stagger: 0.1,
+            scrollTrigger: { trigger: el, start: "top 90%", once: true },
+          }),
+        });
+      });
+
+      // Photos: clip wipe from the bottom while settling from a slight zoom.
+      gsap.utils.toArray<HTMLImageElement>("main img:not([fetchpriority='high']):not([data-parallax])").forEach((img) => {
+        if (img.getBoundingClientRect().width < 160) return;
+        gsap.fromTo(img,
+          { clipPath: "inset(100% 0% 0% 0%)", scale: 1.15 },
+          { clipPath: "inset(0% 0% 0% 0%)", scale: 1, duration: 1.4, ease: "expo.out",
+            scrollTrigger: { trigger: img, start: "top 92%", once: true } });
+      });
+
+      // Velocity marquees: speed up and skew with scroll speed.
+      gsap.utils.toArray<HTMLElement>("[data-velocity]").forEach((el) => {
+        const track = el.querySelector<HTMLElement>("[data-velocity-track]");
+        if (!track) return;
+        const loop = gsap.to(track, { xPercent: -50, ease: "none", duration: 30, repeat: -1 });
+        const skew = gsap.quickTo(track, "skewX", { duration: 0.4, ease: "power3" });
+        ScrollTrigger.create({
+          trigger: el, start: "top bottom", end: "bottom top",
+          onUpdate: (s) => {
+            const v = s.getVelocity();
+            loop.timeScale(1 + Math.min(Math.abs(v) / 300, 6) * (v < 0 ? -1 : 1));
+            skew(gsap.utils.clamp(-12, 12, v / -200));
+          },
+        });
       });
 
       gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {

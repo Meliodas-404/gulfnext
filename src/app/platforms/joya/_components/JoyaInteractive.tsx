@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { Minus, Plus, ChevronDown, ArrowUpRight } from "lucide-react";
 import clsx from "clsx";
 
@@ -15,9 +15,10 @@ const msgs = [
 ];
 
 export function ConversationChat() {
+  const reduce = useReducedMotion();
   return (
     <motion.div
-      initial="hidden"
+      initial={reduce ? "show" : "hidden"}
       whileInView="show"
       viewport={{ once: true, amount: 0.4 }}
       variants={{ show: { transition: { staggerChildren: 0.7, delayChildren: 0.2 } } }}

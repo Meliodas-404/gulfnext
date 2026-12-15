@@ -2,6 +2,23 @@
 
 All notable changes to this project are documented here. This project follows [Semantic Versioning](https://semver.org).
 
+## [1.1.0] - 2026-12-15
+
+### Added
+- Scroll travelling 3D glass chevron on the homepage (desktop): shards assemble on load, it turns and refracts the statement, splits into three over the services, rejoins at the CTA and lands in the nav logo.
+- Musemind style motion in our design system: masked line reveals on headings, clip wipe image reveals, a custom cursor with labels, a scroll velocity marquee and page transitions.
+- New loading sequence: blueprint grid, eight chevrons forming the Arabic rosette, converging into the GulfNext mark with a Gulf coordinates ticker and a chevron shaped exit.
+- Services: a side practice index in the left gutter (desktop).
+- Clean skyline images for the hero and CTA on desktop.
+
+### Changed
+- Buttons stay fixed on hover: a fill sweep plus an arrow swap replace the magnetic pull.
+- The Services tab bar no longer sticks over content.
+
+### Fixed
+- Joya chat sequences show every message when reduced motion is on.
+- The cursor no longer throws on first render.
+
 ## [1.0.0] - 2026-12-15
 
 ### Added

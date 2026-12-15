@@ -17,9 +17,12 @@ export function Hero() {
     <section aria-labelledby="hero-title" className="relative flex min-h-[100svh] p-2 md:p-3">
       <div className="relative flex w-full min-w-0 flex-col justify-between gap-16 overflow-hidden rounded-sm px-5 pt-32 pb-10 md:px-10 md:pt-[150px] md:pb-14 lg:px-16">
         <div className="absolute inset-0 -z-0 overflow-hidden">
-          <Image src="/img/home-hero-chevron.webp" alt="" fill priority sizes="100vw" data-parallax="0.15" className="scale-110 object-cover" />
+          {/* Phones/tablets: chevron is baked into the photo. Desktop: plain skyline, the 3D chevron flies in. */}
+          <Image src="/img/home-hero-chevron.webp" alt="" fill priority sizes="(min-width:1024px) 1px, 100vw" data-parallax="0.15" className="scale-110 object-cover lg:hidden" />
+          <Image src="/img/home-hero-plain.webp" alt="" fill priority sizes="100vw" data-parallax="0.15" className="hidden scale-110 object-cover object-bottom lg:block" />
           <div className="absolute inset-0 bg-[linear-gradient(90deg,#05070deb_0%,#05070d8c_45%,#05070d00_75%)] max-md:bg-[#05070d99]" />
         </div>
+        <div data-chev="hero" aria-hidden className="pointer-events-none absolute top-[14%] right-[6%] hidden h-[70%] w-[34%] lg:block" />
         <svg viewBox="0 0 800 876" aria-hidden className="pointer-events-none absolute top-0 left-[44%] hidden h-full w-auto lg:block">
           <path d="M60 0 L520 438 L60 876" fill="none" stroke="#FFFFFFD9" strokeWidth="2.5" strokeLinejoin="round" />
           <path d="M260 0 L720 438 L260 876" fill="none" stroke="#45B1E580" strokeWidth="1.5" />

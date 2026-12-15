@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { Preloader } from "@/components/Preloader";
 import { CookieBanner } from "@/components/CookieBanner";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { Cursor } from "@/components/motion/Cursor";
 import { JsonLd } from "@/components/JsonLd";
 import { orgJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <Footer />
         <CookieBanner />
+        <Cursor />
       </body>
     </html>
   );

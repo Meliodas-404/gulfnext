@@ -2,9 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Check, Mic, Eye, Brain, Database, ShieldCheck, Zap, Lightbulb, Wrench, Activity } from "lucide-react";
 import { Button, Eyebrow, SectionHead, TextLink } from "@/components/ui";
-import { Chevron, Rosette } from "@/components/brand";
+import { Rosette } from "@/components/brand";
 import { Words } from "@/components/motion/Words";
-import { LazyChevron } from "@/components/three/LazyChevron";
 import { site } from "@/lib/site";
 import { FaqList } from "./Faq";
 
@@ -61,6 +60,7 @@ export function LogoMarquee() {
 export function Manifesto() {
   return (
     <section aria-labelledby="manifesto-title" className="relative overflow-hidden">
+      <div data-chev="manifesto" aria-hidden className="pointer-events-none absolute inset-x-[30%] inset-y-[15%] hidden lg:block" />
       <Image src="/img/home-manifesto-dunes.webp" alt="" fill sizes="100vw" className="object-cover" />
       <div className="absolute inset-0 bg-[linear-gradient(180deg,var(--bg)_0%,color-mix(in_oklab,var(--bg)_70%,transparent)_40%,color-mix(in_oklab,var(--bg)_70%,transparent)_60%,var(--bg)_100%)]" />
       <div className="container-x relative flex flex-col items-center gap-8 py-28 text-center md:py-[180px]">
@@ -84,12 +84,13 @@ const services = [
 
 export function Services() {
   return (
-    <section aria-labelledby="services-title" className="container-x section-y flex flex-col gap-14">
+    <section aria-labelledby="services-title" className="container-x section-y relative flex flex-col gap-14">
+      <div data-chev="services" aria-hidden className="pointer-events-none absolute top-[60px] right-[18%] hidden h-[200px] w-[40%] lg:block" />
       <SectionHead eyebrow="WHAT WE DO" title={<span id="services-title">Four practices. One partner.</span>} aside={<TextLink href="/services">All services</TextLink>} />
       <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {services.map((s) => (
           <li key={s.n} data-reveal>
-            <Link href={s.href} className="group flex h-full flex-col gap-5 rounded-sm border border-line bg-surface p-7 transition-colors hover:border-primary">
+            <Link href={s.href} data-cursor="Explore" className="group flex h-full flex-col gap-5 rounded-sm border border-line bg-surface p-7 transition-colors hover:border-primary">
               <div className="relative h-[220px] overflow-hidden rounded-sm">
                 <Image src={s.img} alt={s.alt} fill sizes="(min-width:1024px) 25vw, (min-width:768px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
               </div>
@@ -144,7 +145,7 @@ export function Industries() {
       <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {industries.map((it) => (
           <li key={it.title} data-reveal>
-            <Link href="/industries" className="group relative flex h-[380px] flex-col justify-end gap-2 overflow-hidden rounded-sm p-7 lg:h-[480px]">
+            <Link href="/industries" data-cursor="View" className="group relative flex h-[380px] flex-col justify-end gap-2 overflow-hidden rounded-sm p-7 lg:h-[480px]">
               <Image src={it.img} alt={`${it.title} in the GCC`} fill sizes="(min-width:1024px) 25vw, (min-width:768px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
               <div className="absolute inset-0 bg-[linear-gradient(180deg,#05070d00_40%,#05070de6_100%)]" />
               <span className="relative font-mono text-[11px] leading-[14px] tracking-[0.14em] text-[#45B1E5]">{it.tag}</span>
@@ -194,7 +195,7 @@ export function CaseStudies() {
       <ul className="grid gap-x-4 gap-y-12 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr]">
         {cases.map((c, i) => (
           <li key={c.title} data-reveal className={i === 0 ? "md:col-span-2 lg:col-span-1" : ""}>
-            <Link href={c.href} className="group flex flex-col gap-[18px]">
+            <Link href={c.href} data-cursor="Read" className="group flex flex-col gap-[18px]">
               <div className="relative h-[260px] overflow-hidden rounded-sm md:h-[340px]">
                 <Image src={c.img} alt={c.alt} fill sizes="(min-width:1024px) 36vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
               </div>
@@ -434,7 +435,8 @@ export function Faq() {
 export function FinalCta() {
   return (
     <section aria-labelledby="cta-title" className="relative overflow-hidden">
-      <Image src="/img/home-cta-riyadh.webp" alt="" fill sizes="100vw" className="object-cover" />
+      <Image src="/img/home-cta-riyadh.webp" alt="" fill sizes="(min-width:1024px) 1px, 100vw" className="object-cover lg:hidden" />
+      <Image src="/img/home-cta-plain.webp" alt="" fill sizes="100vw" className="hidden object-cover lg:block" />
       <div className="absolute inset-0 bg-[linear-gradient(90deg,#05070df2_0%,#05070d8c_55%,#05070d26_100%)] max-md:bg-[#05070dcc]" />
       <div className="container-x relative grid items-center gap-10 py-24 lg:grid-cols-[1fr_auto] lg:pt-40 lg:pb-12">
         <div className="flex flex-col gap-10 lg:pb-24">
@@ -448,12 +450,8 @@ export function FinalCta() {
             </a>
           </div>
         </div>
-        <div className="relative hidden h-[420px] w-[420px] lg:block">
-          <LazyChevron
-            className="absolute inset-0"
-            fallback={<Chevron className="absolute inset-0 m-auto h-[300px] w-auto text-transparent [&_path]:stroke-white/40 [&_path]:[stroke-width:1]" />}
-          />
-        </div>
+        {/* Dock for the scroll travelling 3D chevron (desktop only). */}
+        <div data-chev="cta" aria-hidden className="relative hidden h-[420px] w-[420px] lg:block" />
       </div>
     </section>
   );
