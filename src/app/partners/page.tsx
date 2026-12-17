@@ -79,7 +79,7 @@ export default function PartnersPage() {
             <Eyebrow>Partner tiers</Eyebrow>
             <h2 id="tiers-title" className="h2 text-fg">Pick your level.</h2>
           </div>
-          <div data-reveal className="overflow-x-auto rounded-sm border border-line-strong bg-bg" tabIndex={0} role="region" aria-labelledby="tiers-title">
+          <div data-reveal className="relative w-full max-w-full min-w-0 overflow-x-auto rounded-sm border border-line-strong bg-bg" tabIndex={0} role="region" aria-labelledby="tiers-title">
             <table className="w-full min-w-[720px] border-collapse text-left">
               <caption className="sr-only">Partner tier benefits compared</caption>
               <thead>

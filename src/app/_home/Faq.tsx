@@ -25,7 +25,7 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
             <div id={`${id}-panel`} role="region" aria-labelledby={`${id}-btn`}
               className={`grid transition-[grid-template-rows,opacity] duration-400 ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
               <div className="overflow-hidden">
-                <p className="-mt-2 pb-[24px] text-[15px] leading-6 text-muted">{it.a}</p>
+                <p className="pb-[24px] text-[15px] leading-6 text-muted">{it.a}</p>
               </div>
             </div>
           </li>

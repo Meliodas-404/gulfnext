@@ -158,7 +158,7 @@ export default function ArticlePage() {
 
               <section aria-labelledby="models" className="flex scroll-mt-32 flex-col gap-6 border-t border-line pt-9">
                 <SectionTitle n="03" id="models">Private vs public models</SectionTitle>
-                <div data-reveal className="overflow-x-auto rounded-sm border border-line-strong">
+                <div data-reveal className="relative overflow-x-auto rounded-sm border border-line-strong">
                   <table className="w-full min-w-[480px] border-collapse text-left text-[15px] leading-[18px]">
                     <caption className="sr-only">Public vs private AI models compared</caption>
                     <thead className="bg-surface">

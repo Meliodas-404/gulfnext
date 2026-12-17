@@ -17,10 +17,10 @@ export type Leader = {
 };
 
 export const leaders: Leader[] = [
-  { id: "ceo", name: null, title: "Chief Executive Officer", location: null, photo: null, bio: null, linkedin: null },
-  { id: "cto", name: null, title: "Chief Technology Officer", location: null, photo: null, bio: null, linkedin: null },
+  { id: "ceo", name: "Gourab Krishna Gupta", title: "Chief Executive Officer", location: null, photo: "/img/leaders/gourab-krishna-gupta.webp", bio: null, linkedin: null },
+  { id: "cto", name: "Mustafa Imran", title: "Chief Technology Officer", location: null, photo: "/img/leaders/mustafa-imran.webp", bio: null, linkedin: null },
   { id: "milon", name: "Milon", title: null, location: "Dubai, UAE", photo: null, bio: null, linkedin: null },
-  { id: "jabed", name: "Abu Sadek Jabed", title: null, location: null, photo: null, bio: null, linkedin: null },
+  { id: "jabed", name: "Abu Sadek Jabed", title: "Head of Partnerships & Alliances, International Sales", location: null, photo: "/img/leaders/abu-sadek-jabed.webp", bio: null, linkedin: null },
 ];
 
 /** Card heading: the name, or the role while the name is still to come. */
