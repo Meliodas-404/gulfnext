@@ -30,9 +30,8 @@ export function Footer() {
         </aside>
       )}
 
-      <div className="bg-bg px-3 pb-3 pt-3 md:px-5 md:pb-5">
-      <footer className="relative overflow-hidden rounded-sm bg-navy-900 text-white dark:bg-[#111111]">
-        <div className="mx-auto flex max-w-[1320px] flex-col px-6 md:px-12 xl:px-16">
+      <footer className="relative bg-navy-900 text-white dark:border-t dark:border-line dark:bg-[#050505]">
+        <div className="container-x flex flex-col">
           {/* Top: who replies, and where we sit. Facts only, no slogan. */}
           <div className="grid gap-10 border-b border-white/12 py-12 md:py-16 lg:grid-cols-[1.2fr_1fr_1fr] lg:gap-12">
             <div className="flex flex-col items-start gap-6">
@@ -86,7 +85,6 @@ export function Footer() {
           </div>
         </div>
       </footer>
-      </div>
     </>
   );
 }
