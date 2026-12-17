@@ -14,71 +14,7 @@ export const metadata = pageMeta({
   path: "/industries",
 });
 
-type SectorId = (typeof sectors)[number]["id"];
-type Fit = { label: string; href: string };
-
-const S = {
-  software: { label: "Software development", href: "/services#software" },
-  ai: { label: "AI & automation", href: "/services#ai" },
-  cloud: { label: "Cloud solutions", href: "/services#cloud" },
-  security: { label: "Cybersecurity", href: "/services#security" },
-  teams: { label: "Dedicated remote teams", href: "/services#teams" },
-  joya: { label: "Joya", href: "/platforms/joya" },
-  bb: { label: "Business Brain", href: "/platforms/business-brain" },
-  beto: { label: "Beto", href: "/platforms/beto" },
-} satisfies Record<string, Fit>;
-
-const profiles: Record<SectorId, { reg?: string; intro: string; problems: string[]; fit: Fit[]; img: string; alt: string; caseStudy?: string }> = {
-  banking: {
-    reg: "CBUAE · SAMA",
-    intro: "Banks need fast Arabic service and digital channels while meeting strict cloud and data rules.",
-    problems: ["Keeping customer data in country under CBUAE and SAMA rules", "Slow onboarding from paper based KYC", "Branch queues and repetitive service questions", "Proving security controls to auditors"],
-    fit: [S.ai, S.security, S.cloud, S.beto, S.joya],
-    img: "/img/industries-banking.webp", alt: "Glass bank building above a Gulf city skyline at night",
-  },
-  government: {
-    reg: "TDRA · DGA",
-    intro: "Government entities are moving services online and need Arabic first channels that meet national standards.",
-    problems: ["Citizen services that still depend on counters and calls", "Legacy systems that do not share data", "Arabic documents that are hard to search", "National security and hosting requirements"],
-    fit: [S.software, S.ai, S.security, S.joya, S.beto],
-    img: "/img/ind-government.webp", alt: "Government building in a Gulf city",
-  },
-  "real-estate": {
-    reg: "RERA · REGA",
-    intro: "Developers and brokers handle high enquiry volumes and long sales cycles across many channels.",
-    problems: ["Leads lost between portals, calls and WhatsApp", "Sales and finance data spread across tools", "Slow replies to buyer questions in Arabic and English", "Manual reporting for management"],
-    fit: [S.software, S.ai, S.joya, S.bb],
-    img: "/img/ind-real-estate.webp", alt: "Modern residential towers in a Gulf city",
-  },
-  healthcare: {
-    reg: "DHA · MOH · NPHIES",
-    intro: "Hospitals and clinics must protect patient data while reducing waiting times and admin work.",
-    problems: ["Front desk load from bookings and routine questions", "Claims and records that depend on manual entry", "Patient data that must stay protected and in region", "Systems that do not connect to national platforms"],
-    fit: [S.software, S.ai, S.security, S.cloud, S.joya, S.beto],
-    img: "/img/ind-healthcare.webp", alt: "Hospital reception and care setting",
-  },
-  retail: {
-    reg: "FTA VAT · ZATCA",
-    intro: "Retail and FMCG teams need one view of stock, sales and customers across stores and online.",
-    problems: ["Stock and sales data split across systems", "E invoicing and VAT obligations", "Online and in store channels that do not connect", "Slow, manual reporting"],
-    fit: [S.software, S.cloud, S.ai, S.bb],
-    img: "/img/ind-retail.webp", alt: "Retail store interior with shelves of products",
-  },
-  hospitality: {
-    reg: "DET · MT",
-    intro: "Hotels and venues want consistent guest service around the clock, in the guest's own language.",
-    problems: ["Front desks stretched at peak hours", "Repeated guest questions across channels", "Guest data spread across separate systems", "Service quality that varies by shift"],
-    fit: [S.ai, S.software, S.joya, S.bb],
-    img: "/img/ind-hospitality.webp", alt: "Reception of a luxury hotel lobby in Dubai with Arabic screens and marble desks",
-  },
-  logistics: {
-    intro: "Logistics and supply chain operators depend on planning speed and live visibility of fleets and shipments.",
-    problems: ["Dispatch planning done by hand", "Little live visibility of vehicles and shipments", "Data spread across warehouse, fleet and finance tools", "Operations that must keep running around the clock"],
-    fit: [S.ai, S.software, S.cloud, S.teams, S.bb],
-    img: "/img/case-port.webp", alt: "Container port at dusk",
-    caseStudy: "/case-studies/ai-dispatch-routing-uae",
-  },
-};
+import { profiles } from "@/content/industries";
 
 const crumbs = {
   "@context": "https://schema.org",
@@ -93,7 +29,7 @@ const listLd = {
   "@context": "https://schema.org",
   "@type": "ItemList",
   name: "Industries served by GulfNext Digital",
-  itemListElement: sectors.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.name, url: `${site.url}/industries#${s.id}` })),
+  itemListElement: sectors.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.name, url: `${site.url}/industries/${s.id}` })),
 };
 
 export default function IndustriesPage() {
@@ -115,7 +51,7 @@ export default function IndustriesPage() {
             <ul className="border-t border-line">
               {sectors.map((s) => (
                 <li key={s.id} data-reveal className="border-b border-line">
-                  <Link href={`#${s.id}`} className="group flex items-center justify-between gap-6 py-5 transition-colors hover:bg-surface/40">
+                  <Link href={`/industries/${s.id}`} className="group flex items-center justify-between gap-6 py-5 transition-colors hover:bg-surface/40">
                     <span className="font-display text-[30px] leading-tight font-bold tracking-[-0.03em] text-fg transition-colors duration-300 group-hover:text-accent md:text-[44px]">
                       {s.name}
                     </span>
@@ -165,11 +101,9 @@ export default function IndustriesPage() {
                       </li>
                     ))}
                   </ul>
-                  {p.caseStudy && (
-                    <Link href={p.caseStudy} className="mt-auto inline-flex w-fit items-center gap-2 pt-2 text-[15px] font-semibold text-accent hover:underline">
-                      Read the logistics case study <ArrowRight aria-hidden className="size-4" />
-                    </Link>
-                  )}
+                  <Link href={`/industries/${s.id}`} className="mt-auto inline-flex w-fit items-center gap-2 pt-2 text-[15px] font-semibold text-accent hover:underline">
+                    Explore {s.name.toLowerCase()} <ArrowRight aria-hidden className="size-4" />
+                  </Link>
                 </div>
               </div>
             </div>

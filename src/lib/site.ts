@@ -71,7 +71,7 @@ export const platforms = [
 export const footerCols = [
   { title: "Services", links: practices.map((p) => [p.name, `/services#${p.id}`] as const) },
   { title: "Platforms", links: platforms.map((p) => [p.name, p.href] as const) },
-  { title: "Industries", links: sectors.map((x) => [x.name, `/industries#${x.id}`] as const) },
+  { title: "Industries", links: sectors.map((x) => [x.name, `/industries/${x.id}`] as const) },
   { title: "Company", links: [...companyLinks, ["Case studies", "/case-studies"], ["Contact", "/contact"]] as const },
   { title: "Legal", links: [["Privacy", "/legal#privacy"], ["Terms", "/legal#terms"], ["Cookies", "/legal#cookies"]] as const },
 ];

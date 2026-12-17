@@ -146,7 +146,7 @@ export function Industries() {
         <ul className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-7">
           {sectors.map((s) => (
             <li key={s.id} data-reveal>
-              <Link href={`/industries#${s.id}`} className="group relative flex h-[220px] flex-col justify-end overflow-hidden rounded-sm p-4 lg:h-[300px]">
+              <Link href={`/industries/${s.id}`} className="group relative flex h-[220px] flex-col justify-end overflow-hidden rounded-sm p-4 lg:h-[300px]">
                 <Image src={sectorImg[s.id]} alt={`${s.name} in the GCC`} fill sizes="(min-width:1024px) 14vw, (min-width:768px) 25vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_oklab,var(--navy-900)_0%,transparent)_35%,color-mix(in_oklab,var(--navy-900)_90%,transparent)_100%)]" />
                 <h3 className="relative font-display text-lg leading-6 font-semibold text-white">{s.name}</h3>

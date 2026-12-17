@@ -60,7 +60,7 @@ const serviceItems: Item[] = [
 ].map((x, i) => ({ ...x, href: `/services#${practices[i].id}` }));
 
 const sectorIcons: Record<string, LucideIcon> = { banking: Landmark, government: Building2, "real-estate": Home, healthcare: HeartPulse, retail: ShoppingBag, hospitality: ConciergeBell, logistics: Truck };
-const industryItems: Item[] = sectors.map((x) => ({ name: x.name, href: `/industries#${x.id}`, desc: "", Icon: sectorIcons[x.id] }));
+const industryItems: Item[] = sectors.map((x) => ({ name: x.name, href: `/industries/${x.id}`, desc: "", Icon: sectorIcons[x.id] }));
 
 const companyDesc: Record<string, [string, LucideIcon]> = {
   About: ["Our story, vision and values", Info], Leadership: ["The people behind GulfNext", Users],
