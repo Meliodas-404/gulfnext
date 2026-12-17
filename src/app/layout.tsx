@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, IBM_Plex_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
 import "./globals.css";
-import { Nav } from "@/components/Nav";
-import { Footer } from "@/components/Footer";
 import { Preloader } from "@/components/Preloader";
 import { CookieBanner } from "@/components/CookieBanner";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
@@ -38,7 +36,8 @@ export const viewport: Viewport = {
 
 
 // Applies the saved theme before paint (light by default), so there is no flash.
-const themeScript = `(function(){try{document.documentElement.dataset.theme=localStorage.getItem('gn-theme')||'light'}catch(e){document.documentElement.dataset.theme='light'}})()`;
+// Also sets lang/dir for Arabic pages before paint, so right-to-left never flashes.
+const themeScript = `(function(){var d=document.documentElement;try{d.dataset.theme=localStorage.getItem('gn-theme')||'light'}catch(e){d.dataset.theme='light'}if(/^\\/ar(\\/|$)/.test(location.pathname)){d.lang='ar';d.dir='rtl'}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -50,12 +49,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JsonLd data={websiteJsonLd} />
       </head>
       <body>
-        <a href="#main" className="skip-link">Skip to content</a>
         <Preloader />
         <SmoothScroll />
-        <Nav />
-        <main id="main">{children}</main>
-        <Footer />
+        {children}
         <CookieBanner />
         <Analytics />
       </body>

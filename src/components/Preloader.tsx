@@ -102,7 +102,7 @@ export function Preloader() {
           {/* HUD */}
           <motion.div className="absolute inset-x-5 bottom-5 flex items-end justify-center font-mono text-[11px] tracking-[0.18em] text-white/70 uppercase md:bottom-7"
             exit={{ opacity: 0, transition: { duration: 0.2 } }}>
-            <span>Engineering what&apos;s next</span>
+            <span className="rtl:hidden">Engineering what&apos;s next</span><span className="font-arabic ltr:hidden">نهندس ما هو قادم</span>
           </motion.div>
         </motion.div>
       )}

@@ -11,10 +11,12 @@ export const routes = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  return routes.map((r) => ({
-    url: `${site.url}${r}`,
+  const ar = (r: string) => (r === "/" ? "/ar" : `/ar${r}`);
+  return routes.flatMap((r) => [r, ar(r)].map((u) => ({
+    url: `${site.url}${u}`,
     lastModified: now,
-    changeFrequency: r.startsWith("/insights") ? "weekly" : "monthly",
+    changeFrequency: (r.startsWith("/insights") ? "weekly" : "monthly") as "weekly" | "monthly",
     priority: r === "/" ? 1 : r.split("/").length > 2 ? 0.6 : 0.8,
-  }));
+    alternates: { languages: { "en-AE": `${site.url}${r}`, "ar-AE": `${site.url}${ar(r)}` } },
+  })));
 }

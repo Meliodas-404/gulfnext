@@ -10,12 +10,12 @@ const paths: Record<string, string> = {
 };
 
 /** The five official social profiles as labelled icon links (new tab, noopener). */
-export function Socials({ className, tone = "light" }: { className?: string; tone?: "light" | "dark" }) {
+export function Socials({ className, tone = "light", locale = "en" }: { className?: string; tone?: "light" | "dark"; locale?: "en" | "ar" }) {
   return (
-    <ul className={clsx("flex flex-wrap items-center gap-2", className)} aria-label="GulfNext Digital on social media">
+    <ul className={clsx("flex flex-wrap items-center gap-2", className)} aria-label={locale === "ar" ? "جلف نكست ديجيتال على وسائل التواصل" : "GulfNext Digital on social media"}>
       {socials.map((s) => (
         <li key={s.label}>
-          <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`GulfNext Digital on ${s.label} (opens in a new tab)`}
+          <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={locale === "ar" ? `جلف نكست ديجيتال على ${s.label} (يفتح في علامة تبويب جديدة)` : `GulfNext Digital on ${s.label} (opens in a new tab)`}
             className={clsx("flex size-10 items-center justify-center rounded-sm border transition-colors",
               tone === "dark" ? "border-white/20 text-white hover:border-[#2FB7AE] hover:text-[#2FB7AE]" : "border-line text-fg hover:border-accent hover:text-accent")}>
             <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden><path d={paths[s.label]} /></svg>

@@ -21,21 +21,25 @@ export const ogImage = (title: string, eyebrow?: string) =>
 export const indexable = !/vercel\.app$/.test(new URL(site.url).hostname);
 
 /** The Arabic site is not built out yet, so no hreflang pairs are published (brief, section 6). */
-export const ARABIC_LIVE = false;
+export const ARABIC_LIVE = true;
 
 /**
  * Per page metadata. Every title gets the " | GulfNext Digital" suffix, home page included
  * (target 50 to 60 characters in total); descriptions should be 140 to 160 characters.
  */
-export function pageMeta({ title, description, path, image, eyebrow }: { title: string; description: string; path: string; image?: string; eyebrow?: string }): Metadata {
-  const full = `${title.replace(/ \| .*$/, "")} | ${site.name}`;
-  image ??= path === "/" ? "/og" : ogImage(title.replace(/ \| .*$/, ""), eyebrow ?? eyebrowFor(path));
-  const languages = ARABIC_LIVE && path === "/" ? { "en-AE": "/", "ar-AE": "/ar", "x-default": "/" } : undefined;
+export function pageMeta({ title, description, path, image, eyebrow, locale = "en", enTitle }: { title: string; description: string; path: string; image?: string; eyebrow?: string; locale?: "en" | "ar"; enTitle?: string }): Metadata {
+  // `path` is always the English path; Arabic pages pass locale "ar" and are served at /ar + path.
+  const full = `${title.replace(/ \| .*$/, "")} | ${locale === "ar" ? "جلف نكست ديجيتال" : site.name}`;
+  const enPath = path, arPath = path === "/" ? "/ar" : `/ar${path}`;
+  const url = locale === "ar" ? arPath : enPath;
+  // Share banners use the English title (the banner font has no Arabic glyphs).
+  image ??= path === "/" ? "/og" : ogImage((enTitle ?? title).replace(/ \| .*$/, ""), eyebrow ?? eyebrowFor(path));
+  const languages = ARABIC_LIVE ? { "en-AE": enPath, "ar-AE": arPath, "x-default": enPath } : undefined;
   return {
     title: { absolute: full },
     description,
-    alternates: { canonical: path, languages },
-    openGraph: { title: full, description, url: path, siteName: site.name, type: "website", locale: "en_AE", images: [{ url: image, width: 1200, height: 630, alt: title }] },
+    alternates: { canonical: url, languages },
+    openGraph: { title: full, description, url, siteName: site.name, type: "website", locale: locale === "ar" ? "ar_AE" : "en_AE", images: [{ url: image, width: 1200, height: 630, alt: title }] },
     twitter: { card: "summary_large_image", title: full, description, images: [image] },
     ...(indexable ? {} : { robots: { index: false, follow: true } }),
   };
@@ -46,7 +50,7 @@ export const websiteJsonLd = {
   "@type": "WebSite",
   name: site.name,
   url: site.url,
-  inLanguage: ["en-AE"],
+  inLanguage: ["en-AE", "ar-AE"],
   publisher: { "@type": "Organization", name: site.name, url: site.url },
 };
 

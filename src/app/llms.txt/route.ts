@@ -40,6 +40,9 @@ ${platforms.map((p) => `- [${p.name}](${u}${p.href}): ${p.desc}`).join("\n")}
 - [Partner programme](${u}/partners)
 - [Careers](${u}/careers)
 - [Contact](${u}/contact)
+
+## Arabic
+Every page is also available in Arabic at /ar + the same path, for example [الرئيسية](${u}/ar), [الخدمات](${u}/ar/services), [تواصل معنا](${u}/ar/contact).
 `;
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
 }

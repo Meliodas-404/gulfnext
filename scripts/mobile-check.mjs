@@ -1,5 +1,5 @@
 import { chromium } from "playwright-core";
-const routes = ["/", "/services", "/industries", "/industries/banking", "/industries/retail", "/about", "/about/leadership", "/contact", "/partners", "/platforms/joya", "/platforms/business-brain", "/platforms/beto", "/case-studies", "/case-studies/ai-dispatch-routing-uae", "/insights", "/insights/arabic-ai-2027", "/careers", "/careers/senior-ai-engineer-arabic-nlp", "/legal", "/thank-you", "/nope"];
+const routes = process.env.AR ? ["/ar", "/ar/services", "/ar/industries/banking", "/ar/about/leadership", "/ar/contact", "/ar/partners", "/ar/platforms/joya", "/ar/platforms/business-brain", "/ar/platforms/beto", "/ar/case-studies", "/ar/insights/arabic-ai-2027", "/ar/careers", "/ar/legal"] : ["/", "/services", "/industries", "/industries/banking", "/industries/retail", "/about", "/about/leadership", "/contact", "/partners", "/platforms/joya", "/platforms/business-brain", "/platforms/beto", "/case-studies", "/case-studies/ai-dispatch-routing-uae", "/insights", "/insights/arabic-ai-2027", "/careers", "/careers/senior-ai-engineer-arabic-nlp", "/legal", "/thank-you", "/nope"];
 const W = +(process.argv[2] || 390);
 const b = await chromium.launch({ channel: "chrome", headless: true });
 const ctx = await b.newContext({ viewport: { width: W, height: 1024 }, reducedMotion: "reduce", isMobile: true, hasTouch: true });

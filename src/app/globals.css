@@ -214,3 +214,14 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Dark mode: navy sections share the page ground, so mark their edges to keep the section rhythm. */
 :root[data-theme="dark"] .bg-navy-900 { box-shadow: inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line); }
+
+/* ───────── Arabic (RTL) typography ───────── */
+[dir="rtl"] { font-family: var(--font-arabic); }
+[dir="rtl"] .font-display, [dir="rtl"] .h1, [dir="rtl"] .h2, [dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3 {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+}
+[dir="rtl"] .h1, [dir="rtl"] .h2 { line-height: 1.25; font-weight: 600; }
+[dir="rtl"] .font-mono, [dir="rtl"] .eyebrow { font-family: var(--font-arabic); letter-spacing: 0; text-transform: none; }
+/* Latin fragments (phone numbers, emails, brand names) keep their own direction */
+[dir="rtl"] [dir="ltr"] { unicode-bidi: isolate; }

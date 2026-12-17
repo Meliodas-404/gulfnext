@@ -50,8 +50,8 @@ export function Button({
       </span>
       {icon !== "none" && (
         <span aria-hidden className={clsx("relative size-4 overflow-hidden transition-colors duration-300", s.hoverText)}>
-          <Icon className={clsx("absolute inset-0 size-4 transition-transform duration-300 ease-out", out)} />
-          <Icon className={clsx("absolute inset-0 size-4 transition-transform duration-300 ease-out group-hover:translate-x-0 group-hover:translate-y-0", inn)} />
+          <Icon className={clsx("absolute inset-0 size-4 transition-transform duration-300 ease-out rtl:-scale-x-100", out)} />
+          <Icon className={clsx("absolute inset-0 size-4 transition-transform duration-300 ease-out group-hover:translate-x-0 group-hover:translate-y-0 rtl:-scale-x-100", inn)} />
         </span>
       )}
     </span>
@@ -67,7 +67,7 @@ export function TextLink({ href, children, className }: { href: string; children
       <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-300 group-hover:bg-[length:100%_1px]">
         {children}
       </span>
-      <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+      <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1" />
     </Link>
   );
 }

@@ -5,9 +5,20 @@ import { useRef } from "react";
 import { Logo } from "./brand";
 import { Socials } from "./Socials";
 import { footerCols, site } from "@/lib/site";
+import { L, localeFromPath, tr, ui } from "@/lib/i18n";
+
+/** Footer link label in the active language (practices and sectors are keyed by their id). */
+const labelFor = (l: string, h: string, ar: boolean) => {
+  if (!ar) return l;
+  const id = h.match(/#(\w[\w-]*)$/)?.[1] ?? h.match(/^\/industries\/([\w-]+)$/)?.[1];
+  return tr(id ?? l, "ar") !== (id ?? l) ? tr(id ?? l, "ar") : tr(l, "ar");
+};
 
 export function Footer() {
   const pathname = usePathname();
+  const locale = localeFromPath(pathname);
+  const ar = locale === "ar";
+  const t = ui[locale];
   const word = useRef<HTMLSpanElement>(null);
   const onMove = (e: React.PointerEvent) => {
     const el = word.current; if (!el) return;
@@ -19,11 +30,11 @@ export function Footer() {
   return (
     <>
       {/* Slim partner banner above the footer (the full story lives on /partners) */}
-      {pathname !== "/partners" && (
-        <aside aria-label="Partner programme" className="border-t border-line bg-sand-100">
+      {!/^(\/ar)?\/partners$/.test(pathname) && (
+        <aside aria-label={tr("Partner programme", locale)} className="border-t border-line bg-sand-100">
           <div className="container-x flex flex-col items-start justify-between gap-3 py-5 sm:flex-row sm:items-center">
-            <p className="text-[15px] text-body">Resell or integrate our platforms in the GCC? <span className="text-muted">Join the partner programme.</span></p>
-            <Link href="/partners" className="text-sm font-semibold text-accent underline underline-offset-4 hover:text-primary-strong">Become a partner →</Link>
+            <p className="text-[15px] text-body">{t.footer.partner} <span className="text-muted">{t.footer.partnerMuted}</span></p>
+            <Link href={L("/partners", locale)} className="text-sm font-semibold text-accent underline underline-offset-4 hover:text-primary-strong">{t.footer.partnerCta}</Link>
           </div>
         </aside>
       )}
@@ -36,23 +47,23 @@ export function Footer() {
           <div className="flex flex-col justify-between gap-12 xl:flex-row">
             <div className="flex max-w-[340px] flex-col gap-5">
               <Logo tone="light" />
-              <p className="font-mono text-[11px] tracking-[0.16em] text-[#2FB7AE] uppercase">{site.tagline}</p>
-              <p className="text-[15px] leading-6 text-white/75">AI, software, cloud and security for GCC enterprises.</p>
+              <p className="font-mono text-[11px] tracking-[0.16em] text-[#2FB7AE] uppercase">{ar ? "نهندس ما هو قادم" : site.tagline}</p>
+              <p className="text-[15px] leading-6 text-white/75">{t.footer.tagline}</p>
               <div className="flex flex-col gap-1.5 text-sm">
                 <a href={`mailto:${site.email}`} className="text-white underline-offset-4 hover:underline">{site.email}</a>
-                <a href={site.phoneHref} className="text-white/85 hover:text-white">{site.phoneLabel}: {site.phone}</a>
+                <a href={site.phoneHref} className="text-white/85 hover:text-white">{t.globalLine}: <span dir="ltr">{site.phone}</span></a>
               </div>
               <address className="flex flex-col gap-1 text-sm not-italic text-white/70">
-                {site.offices.map((o) => <span key={o.city}>{o.line}</span>)}
+                {site.offices.map((o) => <span key={o.city}>{ar ? (o.city === "Dubai" ? "الخليج التجاري، دبي، الإمارات" : "طريق الملك فهد، الرياض، السعودية") : o.line}</span>)}
               </address>
-              <Socials tone="dark" />
+              <Socials tone="dark" locale={locale} />
             </div>
             <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-5 xl:gap-10">
               {footerCols.map((c) => (
-                <nav key={c.title} aria-label={c.title} className="flex flex-col gap-3">
-                  <span className="font-mono text-[11px] tracking-[0.14em] text-white/60 uppercase">{c.title}</span>
+                <nav key={c.title} aria-label={tr(c.title, locale)} className="flex flex-col gap-3">
+                  <span className="font-mono text-[11px] tracking-[0.14em] text-white/60 uppercase">{tr(c.title, locale)}</span>
                   {c.links.map(([l, h]) => (
-                    <Link key={l} href={h} className="text-sm text-white/85 transition-colors hover:text-[#2FB7AE]">{l}</Link>
+                    <Link key={l} href={L(h, locale)} className="text-sm text-white/85 transition-colors hover:text-[#2FB7AE]">{labelFor(l, h, ar)}</Link>
                   ))}
                 </nav>
               ))}
@@ -65,10 +76,10 @@ export function Footer() {
           </span>
 
           <div className="flex flex-col items-start justify-between gap-5 border-t border-white/15 pt-7 md:flex-row md:items-center">
-            <span className="text-[13px] text-white/70">© {new Date().getFullYear()} {site.legalName}. All rights reserved.</span>
+            <span className="text-[13px] text-white/70">© {new Date().getFullYear()} {site.legalName}. {t.footer.rights}</span>
             <div className="flex flex-wrap gap-6">
-              <button type="button" onClick={() => window.dispatchEvent(new Event("gn:cookies"))} className="text-[13px] text-white/70 hover:text-white">Cookie settings</button>
-              <Link href="/sitemap.xml" className="text-[13px] text-white/70 hover:text-white">Sitemap</Link>
+              <button type="button" onClick={() => window.dispatchEvent(new Event("gn:cookies"))} className="text-[13px] text-white/70 hover:text-white">{t.footer.cookieSettings}</button>
+              <Link href="/sitemap.xml" className="text-[13px] text-white/70 hover:text-white">{t.footer.sitemap}</Link>
             </div>
           </div>
         </div>

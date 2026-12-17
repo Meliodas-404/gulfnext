@@ -1,0 +1,194 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Languages, Globe, Mic, Eye, ListOrdered, ShoppingBag, BookOpen, RefreshCw, Settings, type LucideIcon } from "lucide-react";
+import clsx from "clsx";
+import { pageMeta } from "@/lib/seo";
+import { site } from "@/lib/site";
+import { L } from "@/lib/i18n";
+import { JsonLd } from "@/components/JsonLd";
+import { Eyebrow, SectionHead } from "@/components/ui";
+import { JoyaHero } from "@/app/(site)/platforms/joya/_components/JoyaHero";
+import { KioskUseCases } from "@/app/(site)/platforms/joya/_components/KioskUseCases";
+import { ConversationChat, Faq, DemoForm } from "@/app/(site)/platforms/joya/_components/JoyaInteractive";
+import { TechMarquee } from "@/app/(site)/platforms/joya/_components/TechMarquee";
+
+const path = "/platforms/joya";
+const arUrl = `${site.url}/ar${path}`;
+export const metadata = pageMeta({
+  title: "جويا، موظفة استقبال بالذكاء الاصطناعي تتحدث العربية لدول الخليج",
+  description: "جويا موظفة استقبال بالذكاء الاصطناعي تتحدث العربية والإنجليزية، ترحب بالزوار وتجيب من معرفتك الخاصة وتدير طابور الانتظار على مدار الساعة في دول الخليج.",
+  path,
+  locale: "ar",
+  enTitle: "Joya, Arabic AI Receptionist for the GCC",
+});
+
+const tech = ["الذكاء الاصطناعي التحادثي", "التعرف على الكلام العربي", "توليد الصوت", "الرؤية الحاسوبية", "معرفة المؤسسة", "بحث مباشر اختياري على الويب"];
+
+const features: { icon: LucideIcon; title: string; desc: string; hl?: boolean }[] = [
+  { icon: Languages, title: "تواصل بلغتين", desc: "تتحدث العربية والإنجليزية بطلاقة، وترد على كل زائر باللغة التي يستخدمها." },
+  { icon: Globe, title: "بحث مباشر اختياري على الويب", desc: "إذا فعّلته، يمكنها البحث عن معلومات عامة حديثة عندما يتجاوز السؤال محتواك." },
+  { icon: Mic, title: "تقنية الصوت بالذكاء الاصطناعي", desc: "صوت طبيعي وودود، مع وجه حي يتحرك أثناء حديثها." },
+  { icon: Eye, title: "رصد الزوار", desc: "كاميرا اختيارية تلاحظ اقتراب الأشخاص، فترحب بهم قبل أن ينطقوا بكلمة." },
+  { icon: ListOrdered, title: "مدير طابور الانتظار بالذكاء الاصطناعي", desc: "تصدر أرقام الانتظار للشباك المناسب، وتحدد وقت الانتظار، وتنادي الزوار بالعربية والإنجليزية.", hl: true },
+  { icon: ShoppingBag, title: "توصيات المنتجات", desc: "تستمع إلى ما يريده الزائر وتقترح المنتجات أو الخدمات المناسبة له." },
+  { icon: BookOpen, title: "معرفة المؤسسة", desc: "تأتي الإجابات من قاعدة معرفتك الخاصة، فيسمع كل زائر المعلومات الدقيقة نفسها." },
+  { icon: RefreshCw, title: "تعلم متكيف", desc: "يمكن حفظ الإجابات المفيدة التي تجدها، ليحصل عليها الزائر التالي فورًا." },
+  { icon: Settings, title: "قابلة للتخصيص بالكامل", desc: "اختر صوتها ولغاتها وزيها وإعدادات الكاميرا ومعرفتها بما يناسب علامتك التجارية." },
+];
+
+const deploy = [
+  { n: "01", img: "/img/joya-deploy-kiosk.webp", title: "كشك أرضي", desc: "كاميرا وميكروفون وشاشة لمس وطابعة أرقام", alt: "جويا على كشك أرضي" },
+  { n: "02", img: "/img/joya-deploy-screen.webp", title: "شاشة الاستقبال", desc: "تعمل مع الشاشات الموجودة لديك", alt: "جويا على شاشة الاستقبال" },
+  { n: "03", img: "/img/joya-deploy-phone.webp", title: "الموقع الإلكتروني وواتساب", desc: "جويا نفسها، متاحة على الإنترنت على مدار الساعة", alt: "جويا على الموقع الإلكتروني وواتساب" },
+];
+
+const faqs = [
+  { q: "هل تفهم جويا اللهجات الخليجية؟", a: "نعم. جويا مهيأة للهجة الإماراتية والسعودية واللهجات الخليجية عمومًا، إلى جانب العربية الفصحى والإنجليزية، وترد بلغة الزائر." },
+  { q: "أين تُخزَّن بيانات الزوار؟", a: "في الإمارات أو السعودية، على سحابتنا داخل المنطقة أو على خوادمك الخاصة. ويتبع التعامل مع البيانات قوانين حماية البيانات الشخصية في الإمارات والسعودية." },
+  { q: "هل يمكن أن ترتدي جويا زي علامتنا التجارية؟", a: "نعم. يُضبط زيها وألوانها وصوتها وتحيتها جميعًا لتتوافق مع علامتك التجارية." },
+  { q: "ما الأجهزة التي نحتاجها؟", a: "يتضمن كشكنا الأرضي كاميرا وميكروفونًا وشاشة لمس وطابعة أرقام. وتعمل جويا أيضًا على شاشات الاستقبال التي تملكها وعلى موقعك الإلكتروني." },
+  { q: "كم يستغرق التشغيل الفعلي؟", a: "تبدأ معظم الفرق التشغيل خلال أسابيع قليلة، بعد تحميل معرفتك وتجهيز الكشك." },
+];
+
+const privacy = [
+  { h: "رصد الزوار", p: "الكاميرا اختيارية وأنت من يضبطها. فهي ترصد وجود شخص قرب الكشك لتتمكن جويا من الترحيب به. ولا تتعرف جويا على الأشخاص من وجوههم إلا إذا اختار العميل تفعيل ذلك وأبلغ الزوار بوضوح." },
+  { h: "الإجابات المحفوظة والمحادثات", p: "تُخزَّن الإجابات المحفوظة وسجلات المحادثات داخل المنطقة، في الإمارات أو السعودية، أو على خوادمك الخاصة. وأنت تقرر ما يُحتفظ به ولأي مدة." },
+  { h: "البحث المباشر على الويب", p: "البحث على الويب اختياري. وعند تفعيله، ترسل جويا السؤال فقط إلى خدمة البحث، ولا ترسل بيانات الزوار أبدًا. وتبقى بيانات عملائك داخل المنطقة." },
+];
+
+const useCases = ["كونسيرج الفندق", "طابور البنك", "تسجيل الوصول في المستشفى", "إرشاد المراكز التجارية", "الخدمات الحكومية", "المعارض والفعاليات"];
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org", "@type": "SoftwareApplication", name: "جويا", alternateName: "Joya",
+    applicationCategory: "BusinessApplication", operatingSystem: "Kiosk, Web",
+    description: "موظفة استقبال بالذكاء الاصطناعي وإنسان رقمي يتحدث العربية والإنجليزية لمكاتب الاستقبال في دول الخليج.",
+    url: arUrl, image: `${site.url}/img/logo-joya.webp`, inLanguage: "ar",
+    publisher: { "@type": "Organization", name: site.name, url: site.url },
+  },
+  {
+    "@context": "https://schema.org", "@type": "BreadcrumbList", inLanguage: "ar",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "الرئيسية", item: `${site.url}/ar` },
+      { "@type": "ListItem", position: 2, name: "المنصات", item: `${site.url}/ar/platforms` },
+      { "@type": "ListItem", position: 3, name: "جويا", item: arUrl },
+    ],
+  },
+  {
+    "@context": "https://schema.org", "@type": "FAQPage", inLanguage: "ar",
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+];
+
+export default function JoyaPageAr() {
+  return (
+    <>
+      <JsonLd data={jsonLd} />
+      <JoyaHero />
+
+      <TechMarquee items={tech} label="تقنيات جويا" sep="‹" />
+
+      {/* Features */}
+      <section aria-labelledby="joya-features" className="section-y">
+        <div className="container-x flex flex-col gap-16">
+          <SectionHead eyebrow="ميزات ذكية" title={<span id="joya-features">مصممة للاستقبال.</span>} aside="تفهم كل زائر وتقدم له الإجابة الصحيحة." />
+          <ul className="grid border-t border-s border-line sm:grid-cols-2 lg:grid-cols-3">
+            {features.map((f) => (
+              <li key={f.title} data-reveal className={clsx("group flex flex-col gap-4 border-e border-b border-line p-7 transition-colors md:p-9", f.hl ? "bg-primary-strong" : "hover:bg-surface")}>
+                <f.icon aria-hidden strokeWidth={1.6} className={clsx("size-[26px] transition-transform duration-300 group-hover:-translate-y-0.5", f.hl ? "text-white" : "text-primary")} />
+                <h3 className={clsx("font-display text-xl leading-7 font-bold", f.hl ? "text-white" : "text-fg")}>{f.title}</h3>
+                <p className={clsx("text-[15px] leading-6", f.hl ? "text-[#F1EBDD]" : "text-muted")}>{f.desc}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <KioskUseCases />
+
+      {/* Conversation */}
+      <section id="conversation" aria-labelledby="joya-conv" className="section-y border-y border-line bg-surface">
+        <div className="container-x flex flex-col items-center gap-12 lg:flex-row lg:gap-16">
+          <div data-reveal className="flex flex-1 flex-col gap-6">
+            <Eyebrow>العربية والإنجليزية، بكل سلاسة</Eyebrow>
+            <h2 id="joya-conv" className="h2 text-fg">العربية. الإنجليزية. كلتاهما.</h2>
+            <p className="max-w-[520px] text-[17px] leading-7 text-muted">تتابع جويا زوارك بأي من اللغتين.</p>
+          </div>
+          <ConversationChat />
+        </div>
+      </section>
+
+      {/* Deploy anywhere */}
+      <section aria-labelledby="joya-deploy" className="section-y">
+        <div className="container-x flex flex-col gap-12">
+          <div data-reveal className="flex flex-col gap-5">
+            <Eyebrow>أين تعمل جويا</Eyebrow>
+            <h2 id="joya-deploy" className="h2 text-fg">كشك أو شاشة أو موقع إلكتروني.</h2>
+          </div>
+          <ul className="grid gap-4 md:grid-cols-3">
+            {deploy.map((d) => (
+              <li key={d.n} data-reveal className="group relative flex h-[380px] flex-col justify-end gap-2 overflow-hidden rounded-sm p-7 lg:h-[440px]">
+                <Image src={d.img} alt={d.alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,7,13,0)_45%,rgba(5,7,13,0.92)_100%)]" />
+                <span className="relative font-mono text-[11px] tracking-[0.14em] text-primary">{d.n}</span>
+                <h3 className="relative font-display text-2xl leading-[34px] font-bold text-white">{d.title}</h3>
+                <p className="relative text-sm leading-[22px] text-white/70">{d.desc}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Privacy and data */}
+      <section id="privacy" aria-labelledby="joya-privacy" className="section-y border-t border-line">
+        <div className="container-x flex flex-col gap-10 lg:flex-row lg:gap-20">
+          <div data-reveal className="flex flex-col gap-5 lg:w-[440px] lg:shrink-0">
+            <Eyebrow>الخصوصية والبيانات</Eyebrow>
+            <h2 id="joya-privacy" className="h2 text-fg">وضوح تام بشأن البيانات.</h2>
+            <p className="text-[15px] leading-6 text-muted">
+              اطلع على <Link href={L("/legal#privacy", "ar")} className="text-accent underline underline-offset-2">سياسة الخصوصية</Link> كاملة.
+            </p>
+          </div>
+          <ul className="flex flex-1 flex-col border-t border-line">
+            {privacy.map((p) => (
+              <li key={p.h} data-reveal className="flex flex-col gap-2 border-b border-line py-6">
+                <h3 className="font-display text-[19px] leading-7 font-bold text-fg">{p.h}</h3>
+                <p className="text-[15px] leading-6 text-muted">{p.p}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section aria-labelledby="joya-faq" className="pb-24 lg:pb-40">
+        <div className="container-x flex flex-col gap-10 lg:flex-row lg:gap-20">
+          <div data-reveal className="flex flex-col gap-5 lg:w-[440px] lg:shrink-0">
+            <Eyebrow>الأسئلة الشائعة</Eyebrow>
+            <h2 id="joya-faq" className="h2 text-fg">أسئلة متكررة.</h2>
+          </div>
+          <Faq items={faqs} />
+        </div>
+      </section>
+
+      {/* Demo form CTA (brand gradient, white text in both themes) */}
+      <section aria-labelledby="joya-cta" className="bg-[linear-gradient(160deg,#0B7A75_0%,var(--navy-900)_70%)] pt-24 pb-16 lg:pt-40">
+        <div className="container-x flex flex-col gap-12 lg:flex-row lg:gap-20">
+          <div data-reveal className="flex flex-1 flex-col gap-7">
+            <span className="font-mono text-xs tracking-[0.16em] text-[#F1EBDD]">[ شاهد جويا مباشرة ]</span>
+            <h2 id="joya-cta" className="h2 text-white">تحدث إليها بنفسك.</h2>
+            <ol className="flex flex-col gap-4">
+              {["اترك بياناتك", "نتصل بك خلال يوم عمل واحد", "اسألها أي شيء، بصوتك أو بلمسة"].map((s, i) => (
+                <li key={s} className="flex items-center gap-3.5">
+                  <span className="font-mono text-[13px] text-[#2FB7AE]">0{i + 1}</span>
+                  <span className="text-base text-[#F1EBDD]">{s}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <DemoForm useCases={useCases} />
+        </div>
+      </section>
+    </>
+  );
+}
