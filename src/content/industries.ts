@@ -24,6 +24,10 @@ export type Profile = {
   fit: Fit[];
   img: string;
   alt: string;
+  /** A GCC scene of the sector in action (shown beside the challenge). */
+  scene: { src: string; alt: string };
+  /** A platform or product visual (shown with the services and platforms). */
+  product: { src: string; alt: string; contain?: boolean };
   caseStudy?: string;
   faqs: { q: string; a: string }[];
 };
@@ -41,6 +45,8 @@ export const profiles: Record<SectorId, Profile> = {
       { t: "Branch and contact centre", d: "Joya at branches and on chat to answer routine questions and route customers." },
       { t: "Security and compliance", d: "Assessments, monitoring and evidence packs for regulator and audit reviews." },
     ],
+    scene: { src: "/img/sector-banking.webp", alt: "An Emirati customer using a digital banking kiosk in a Dubai bank branch" },
+    product: { src: "/img/beto-run-dc.webp", alt: "Private AI running on in country servers" },
     fit: [S.ai, S.security, S.cloud, S.beto, S.joya],
     img: "/img/industries-banking.webp", alt: "Glass bank building above a Gulf city skyline at night",
     faqs: [
@@ -59,6 +65,8 @@ export const profiles: Record<SectorId, Profile> = {
       { t: "Arabic document AI", d: "Search, classify and summarise Arabic documents on private infrastructure." },
       { t: "Service centres", d: "Joya digital humans that guide visitors and reduce queues." },
     ],
+    scene: { src: "/img/sector-government.webp", alt: "A Saudi citizen using a smart government service kiosk in Riyadh" },
+    product: { src: "/img/joya-deploy-kiosk.webp", alt: "Joya on a service centre kiosk" },
     fit: [S.software, S.ai, S.security, S.joya, S.beto],
     img: "/img/ind-government.webp", alt: "Government building in a Gulf city",
     faqs: [
@@ -77,6 +85,8 @@ export const profiles: Record<SectorId, Profile> = {
       { t: "One view of the business", d: "Business Brain joins sales, finance and project data in one place." },
       { t: "Customer apps", d: "Buyer and tenant apps for payments, documents and requests." },
     ],
+    scene: { src: "/img/sector-real-estate.webp", alt: "A Gulf couple and a sales advisor beside a tower model in a Dubai sales gallery" },
+    product: { src: "/img/bb-shot-command.webp", alt: "Business Brain dashboard with live sales and cash", contain: true },
     fit: [S.software, S.ai, S.joya, S.bb],
     img: "/img/ind-real-estate.webp", alt: "Modern residential towers in a Gulf city",
     faqs: [
@@ -95,6 +105,8 @@ export const profiles: Record<SectorId, Profile> = {
       { t: "Private AI", d: "Summaries and document search that keep patient data on in region infrastructure." },
       { t: "Security", d: "Assessments and monitoring designed for health data protection." },
     ],
+    scene: { src: "/img/sector-healthcare.webp", alt: "An Emirati nurse helping a patient use a self check in screen in Abu Dhabi" },
+    product: { src: "/img/joya-deploy-kiosk.webp", alt: "Joya guiding visitors at a reception kiosk" },
     fit: [S.software, S.ai, S.security, S.cloud, S.joya, S.beto],
     img: "/img/ind-healthcare.webp", alt: "Hospital reception and care setting",
     faqs: [
@@ -113,6 +125,8 @@ export const profiles: Record<SectorId, Profile> = {
       { t: "Business Brain", d: "Live sales, stock and cash across branches, with alerts and Arabic answers." },
       { t: "Cloud and integration", d: "Connect POS, ERP and delivery partners on reliable in region cloud." },
     ],
+    scene: { src: "/img/sector-retail.webp", alt: "A shopper paying at a boutique counter in a Dubai mall while staff check stock" },
+    product: { src: "/img/bb-shot-command.webp", alt: "Business Brain dashboard with branch sales and stock", contain: true },
     fit: [S.software, S.cloud, S.ai, S.bb],
     img: "/img/ind-retail.webp", alt: "Retail store interior with shelves of products",
     faqs: [
@@ -131,6 +145,8 @@ export const profiles: Record<SectorId, Profile> = {
       { t: "Connected operations", d: "Link PMS, POS and booking systems so teams see one guest record." },
       { t: "Performance view", d: "Business Brain tracks revenue, occupancy and costs in one place." },
     ],
+    scene: { src: "/img/sector-hospitality.webp", alt: "A guest checking in with a digital concierge screen at a Dubai hotel" },
+    product: { src: "/img/joya-kiosk-lobby.webp", alt: "Joya concierge in a hotel lobby" },
     fit: [S.ai, S.software, S.joya, S.bb],
     img: "/img/ind-hospitality.webp", alt: "Reception of a luxury hotel lobby in Dubai with Arabic screens and marble desks",
     faqs: [
@@ -148,6 +164,8 @@ export const profiles: Record<SectorId, Profile> = {
       { t: "Integration", d: "Connect warehouse, fleet and finance systems on in region cloud." },
       { t: "Dedicated teams", d: "Engineers who join your team to keep improving the platform." },
     ],
+    scene: { src: "/img/sector-logistics.webp", alt: "An operations manager in front of route map screens in a Jebel Ali control room" },
+    product: { src: "/img/case-control-room.webp", alt: "Logistics control room with live route maps" },
     fit: [S.ai, S.software, S.cloud, S.teams, S.bb],
     img: "/img/case-port.webp", alt: "Container port at dusk",
     caseStudy: "/case-studies/ai-dispatch-routing-uae",

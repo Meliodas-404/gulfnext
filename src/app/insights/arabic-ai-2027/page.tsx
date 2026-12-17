@@ -118,6 +118,12 @@ export default function ArticlePage() {
                 <blockquote data-reveal className="border-l-2 border-primary py-3 pl-7 font-display text-[22px] leading-[32px] font-semibold text-accent md:text-[28px] md:leading-10">
                   “If your AI can&apos;t speak Khaleeji, your customers will notice in one sentence.”
                 </blockquote>
+                <figure data-reveal className="flex flex-col gap-3">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-sand-100">
+                    <Image src="/img/article-dialects.webp" alt="A Khaleeji contact centre agent helping a caller with an Arabic chat interface on screen" fill sizes="(min-width:1280px) 720px, 100vw" className="object-cover" />
+                  </div>
+                  <figcaption className="text-sm text-muted">Contact centres are where dialect gaps show first: callers switch between Khaleeji, Levantine and English in one conversation.</figcaption>
+                </figure>
               </section>
 
               <section aria-labelledby="residency" className="flex scroll-mt-32 flex-col gap-7 pt-9">
@@ -125,6 +131,13 @@ export default function ArticlePage() {
                 <p data-reveal className="text-[17px] leading-[30px] text-body md:text-[19px] md:leading-8">
                   UAE and KSA PDPL restrict where personal data can go. Private or in region AI removes the cross border question entirely.
                 </p>
+                <figure data-reveal className="flex flex-col gap-3">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-sand-100">
+                    <Image src="/img/article-residency.webp" alt="Rows of server racks in a data centre in the UAE" fill sizes="(min-width:1280px) 720px, 100vw" className="object-cover" />
+                  </div>
+                  <figcaption className="text-sm text-muted">Hosting models in a UAE or KSA region, or on your own servers, keeps personal data inside the country.</figcaption>
+                </figure>
+
                 <div data-reveal className="flex flex-col gap-6 rounded-sm border border-line-strong p-7 sm:flex-row sm:gap-8">
                   <div className="flex flex-1 flex-col gap-1.5">
                     <span data-count="68" data-suffix="%" className="font-display text-5xl leading-[58px] font-bold text-accent">68%</span>
@@ -136,6 +149,12 @@ export default function ArticlePage() {
                   </div>
                 </div>
               </section>
+
+              <aside data-reveal aria-label="Quote" className="flex flex-col gap-4 rounded-sm bg-navy-900 p-7 text-white md:p-9">
+                <span aria-hidden className="font-display text-5xl leading-none text-[#C8963E]">“</span>
+                <p className="font-display text-[22px] leading-8 font-medium md:text-[26px] md:leading-9">The safest place for Arabic customer data is the country it came from. Design for that first, then choose the model.</p>
+                <span className="font-mono text-xs tracking-[0.14em] text-white/70 uppercase">GulfNext Digital editorial team</span>
+              </aside>
 
               <section aria-labelledby="models" className="flex scroll-mt-32 flex-col gap-6 border-t border-line pt-9">
                 <SectionTitle n="03" id="models">Private vs public models</SectionTitle>
@@ -164,6 +183,13 @@ export default function ArticlePage() {
 
               <section aria-labelledby="start" className="flex scroll-mt-32 flex-col gap-5 border-t border-line pt-9">
                 <SectionTitle n="04" id="start">Where to start</SectionTitle>
+                <figure data-reveal className="flex flex-col gap-3">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-sand-100">
+                    <Image src="/img/article-pilot.webp" alt="A Gulf team testing an Arabic AI assistant on a laptop in a Riyadh office" fill sizes="(min-width:1280px) 720px, 100vw" className="object-cover" />
+                  </div>
+                  <figcaption className="text-sm text-muted">A focused pilot on one high volume use case shows results in weeks and builds the case to scale.</figcaption>
+                </figure>
+
                 <ol className="flex flex-col gap-5">
                   {steps.map((s, i) => (
                     <li key={s} data-reveal className="flex items-center gap-4 rounded-sm bg-surface px-5 py-[18px]">
@@ -173,6 +199,10 @@ export default function ArticlePage() {
                   ))}
                 </ol>
               </section>
+
+              <blockquote data-reveal className="border-l-2 border-primary py-3 pl-7 font-display text-[22px] leading-[32px] font-semibold text-accent md:text-[26px] md:leading-9">
+                “Start small, in Arabic, inside the Gulf. Scale what works.”
+              </blockquote>
 
               <div className="lg:hidden">
                 <ShareButtons path={path} title={f.title} />

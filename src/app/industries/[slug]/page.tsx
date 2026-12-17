@@ -73,8 +73,11 @@ export default async function IndustryPage({ params }: Params) {
         <div data-reveal className="flex flex-col gap-5">
           <Eyebrow>THE CHALLENGE</Eyebrow>
           <h2 id="problems-title" className="h2 text-fg">What slows {s.name.toLowerCase()} teams down.</h2>
+          <figure className="relative mt-4 aspect-[4/3] w-full overflow-hidden rounded-sm bg-sand-100">
+            <Image src={p.scene.src} alt={p.scene.alt} fill sizes="(min-width:1024px) 560px, 100vw" className="object-cover" />
+          </figure>
         </div>
-        <ul className="grid gap-px border border-line bg-line sm:grid-cols-2">
+        <ul className="grid gap-px self-end border border-line bg-line sm:grid-cols-2">
           {p.problems.map((x, i) => (
             <li key={x} data-reveal className="flex flex-col gap-3 bg-bg p-6">
               <span className="font-mono text-xs text-accent">0{i + 1}</span>
@@ -108,8 +111,11 @@ export default async function IndustryPage({ params }: Params) {
         <div data-reveal className="flex flex-col gap-5">
           <Eyebrow>SERVICES AND PLATFORMS</Eyebrow>
           <h2 id="fit-title" className="h2 text-fg">What we use.</h2>
+          <figure className={`relative mt-4 aspect-[16/10] w-full overflow-hidden rounded-sm ${p.product.contain ? "bg-sand-100" : "bg-navy-900"}`}>
+            <Image src={p.product.src} alt={p.product.alt} fill sizes="(min-width:1024px) 560px, 100vw" className={p.product.contain ? "object-contain object-top p-4" : "object-cover"} />
+          </figure>
         </div>
-        <div className="flex flex-col gap-8">
+        <div className="flex flex-col justify-end gap-8">
           {[["Services", services], ["Our platforms", platforms]].filter(([, l]) => (l as typeof services).length).map(([label, list]) => (
             <div key={label as string} className="flex flex-col gap-3">
               <h3 className="font-mono text-xs tracking-[0.14em] text-muted uppercase">{label as string}</h3>
