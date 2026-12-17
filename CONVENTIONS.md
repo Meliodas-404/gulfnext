@@ -20,14 +20,35 @@ Next.js 15 App Router + TypeScript, Tailwind v4, `motion` (Framer Motion, import
 - `data-parallax="0.15"` on hero background images (wrap in an overflow hidden parent).
 - Hover micro interactions: cards `transition-colors hover:border-primary`, image zoom `group-hover:scale-105 transition-transform duration-700`, rows `hover:bg-surface`.
 
-## Tokens (Tailwind classes) — never hardcode hex for text/bg except brand gradients
-- Backgrounds: `bg-bg`, `bg-surface`, `bg-surface-2`, `bg-navy`, fills `bg-primary`, `bg-primary-strong`.
-- Text: `text-fg` (headings), `text-body` (paragraphs), `text-muted`, `text-subtle` (small labels), `text-accent` for any blue TEXT (links, numbers, eyebrows). Use `text-primary` ONLY for decorative non text. On `bg-primary` use `text-ink`.
-- Lines: `border-line`, `border-line-strong`. Radius: `rounded-sm` (2px) everywhere.
-- Fonts: `font-display` (Montserrat headings), `font-sans` (Inter), `font-mono` (labels), `font-arabic` (+ `lang="ar" dir="rtl"` on Arabic text).
-- Type: hero `<h1 className="h1">`, section `<h2 className="h2">`, eyebrow via `<Eyebrow>`, lead text `lead`. Exactly one h1 per page, h2 per section, h3 for cards.
-- Layout: wrap content in `container-x` (max 1440, 20/40/76px gutters). Section spacing `section-y` (96px mobile, 160px desktop).
-- Both themes must work: dark is default, `[data-theme=light]` swaps tokens automatically if you use the classes above. Photos with dark overlays may keep a dark overlay in both themes; text on top of photos must then be `text-white`/`text-white/80`.
+## Design system v2 (Dec 17 brief) — tokens live in src/app/globals.css
+
+Brand palette (the only hues allowed):
+
+| Token | Hex | Use |
+|---|---|---|
+| navy-900 | #0B1F3A | Header, hero, footer backgrounds; headings on light. Page ground in dark mode |
+| navy-700 | #163559 | Cards on dark, hover. Cards and alternate sections in dark mode |
+| teal-600 | #0B7A75 | Primary buttons, links, active nav, icons (light) |
+| teal-400 | #2FB7AE | Accents on dark only (links and icons in dark mode) |
+| gold-500 | #C8963E | One highlight per section: stat numbers (dark), underline accents |
+| sand-50 | #FAF7F0 | Page background (light) |
+| sand-100 | #F1EBDD | Alternate sections, table stripes |
+| ink-900 | #111827 | Body text on light |
+| slate-600 | #526070 | Secondary text, captions |
+| line | #E2DBCB | Borders and dividers |
+
+Semantic classes: `bg-bg`, `bg-surface`, `bg-sand-100`, `bg-navy-900`, `bg-navy-700`, `text-fg`, `text-body`, `text-muted`,
+`text-accent`, `text-highlight` (teal 600 on light, gold on dark), `border-line`. Never hardcode other hex values.
+
+Themes: light is the default; dark (`data-theme="dark"`) uses pure neutral dark grounds (#0A0A0A page, #141414 cards,
+#050505 deep sections) with sand text, teal 400 accents and gold highlights. Toggle lives in the nav; choice saved in localStorage `gn-theme`.
+
+Rules: alternate sand and navy sections; at most two accent colours per section; one primary button style (teal;
+gold outline or white on dark); secondary is outlined; no gradients on buttons; WCAG AA contrast (no teal 400 or gold
+text on light); status colours only in forms; 2px radius; Inter for English, IBM Plex Sans Arabic for Arabic, same scale.
+
+Visual language: practices use the glass icon set (svc-*.webp, practice-*.webp, svc-teams-glass.webp) everywhere.
+Tech stacks use real brand marks (`TechIcon`). Supporting photography for page breaks; no decorative filler.
 
 ## Responsive rules
 - Mobile first. Multi column rows: stack on mobile, 2 cols at `md`, design layout at `lg`/`xl`. Never horizontal scroll (tables: wrap in `overflow-x-auto` with min width, or convert to stacked rows on mobile).

@@ -46,15 +46,15 @@ export default function GlassChevron({ className }: { className?: string }) {
     const mat = new THREE.MeshPhysicalMaterial({
       color: new THREE.Color("#7fcdf2"), metalness: 0, roughness: 0.08,
       transmission: 0.92, thickness: 1.4, ior: 1.45, clearcoat: 1, clearcoatRoughness: 0.05,
-      attenuationColor: new THREE.Color("#45b1e5"), attenuationDistance: 2.2, envMapIntensity: 1.4,
+      attenuationColor: new THREE.Color("#2FB7AE"), attenuationDistance: 2.2, envMapIntensity: 1.4,
     });
     const mesh = new THREE.Mesh(geo, mat);
     mesh.rotation.set(-0.15, -0.5, 0.05);
     scene.add(mesh);
 
-    const key = new THREE.DirectionalLight("#bfe9ff", 2.2); key.position.set(3, 4, 5); scene.add(key);
-    const rim = new THREE.DirectionalLight("#45b1e5", 3); rim.position.set(-4, -2, -3); scene.add(rim);
-    scene.add(new THREE.AmbientLight("#1b3a66", 0.6));
+    const key = new THREE.DirectionalLight("#cdeeea", 2.2); key.position.set(3, 4, 5); scene.add(key);
+    const rim = new THREE.DirectionalLight("#2FB7AE", 3); rim.position.set(-4, -2, -3); scene.add(rim);
+    scene.add(new THREE.AmbientLight("#163559", 0.6));
 
     const resize = () => {
       const { clientWidth: w, clientHeight: h } = el;

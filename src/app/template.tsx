@@ -43,7 +43,7 @@ export default function Template({ children }: { children: React.ReactNode }) {
     <>
       <motion.div
         aria-hidden
-        className="pointer-events-none fixed inset-0 z-[98] flex items-center justify-center overflow-hidden bg-[#05070D]"
+        className="pointer-events-none fixed inset-0 z-[98] flex items-center justify-center overflow-hidden bg-navy-900"
         initial={{ clipPath: "polygon(0% 0%, 100% 0%, 100% 50%, 100% 100%, 0% 100%, 0% 50%)" }}
         animate={{
           clipPath: [
@@ -56,7 +56,7 @@ export default function Template({ children }: { children: React.ReactNode }) {
       >
         {/* glow */}
         <motion.div
-          className="absolute size-[640px] rounded-full bg-[radial-gradient(circle,rgba(69,177,229,0.20)_0%,transparent_62%)]"
+          className="absolute size-[640px] rounded-full bg-[radial-gradient(circle,rgba(47,183,174,0.20)_0%,transparent_62%)]"
           initial={{ opacity: 0, scale: 0.7 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, ease: out }}
         />
 
@@ -66,17 +66,17 @@ export default function Template({ children }: { children: React.ReactNode }) {
             <svg viewBox="-3 -3 101 140" className="h-[1.62em] w-auto overflow-visible">
               <defs>
                 <linearGradient id="tr-shine" x1="0" x2="1" y1="0" y2="0">
-                  <stop offset="0" stopColor="#45B1E5" />
-                  <stop offset="0.45" stopColor="#45B1E5" />
-                  <stop offset="0.5" stopColor="#E6F6FF" />
-                  <stop offset="0.55" stopColor="#45B1E5" />
-                  <stop offset="1" stopColor="#45B1E5" />
+                  <stop offset="0" stopColor="#2FB7AE" />
+                  <stop offset="0.45" stopColor="#2FB7AE" />
+                  <stop offset="0.5" stopColor="#E3F5F3" />
+                  <stop offset="0.55" stopColor="#2FB7AE" />
+                  <stop offset="1" stopColor="#2FB7AE" />
                 </linearGradient>
                 <clipPath id="tr-clip"><path d={CHEV} /></clipPath>
               </defs>
-              <motion.path d={CHEV} fill="none" stroke="#45B1E5" strokeWidth="2.5" strokeLinejoin="round"
+              <motion.path d={CHEV} fill="none" stroke="#2FB7AE" strokeWidth="2.5" strokeLinejoin="round"
                 initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.45, ease: "easeInOut" }} />
-              <motion.path d={CHEV} fill="#45B1E5"
+              <motion.path d={CHEV} fill="#2FB7AE"
                 initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.32, duration: 0.25 }} />
               <g clipPath="url(#tr-clip)">
                 <motion.rect y="-10" width="200" height="160" fill="url(#tr-shine)" style={{ mixBlendMode: "screen" }}
@@ -88,7 +88,7 @@ export default function Template({ children }: { children: React.ReactNode }) {
                 {word.map((ch, i) => (
                   <span key={i} className="inline-block overflow-hidden pb-[0.06em]">
                     <motion.span
-                      className={`inline-block ${ch === "G" || ch === "N" ? "text-[#45B1E5]" : ""}`}
+                      className={`inline-block ${ch === "G" || ch === "N" ? "text-[#2FB7AE]" : ""}`}
                       initial={{ y: "110%" }} animate={{ y: 0 }}
                       transition={{ delay: 0.2 + i * 0.035, duration: 0.55, ease: out }}
                     >
@@ -108,7 +108,7 @@ export default function Template({ children }: { children: React.ReactNode }) {
 
           {/* Accent line + page name */}
           <div className="flex w-[260px] flex-col items-center gap-3 md:w-[340px]">
-            <motion.span className="h-px w-full origin-left bg-[#45B1E5]"
+            <motion.span className="h-px w-full origin-left bg-[#2FB7AE]"
               initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ delay: 0.35, duration: 0.5, ease: out }} />
             <span className="overflow-hidden">
               <motion.span className="block font-mono text-[11px] tracking-[0.2em] text-[#94A3B8] uppercase"

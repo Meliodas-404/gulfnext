@@ -33,17 +33,17 @@ export function KioskUseCases() {
   const c = cases[active];
 
   return (
-    <section aria-labelledby="joya-kiosk" className="bg-[radial-gradient(ellipse_60%_70%_at_70%_50%,#0b2a5c_0%,#05070d_70%)] py-24 lg:py-40">
+    <section aria-labelledby="joya-kiosk" className="bg-[radial-gradient(ellipse_60%_70%_at_70%_50%,var(--navy-700)_0%,var(--navy-900)_70%)] py-24 lg:py-40">
       <div className="container-x flex flex-col items-center gap-16 lg:flex-row lg:gap-20">
         <div className="flex w-full flex-1 flex-col gap-10">
           <div data-reveal className="flex flex-col gap-5">
-            <span className="font-mono text-xs tracking-[0.16em] text-[#45b1e5]">[ JOYA ON EVERY FRONT DESK ]</span>
+            <span className="font-mono text-xs tracking-[0.16em] text-[#2FB7AE]">[ JOYA ON EVERY FRONT DESK ]</span>
             <h2 id="joya-kiosk" className="h2 text-white">One kiosk. Every front desk.</h2>
             <p className="max-w-[520px] text-[17px] leading-7 text-[#94a3b8]">
               Pick a use case to see Joya change her greeting, uniform and workflow live on the kiosk.
             </p>
           </div>
-          <div role="tablist" aria-label="Joya use cases" aria-orientation="vertical" className="flex w-full max-w-[560px] flex-col border-t border-[#1e293b]">
+          <div role="tablist" aria-label="Joya use cases" aria-orientation="vertical" className="flex w-full max-w-[560px] flex-col border-t border-[var(--line)]">
             {cases.map((u, i) => {
               const on = i === active;
               const Icon = u.icon;
@@ -56,16 +56,16 @@ export function KioskUseCases() {
                   aria-controls="uc-panel"
                   onClick={() => setActive(i)}
                   className={clsx(
-                    "flex items-center gap-4 border-b border-l-2 border-b-[#1e293b] px-4 py-5 text-left transition-colors duration-300",
-                    on ? "border-l-[#45b1e5] bg-[#45b1e5]/10" : "border-l-transparent hover:bg-white/[0.03]",
+                    "flex items-center gap-4 border-b border-l-2 border-b-[var(--line)] px-4 py-5 text-left transition-colors duration-300",
+                    on ? "border-l-[#2FB7AE] bg-[#2FB7AE]/10" : "border-l-transparent hover:bg-white/[0.03]",
                   )}
                 >
-                  <Icon aria-hidden strokeWidth={1.7} className={clsx("size-[22px] shrink-0 transition-colors", on ? "text-[#45b1e5]" : "text-[#64748b]")} />
+                  <Icon aria-hidden strokeWidth={1.7} className={clsx("size-[22px] shrink-0 transition-colors", on ? "text-[#2FB7AE]" : "text-[#64748b]")} />
                   <span className="flex flex-1 flex-col gap-1">
                     <span className={clsx("font-display text-lg leading-[22px] font-bold", on ? "text-white" : "text-[#cbd5e1]")}>{u.title}</span>
                     <span className={clsx("text-sm leading-[18px]", on ? "text-[#94a3b8]" : "text-[#64748b]")}>{u.desc}</span>
                   </span>
-                  {on && <span className="font-mono text-[11px] text-[#45b1e5]">LIVE</span>}
+                  {on && <span className="font-mono text-[11px] text-[#2FB7AE]">LIVE</span>}
                 </button>
               );
             })}
@@ -74,13 +74,13 @@ export function KioskUseCases() {
 
         {/* Kiosk */}
         <div data-reveal className="flex w-full max-w-[440px] shrink-0 flex-col items-center">
-          <div className="flex w-full max-w-[400px] flex-col rounded-sm border border-[#2a3446] bg-[linear-gradient(180deg,#1a2233_0%,#0b0f18_100%)] p-4 shadow-[0_60px_120px_rgba(11,95,184,0.35)]">
+          <div className="flex w-full max-w-[400px] flex-col rounded-sm border border-[var(--line-strong)] bg-[linear-gradient(180deg,#1a2233_0%,#0b0f18_100%)] p-4 shadow-[0_60px_120px_rgba(11,95,184,0.35)]">
             <div className="flex items-center justify-between px-1.5 pt-1 pb-3">
-              <svg aria-hidden width="12" height="17" viewBox="0 0 95 134"><path d="M0 0 L0 33 L53 67 L0 101 L0 134 L90 76 Q100 67 90 58 Z" fill="#45B1E5" /></svg>
+              <svg aria-hidden width="12" height="17" viewBox="0 0 95 134"><path d="M0 0 L0 33 L53 67 L0 101 L0 134 L90 76 Q100 67 90 58 Z" fill="#2FB7AE" /></svg>
               <span className="size-2 rounded-full bg-[#334155]" />
             </div>
             <div id="uc-panel" role="tabpanel" aria-labelledby={`uc-tab-${active}`} className="relative aspect-[368/600] w-full overflow-hidden rounded-sm">
-              <Image src="/img/joya-kiosk-lobby.webp" alt="" fill sizes="368px" className="object-cover" />
+              <Image src="/img/joya-kiosk-lobby.webp" alt="Joya on a kiosk in a hotel lobby" fill sizes="368px" className="object-cover" />
               <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,26,58,0.25)_0%,rgba(6,26,58,0.1)_50%,rgba(5,7,13,0.55)_100%)]" />
               <div className="absolute top-[10%] left-[6.5%] h-[95.5%] w-[87%]">
                 <Image src="/img/joya-hotel-blue.webp" alt="Joya, the AI receptionist, on the kiosk screen" fill sizes="320px" className="object-cover" />
@@ -88,17 +88,17 @@ export function KioskUseCases() {
               <div className="relative flex justify-between p-4">
                 <AnimatePresence mode="wait">
                   <motion.span key={c.label} initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }} transition={{ duration: 0.25 }}
-                    className="rounded-sm bg-[#05070d]/50 px-2 py-[5px] font-mono text-[10px] leading-3 tracking-[0.12em] text-white">
+                    className="rounded-sm bg-navy-900/50 px-2 py-[5px] font-mono text-[10px] leading-3 tracking-[0.12em] text-white">
                     {c.label}
                   </motion.span>
                 </AnimatePresence>
-                <span className="rounded-sm bg-[#05070d]/50 px-2 py-[5px] font-mono text-[10px] leading-3 text-white">AR | EN</span>
+                <span className="rounded-sm bg-navy-900/50 px-2 py-[5px] font-mono text-[10px] leading-3 text-white">AR | EN</span>
               </div>
-              <div className="absolute inset-x-4 bottom-4 rounded-sm border border-white/15 bg-[#05070d]/80 p-3.5" aria-live="polite">
+              <div className="absolute inset-x-4 bottom-4 rounded-sm border border-white/15 bg-navy-900/80 p-3.5" aria-live="polite">
                 <AnimatePresence mode="wait">
                   <motion.div key={active} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.3 }} className="flex flex-col gap-1.5">
                     <p lang="ar" dir="rtl" className="font-arabic text-[15px] leading-[18px] text-white">{c.ar}</p>
-                    <p className="text-[13px] leading-4 text-[#c7d7ea]">{c.en}</p>
+                    <p className="text-[13px] leading-4 text-[#F1EBDD]">{c.en}</p>
                   </motion.div>
                 </AnimatePresence>
               </div>
@@ -109,7 +109,7 @@ export function KioskUseCases() {
                   {...(isArabic(a) ? { lang: "ar", dir: "rtl" } : {})}
                   className={clsx(
                     "flex flex-1 items-center justify-center rounded-sm p-3 text-center text-[13px] leading-4",
-                    i === 0 ? "bg-[#45b1e5] font-semibold text-[#05070d]" : "border border-[#2a3446] text-[#e2e8f0]",
+                    i === 0 ? "bg-[#2FB7AE] font-semibold text-[var(--navy-900)]" : "border border-[var(--line-strong)] text-[#e2e8f0]",
                     isArabic(a) && "font-arabic",
                   )}>
                   {a}
@@ -117,8 +117,8 @@ export function KioskUseCases() {
               ))}
             </div>
           </div>
-          <div aria-hidden className="h-[120px] w-[90px] border-x border-[#2a3446] bg-[linear-gradient(180deg,#141b29_0%,#0b0f18_100%)]" />
-          <div aria-hidden className="h-3.5 w-[260px] rounded-sm border border-[#2a3446] bg-[#141b29]" />
+          <div aria-hidden className="h-[120px] w-[90px] border-x border-[var(--line-strong)] bg-[linear-gradient(180deg,#141b29_0%,#0b0f18_100%)]" />
+          <div aria-hidden className="h-3.5 w-[260px] rounded-sm border border-[var(--line-strong)] bg-[#141b29]" />
         </div>
       </div>
     </section>

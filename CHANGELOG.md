@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. This project follows [Semantic Versioning](https://semver.org).
 
+## [1.3.0] - 2026-12-17
+
+### Changed
+- Applied the 17 December change brief: real contact details, five social profiles, new navy, teal, sand and gold palette (light and pure dark themes), restructured navigation, footer and home page, new Leadership page, Services (five practices, Technology, Engagement models), seven industry profiles, legal content, lead form endpoint, consent gated analytics, SEO metadata and structured data.
+- All site imagery regraded to the brand palette from full resolution sources.
+
 ## [1.2.0] - 2026-12-15
 
 ### Changed

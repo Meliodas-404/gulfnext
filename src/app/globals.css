@@ -2,48 +2,68 @@
 
 /* ───────── Design tokens (mirrors the Paper design system) ───────── */
 :root {
-  --bg: #05070d;
-  --surface: #0a0f1a;
-  --surface-2: #111827;
-  --line: #1e293b;
-  --line-strong: #2a3446;
-  --text: #ffffff;
-  --text-muted: #94a3b8;
-  --text-subtle: #8190a5; /* 5.9:1 on --bg (WCAG AA) */
-  --body: #cbd5e1;
-  --ink: #05070d;
-  --accent: #45b1e5;      /* accent TEXT colour: 8.2:1 on dark */
-  --primary: #45b1e5;     /* accent FILL colour (buttons, bars) */
-  --primary-strong: #0b5fb8;
-  --on-primary: #05070d;
-  --navy: #061a3a;
-  --success: #22c55e;
-  --danger: #ef4444;
-  --glass: rgba(5, 7, 13, 0.72);
-  --desert-top: 70%; --desert-mid: 25%; --desert-low: 75%;
-  color-scheme: dark;
-}
+  /* Brand palette (Dec 17 change brief). One theme only. */
+  --navy-900: #0b1f3a;  /* header, hero and footer backgrounds, headings on light */
+  --navy-700: #163559;  /* cards on dark sections, hover states */
+  --teal-600: #0b7a75;  /* primary buttons, links, active nav, icons */
+  --teal-400: #2fb7ae;  /* accents on dark backgrounds only */
+  --gold-500: #c8963e;  /* one highlight per section at most, never as text on light */
+  --sand-50: #faf7f0;   /* default page background */
+  --sand-100: #f1ebdd;  /* alternating sections, table stripes */
+  --ink-900: #111827;   /* body text on light */
+  --slate-600: #526070; /* secondary text, captions */
 
-:root[data-theme="light"] {
-  /* Warm, quiet, editorial light theme */
-  --bg: #f2f0ed;
-  --surface: #faf9f7;
-  --surface-2: #e9e6e1;
-  --line: #dedad3;
-  --line-strong: #c9c4bb;
-  --text: #0c0d10;
-  --text-muted: #55585f;
-  --text-subtle: #62656c; /* 5.3:1 on --bg */
-  --body: #3a3d44;
-  --ink: #0c0d10;
-  --accent: #0a5aad;      /* 6.1:1 on --bg */
-  --primary: #0c0d10;     /* primary buttons are ink, accent stays for detail */
+  /* Semantic tokens used by components */
+  --bg: var(--sand-50);
+  --surface: #ffffff;
+  --surface-2: var(--sand-100);
+  --line: #e2dbcb;
+  --line-strong: #cfc6b2;
+  --text: var(--navy-900);
+  --text-muted: var(--slate-600);
+  --text-subtle: var(--slate-600); /* 5.9:1 on sand-50 */
+  --body: var(--ink-900);
+  --ink: var(--navy-900);
+  --accent: var(--teal-600);       /* 5.1:1 on sand-50 */
+  --primary: var(--teal-600);
   --on-primary: #ffffff;
-  --navy: #e9e6e1;
-  --glass: rgba(242, 240, 237, 0.82);
-  /* Let the desert show through in light mode; text sits on the top fade. */
+  --primary-strong: #095f5b;       /* teal hover */
+  --highlight: var(--teal-600);    /* stat numbers on light (gold text fails contrast here) */
+  --navy: var(--sand-100);         /* legacy alias: soft alternate panel */
+  --success: #15803d;
+  --danger: #b91c1c;
+  --warning: #b45309;
+  --glass: rgba(250, 247, 240, 0.86);
   --desert-top: 55%; --desert-mid: 0%; --desert-low: 45%;
   color-scheme: light;
+}
+
+/* Dark mode: the same brand palette, inverted. Navy surfaces, sand text, teal 400 accents. */
+:root[data-theme="dark"] {
+  /* Dark mode: pure, neutral dark grounds (no navy cast). Brand accents carry the identity:
+     sand text, teal 400 links and icons, gold 500 for the one highlight per section. */
+  --navy-900: #050505;        /* "dark sections" go a step deeper than the page */
+  --navy-700: #161616;        /* cards on dark sections */
+  --sand-50: #0a0a0a;
+  --sand-100: #121212;        /* alternate sections */
+  --bg: #0a0a0a;
+  --surface: #141414;         /* cards */
+  --surface-2: #121212;
+  --line: #262626;
+  --line-strong: #363636;
+  --text: #faf7f0;            /* sand 50 headings: 18.9:1 */
+  --body: #f1ebdd;            /* sand 100 body */
+  --text-muted: #b8b1a3;      /* warm grey: 9.1:1 */
+  --text-subtle: #b8b1a3;
+  --ink: #faf7f0;
+  --accent: #2fb7ae;          /* teal 400: 8.4:1 */
+  --highlight: #c8963e;       /* gold 500: 7.2:1 */
+  --primary: #0b7a75;
+  --on-primary: #ffffff;
+  --primary-strong: #2fb7ae;
+  --navy: #121212;
+  --glass: rgba(10, 10, 10, 0.82);
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -59,13 +79,22 @@
   --color-ink: var(--ink);
   --color-primary: var(--primary);
   --color-accent: var(--accent);
+  --color-highlight: var(--highlight);
   --color-primary-strong: var(--primary-strong);
   --color-on-primary: var(--on-primary);
+  --color-navy-900: var(--navy-900);
+  --color-navy-700: var(--navy-700);
+  --color-teal-600: var(--teal-600);
+  --color-teal-400: var(--teal-400);
+  --color-gold-500: var(--gold-500);
+  --color-sand-50: var(--sand-50);
+  --color-sand-100: var(--sand-100);
+  --color-warning: var(--warning);
   --color-navy: var(--navy);
   --color-success: var(--success);
   --color-danger: var(--danger);
 
-  --font-display: var(--font-montserrat), system-ui, sans-serif;
+  --font-display: var(--font-inter), system-ui, sans-serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
   --font-arabic: var(--font-plex-arabic), system-ui, sans-serif;
@@ -159,12 +188,9 @@ html.lenis, html.lenis body { height: auto; }
 /* Glow wordmark (footer) follows the pointer via --mx / --my */
 .glow-word {
   color: transparent;
-  background-image: radial-gradient(circle at var(--mx, 38%) var(--my, 55%), #8fd4f5 0%, #45b1e5 6%, rgba(69,177,229,0.35) 14%, #101827 28%, #0c1220 100%);
+  background-image: radial-gradient(circle at var(--mx, 38%) var(--my, 55%), #e6c07a 0%, #c8963e 6%, rgba(47,183,174,0.45) 16%, rgba(255,255,255,0.16) 30%, rgba(255,255,255,0.08) 100%);
   -webkit-background-clip: text;
   background-clip: text;
-}
-:root[data-theme="light"] .glow-word {
-  background-image: radial-gradient(circle at var(--mx, 38%) var(--my, 55%), #0b5fb8 0%, #45b1e5 8%, rgba(69,177,229,0.35) 16%, #dbe5ef 30%, #e8eef5 100%);
 }
 
 /* ───────── Musemind style motion, in our design system ───────── */
@@ -185,3 +211,6 @@ html.lenis, html.lenis body { height: auto; }
 .cursor-dot[data-state="label"] { width: 88px; height: 88px; margin: -44px 0 0 -44px; background: var(--primary); }
 .cursor-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); opacity: 0; transition: opacity .2s; }
 .cursor-dot[data-state="label"] .cursor-label { opacity: 1; }
+
+/* Dark mode: navy sections share the page ground, so mark their edges to keep the section rhythm. */
+:root[data-theme="dark"] .bg-navy-900 { box-shadow: inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line); }

@@ -57,7 +57,7 @@ export default function StoryScene({ progress }: { progress: RefObject<number> }
     geo.center(); geo.scale(0.024, -0.024, 0.024);
     // Ice glass that reads on any background: reflective, see through, bright bevel edges.
     const mat = new THREE.MeshPhysicalMaterial({
-      color: "#d6f0ff", roughness: 0.03, metalness: 0, transparent: true, opacity: 0,
+      color: "#d3f1ee", roughness: 0.03, metalness: 0, transparent: true, opacity: 0,
       clearcoat: 1, clearcoatRoughness: 0.02, iridescence: 0.35, iridescenceIOR: 1.3,
       envMapIntensity: 3.2, side: THREE.DoubleSide, depthWrite: false, specularIntensity: 1,
     });
@@ -67,7 +67,7 @@ export default function StoryScene({ progress }: { progress: RefObject<number> }
 
     const N = 140;
     const shardGeo = new THREE.TetrahedronGeometry(0.1);
-    const shardMat = new THREE.MeshPhysicalMaterial({ color: "#d6f0ff", roughness: 0.03, clearcoat: 1, envMapIntensity: 3, transparent: true, opacity: 0.75 });
+    const shardMat = new THREE.MeshPhysicalMaterial({ color: "#d3f1ee", roughness: 0.03, clearcoat: 1, envMapIntensity: 3, transparent: true, opacity: 0.75 });
     const shards = new THREE.InstancedMesh(shardGeo, shardMat, N);
     const targets: THREE.Vector3[] = [], starts: THREE.Vector3[] = [], spins: THREE.Vector3[] = [];
     while (targets.length < N) {
@@ -79,10 +79,10 @@ export default function StoryScene({ progress }: { progress: RefObject<number> }
     }
     group.add(shards);
 
-    const key = new THREE.DirectionalLight("#bfe9ff", 2.4); key.position.set(3, 4, 6); scene.add(key);
-    const rim = new THREE.DirectionalLight("#45b1e5", 3); rim.position.set(-4, -2, -3); scene.add(rim);
-    const glow = new THREE.PointLight("#45b1e5", 0, 12); glow.position.set(0, 0, 3); scene.add(glow);
-    scene.add(new THREE.AmbientLight("#1b3a66", 0.6));
+    const key = new THREE.DirectionalLight("#cdeeea", 2.4); key.position.set(3, 4, 6); scene.add(key);
+    const rim = new THREE.DirectionalLight("#2FB7AE", 3); rim.position.set(-4, -2, -3); scene.add(rim);
+    const glow = new THREE.PointLight("#2FB7AE", 0, 12); glow.position.set(0, 0, 3); scene.add(glow);
+    scene.add(new THREE.AmbientLight("#163559", 0.6));
 
     const resize = () => {
       const { clientWidth: w, clientHeight: h } = el;

@@ -4,6 +4,9 @@ import { useRouter } from "next/navigation";
 import clsx from "clsx";
 import { ChevronDown, Wrench, Users, Monitor, Briefcase } from "lucide-react";
 import { Button } from "@/components/ui";
+import { FormGuard } from "@/components/FormGuard";
+import { submitLead } from "@/lib/lead";
+import { practices } from "@/lib/site";
 
 export type Intent = "project" | "partner" | "demo" | "careers";
 
@@ -22,10 +25,20 @@ const titles: Record<Intent, string> = {
 };
 
 const extra: Record<Exclude<Intent, "careers">, { label: string; options: string[] }> = {
-  project: { label: "Budget range", options: ["Under AED 100K", "AED 100K to 500K", "AED 500K to 2M", "Above AED 2M"] },
+  project: {
+    label: "Budget range",
+    options: [
+      "Under AED 100K", "AED 100K to 500K", "AED 500K to 2M", "Above AED 2M",
+      "Under SAR 100K", "SAR 100K to 500K", "SAR 500K to 2M", "Above SAR 2M",
+      "Under USD 25K", "USD 25K to 150K", "USD 150K to 500K", "Above USD 500K",
+      "Not sure yet",
+    ],
+  },
   partner: { label: "Partner type", options: ["Referral", "Reseller", "Strategic", "Not sure yet"] },
   demo: { label: "Platform", options: ["Joya", "Business Brain", "Beto", "All three"] },
 };
+
+const services = [...practices.map((p) => p.name), "A platform: Joya, Business Brain or Beto", "Something else"];
 
 const countries = ["United Arab Emirates", "Saudi Arabia", "Qatar", "Kuwait", "Oman", "Bahrain", "Other"];
 
@@ -56,6 +69,7 @@ export function ContactForm({ initial, aside }: { initial: Intent; aside: ReactN
   }, []);
   const [errors, setErrors] = useState<Errors>({});
   const [busy, setBusy] = useState(false);
+  const [failure, setFailure] = useState<string | null>(null);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const router = useRouter();
 
@@ -72,16 +86,21 @@ export function ContactForm({ initial, aside }: { initial: Intent; aside: ReactN
     refs.current[next]?.focus();
   };
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const errs = validate(new FormData(e.currentTarget));
+    const form = e.currentTarget;
+    const errs = validate(new FormData(form));
     setErrors(errs);
+    setFailure(null);
     const first = Object.keys(errs)[0];
     if (first) {
-      (e.currentTarget.elements.namedItem(first) as HTMLElement | null)?.focus();
+      (form.elements.namedItem(first) as HTMLElement | null)?.focus();
       return;
     }
+    if (!form.reportValidity()) return;
     setBusy(true);
+    const err = await submitLead(form, intent);
+    if (err) { setFailure(err); setBusy(false); return; }
     router.push("/thank-you");
   };
 
@@ -137,7 +156,7 @@ export function ContactForm({ initial, aside }: { initial: Intent; aside: ReactN
               <Button href="/careers">View open roles</Button>
             </div>
           ) : (
-            <form noValidate onSubmit={onSubmit} onBlur={onBlur} className="flex flex-col gap-4" aria-labelledby="form-title">
+            <form noValidate onSubmit={onSubmit} aria-busy={busy} onBlur={onBlur} className="relative flex flex-col gap-4" aria-labelledby="form-title">
               <h2 id="form-title" className="pb-2 font-display text-2xl font-medium leading-[30px] text-fg">{titles[intent]}</h2>
               <input type="hidden" name="intent" value={intent} />
               <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -153,17 +172,25 @@ export function ContactForm({ initial, aside }: { initial: Intent; aside: ReactN
                 </div>
               </div>
               <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="f-phone" className={labelCls}>Phone (optional)</label>
+                  <input id="f-phone" name="phone" type="tel" autoComplete="tel" placeholder="Include your country code" className={clsx(field, "border-line-strong")} />
+                </div>
+                <Select key={`svc-${intent}`} id="f-service" name="service" label="Service" options={services} defaultValue={intent === "demo" ? services[5] : undefined} />
+              </div>
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                 <Select id="f-country" name="country" label="Country" options={countries} />
                 <Select key={intent} id="f-extra" name={intent === "project" ? "budget" : intent === "partner" ? "partnerType" : "platform"}
-                  label={extra[intent].label} options={extra[intent].options} defaultValue={intent === "project" ? "AED 100K to 500K" : undefined} />
+                  label={extra[intent].label} options={extra[intent].options} defaultValue={intent === "project" ? "Not sure yet" : undefined} />
               </div>
               <div className="flex flex-col gap-2">
                 <label htmlFor="f-message" className={labelCls}>What do you need?</label>
                 <textarea rows={5} placeholder="A few lines about your goals and timeline" {...inputProps("message")} className={clsx(inputProps("message").className, "min-h-[120px] resize-y")} />
                 <Err id="f-message-err" msg={errors.message} />
               </div>
-              <div className="flex flex-col-reverse items-start gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-xs leading-4 text-subtle">Protected under UAE and KSA PDPL.</p>
+              <FormGuard id="contact-consent" />
+              {failure && <p role="alert" className="rounded-sm border border-danger px-4 py-3 text-sm text-danger">{failure}</p>}
+              <div className="flex justify-end pt-2">
                 <Button type="submit">{busy ? "Sending" : "Send message"}</Button>
               </div>
             </form>

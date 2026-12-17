@@ -1,0 +1,24 @@
+"use client";
+import Link from "next/link";
+import { useState } from "react";
+
+/** Hidden anti-spam fields plus the PDPL consent line. Drop inside any lead form. */
+export function FormGuard({ id = "consent", dark = false }: { id?: string; dark?: boolean }) {
+  const [t] = useState(() => (typeof window === "undefined" ? 0 : Date.now()));
+  return (
+    <>
+      <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label htmlFor={`${id}-hp`}>Leave this field empty</label>
+        <input id={`${id}-hp`} name="company_website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
+      <input type="hidden" name="_t" value={t || ""} />
+      <label htmlFor={id} className={`flex items-start gap-2.5 text-[13px] leading-5 ${dark ? "text-white/80" : "text-muted"}`}>
+        <input id={id} name="consent" value="yes" type="checkbox" required className="mt-0.5 size-4 shrink-0 accent-[#0B7A75]" />
+        <span>
+          I agree that GulfNext Digital may use these details to reply to my enquiry, as described in the{" "}
+          <Link href="/legal#privacy" className={`underline underline-offset-2 ${dark ? "text-white" : "text-accent"}`}>privacy notice</Link> (UAE and KSA PDPL).
+        </span>
+      </label>
+    </>
+  );
+}

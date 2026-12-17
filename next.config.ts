@@ -6,7 +6,13 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: { formats: ["image/avif", "image/webp"], minimumCacheTTL: 60 * 60 * 24 * 365, deviceSizes: [390, 640, 828, 1080, 1440, 1920, 2560] },
   async redirects() {
-    return [{ source: "/platforms", destination: "/#platforms", permanent: false }];
+    return [
+      { source: "/platforms", destination: "/platforms/joya", permanent: false },
+      // Old site URLs (brief, section 6)
+      { source: "/technology", destination: "/services#technology", statusCode: 301 },
+      { source: "/why-us", destination: "/about#why-gulfnext", statusCode: 301 },
+      { source: "/engagements", destination: "/services#engagements", statusCode: 301 },
+    ];
   },
   async headers() {
     return [

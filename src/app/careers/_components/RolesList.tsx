@@ -2,7 +2,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import clsx from "clsx";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
+import { site } from "@/lib/site";
 import { jobs, teams, type Team } from "@/content/jobs";
 
 export function RolesList() {
@@ -38,15 +39,26 @@ export function RolesList() {
         <ul className="border-t border-line-strong">
           {list.map((j) => (
             <li key={j.title} className="border-b border-line">
-              <Link href={j.href} className="group flex flex-col gap-2 py-6 transition-colors hover:bg-surface md:flex-row md:items-center md:gap-0 md:py-[26px] md:pr-2">
-                <h3 className="flex-1 font-display text-[21px] font-bold leading-[26px] text-fg transition-colors group-hover:text-accent">{j.title}</h3>
+              <div className="group flex flex-col gap-3 py-6 md:flex-row md:items-center md:gap-0 md:py-[26px] md:pr-2">
+                <h3 className="flex-1 font-display text-[21px] font-bold leading-[26px] text-fg">
+                  {j.href ? <Link href={j.href} className="transition-colors hover:text-accent">{j.title}</Link> : j.title}
+                </h3>
                 <span className="flex flex-wrap items-center gap-x-4 gap-y-1 md:contents">
                   <span className="text-sm leading-[18px] text-muted md:w-40 md:shrink-0">{j.team}</span>
-                  <span className="text-sm leading-[18px] text-muted md:w-[120px] md:shrink-0">{j.city}</span>
-                  <span className="font-mono text-xs uppercase leading-4 text-subtle md:w-[110px] md:shrink-0">{j.type}</span>
+                  <span className="text-sm leading-[18px] text-muted md:w-[100px] md:shrink-0">{j.city}</span>
+                  <span className="font-mono text-xs uppercase leading-4 text-subtle md:w-[90px] md:shrink-0">{j.type}</span>
                 </span>
-                <ArrowRight aria-hidden className="hidden size-[18px] text-accent transition-transform group-hover:translate-x-1 md:block" />
-              </Link>
+                {j.href ? (
+                  <Link href={j.href} aria-label={`View role: ${j.title}`} className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-accent md:w-[150px] md:justify-end">
+                    View role <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
+                  </Link>
+                ) : (
+                  <a href={`mailto:${site.email}?subject=${encodeURIComponent(`Application: ${j.title}`)}`} aria-label={`Apply by email: ${j.title}`}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-accent md:w-[150px] md:justify-end">
+                    <Mail aria-hidden className="size-4" /> Apply by email
+                  </a>
+                )}
+              </div>
             </li>
           ))}
         </ul>

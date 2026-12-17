@@ -17,14 +17,18 @@ export function CookieBanner() {
   useEffect(() => {
     let saved: string | null = null;
     try { saved = localStorage.getItem(KEY); } catch {}
-    if (!saved) { const t = setTimeout(() => setOpen(true), 2200); return () => clearTimeout(t); }
-    const reopen = () => { setPrefs(true); setOpen(true); };
+    const reopen = () => {
+      try { const v = JSON.parse(localStorage.getItem(KEY) || "null"); if (v) setC({ necessary: true, analytics: !!v.analytics, marketing: !!v.marketing }); } catch {}
+      setPrefs(true); setOpen(true);
+    };
     window.addEventListener("gn:cookies", reopen);
-    return () => window.removeEventListener("gn:cookies", reopen);
+    const t = saved ? 0 : window.setTimeout(() => setOpen(true), 2200);
+    return () => { window.removeEventListener("gn:cookies", reopen); clearTimeout(t); };
   }, []);
 
   const save = (v: Consent) => {
     try { localStorage.setItem(KEY, JSON.stringify({ ...v, at: Date.now() })); } catch {}
+    window.dispatchEvent(new Event("gn:consent"));
     setOpen(false);
   };
 
@@ -43,7 +47,7 @@ export function CookieBanner() {
           </div>
           <p className="text-sm leading-[22px] text-muted">
             We use necessary cookies to run this site. With your consent we also use analytics to improve it.{" "}
-            <Link href="/legal" className="text-accent underline underline-offset-2">Cookie policy</Link>
+            <Link href="/legal#cookies" className="text-accent underline underline-offset-2">Cookie policy</Link>
           </p>
 
           {prefs && (
@@ -66,17 +70,14 @@ export function CookieBanner() {
             </div>
           )}
 
-          <div className="mt-5 flex flex-wrap gap-2">
-            <Button size="sm" icon="none" onClick={() => save({ necessary: true, analytics: true, marketing: true })}>Accept all</Button>
+          {/* Accept and Reject carry equal weight; Manage opens the choices. */}
+          <div className="mt-5 grid grid-cols-2 gap-2">
+            <Button size="sm" icon="none" variant="secondary" className="justify-center" onClick={() => save({ necessary: true, analytics: false, marketing: false })}>Reject all</Button>
+            <Button size="sm" icon="none" variant="secondary" className="justify-center" onClick={() => save({ necessary: true, analytics: true, marketing: true })}>Accept all</Button>
             {prefs ? (
-              <Button size="sm" icon="none" variant="secondary" onClick={() => save(c)}>Save choices</Button>
+              <Button size="sm" icon="none" variant="secondary" className="col-span-2 justify-center" onClick={() => save(c)}>Save my choices</Button>
             ) : (
-              <Button size="sm" icon="none" variant="secondary" onClick={() => save({ necessary: true, analytics: false, marketing: false })}>Necessary only</Button>
-            )}
-            {!prefs && (
-              <button onClick={() => setPrefs(true)} className="px-2 text-sm font-semibold text-muted transition-colors hover:text-fg">
-                Preferences
-              </button>
+              <button type="button" onClick={() => setPrefs(true)} className="col-span-2 py-2 text-sm font-semibold text-accent underline underline-offset-4 hover:text-primary-strong">Manage cookies</button>
             )}
           </div>
         </motion.div>

@@ -8,9 +8,9 @@ const out = [0.16, 1, 0.3, 1] as const;
 const COLS = 7;
 /* Gradient "signal" bars: Signal Sky into ink, with a pale highlight edge. */
 const BAR = [
-  "linear-gradient(180deg,#0B5FB8 0%,#45B1E5 30%,#05070D 62%,#C9E6F7 100%)",
-  "linear-gradient(180deg,#45B1E5 0%,#C9E6F7 35%,#1C2433 70%,#05070D 100%)",
-  "linear-gradient(180deg,#05070D 0%,#0B5FB8 40%,#45B1E5 70%,#E6F4FC 100%)",
+  "linear-gradient(180deg,#0B7A75 0%,#2FB7AE 30%,var(--navy-900) 62%,#CFEFEC 100%)",
+  "linear-gradient(180deg,#2FB7AE 0%,#CFEFEC 35%,var(--navy-700) 70%,var(--navy-900) 100%)",
+  "linear-gradient(180deg,var(--navy-900) 0%,#0B7A75 40%,#2FB7AE 70%,#E3F5F3 100%)",
 ];
 // Per column: vertical travel (from above or below), length and offset.
 const cols = Array.from({ length: COLS }, (_, i) => ({
@@ -36,7 +36,6 @@ const rows = [
 export function Preloader() {
   const [show, setShow] = useState(true);
   const [phase, setPhase] = useState<0 | 1 | 2>(0);
-  const [n, setN] = useState(0);
 
   useEffect(() => {
     // Plays on every full page load (any route), same as the landing page.
@@ -44,15 +43,7 @@ export function Preloader() {
     window.__lenis?.stop();
     document.documentElement.style.overflow = "hidden";
 
-    const start = performance.now();
     const TOTAL = 2300;
-    let raf = 0;
-    const loop = (t: number) => {
-      const p = Math.min(1, (t - start) / TOTAL);
-      setN(Math.round((1 - Math.pow(1 - p, 2)) * 100));
-      if (p < 1) raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
     const t1 = setTimeout(() => setPhase(1), 850);
     const t2 = setTimeout(() => setPhase(2), 1450);
     const t3 = setTimeout(() => {
@@ -60,7 +51,7 @@ export function Preloader() {
       document.documentElement.style.overflow = "";
       window.__lenis?.start();
     }, TOTAL + 200);
-    return () => { cancelAnimationFrame(raf); [t1, t2, t3].forEach(clearTimeout); document.documentElement.style.overflow = ""; };
+    return () => { [t1, t2, t3].forEach(clearTimeout); document.documentElement.style.overflow = ""; };
   }, []);
 
   return (
@@ -70,7 +61,7 @@ export function Preloader() {
           {/* Ink columns: the exit lifts them away in a stagger */}
           <div className="absolute inset-0 flex">
             {cols.map((c, i) => (
-              <motion.div key={i} className="relative h-full flex-1 overflow-hidden bg-[#05070D]"
+              <motion.div key={i} className="relative h-full flex-1 overflow-hidden bg-navy-900"
                 exit={{ y: c.dir * -100 + "%", transition: { duration: 0.8, ease, delay: c.d * 0.8 } }}>
                 {/* Phase 0: vertical signal bar sweeps through the column */}
                 <motion.div
@@ -87,7 +78,7 @@ export function Preloader() {
           {/* Phase 1: horizontal bands snap across */}
           {rows.map((r, i) => (
             <motion.div key={i} className="absolute"
-              style={{ top: r.top + "%", height: r.h + "%", left: r.l + "%", width: r.w + "%", backgroundImage: "linear-gradient(90deg,#05070D 0%,#0B5FB8 25%,#45B1E5 55%,#C9E6F7 100%)" }}
+              style={{ top: r.top + "%", height: r.h + "%", left: r.l + "%", width: r.w + "%", backgroundImage: "linear-gradient(90deg,var(--navy-900) 0%,#0B7A75 25%,#2FB7AE 55%,#CFEFEC 100%)" }}
               initial={{ scaleX: 0, originX: i % 2 ? 1 : 0 }}
               animate={phase === 1 ? { scaleX: [0, 1, 1], x: ["0%", "0%", (i % 2 ? -18 : 18) + "%"] } : { scaleX: 0 }}
               exit={{ opacity: 0 }}
@@ -104,15 +95,14 @@ export function Preloader() {
               transition={{ duration: 0.7, ease: out, delay: phase === 1 ? 0.35 : 0 }}
               className="text-white"
             >
-              <Lockup mono className="text-[40px] md:text-[60px]" />
+              <Lockup className="text-[34px] md:text-[52px]" />
             </motion.div>
           </div>
 
           {/* HUD */}
-          <motion.div className="absolute inset-x-5 bottom-5 flex items-end justify-between font-mono text-[11px] tracking-[0.18em] text-white/60 uppercase md:inset-x-8 md:bottom-7"
+          <motion.div className="absolute inset-x-5 bottom-5 flex items-end justify-center font-mono text-[11px] tracking-[0.18em] text-white/70 uppercase md:bottom-7"
             exit={{ opacity: 0, transition: { duration: 0.2 } }}>
-            <span>Signal, not noise</span>
-            <span className="tabular-nums text-white">{String(n).padStart(3, "0")}</span>
+            <span>Engineering what&apos;s next</span>
           </motion.div>
         </motion.div>
       )}

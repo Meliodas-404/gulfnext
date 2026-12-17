@@ -8,21 +8,23 @@ import { Eyebrow, SectionHead } from "@/components/ui";
 import { JoyaHero } from "./_components/JoyaHero";
 import { KioskUseCases } from "./_components/KioskUseCases";
 import { ConversationChat, Faq, DemoForm } from "./_components/JoyaInteractive";
+import { TechMarquee } from "./_components/TechMarquee";
+import Link from "next/link";
 
 const path = "/platforms/joya";
 export const metadata = pageMeta({
-  title: "Joya AI Receptionist for the GCC",
-  description: "Joya is a bilingual Arabic and English AI receptionist that greets visitors, answers from your knowledge and manages your queue, 24/7.",
+  title: "Joya, Arabic AI Receptionist for the GCC",
+  description: "Joya is a bilingual Arabic and English AI receptionist that greets visitors, answers from your own knowledge and manages your queue, 24/7, across the GCC.",
   path,
 });
 
-const tech = ["CONVERSATIONAL AI", "ARABIC SPEECH RECOGNITION", "VOICE SYNTHESIS", "COMPUTER VISION", "ENTERPRISE KNOWLEDGE", "LIVE WEB INTELLIGENCE"];
+const tech = ["CONVERSATIONAL AI", "ARABIC SPEECH RECOGNITION", "VOICE SYNTHESIS", "COMPUTER VISION", "ENTERPRISE KNOWLEDGE", "OPTIONAL LIVE WEB LOOKUP"];
 
 const features: { icon: LucideIcon; title: string; desc: string; hl?: boolean }[] = [
   { icon: Languages, title: "Bilingual communication", desc: "Fluent in Arabic and English. She replies in whichever language each visitor uses." },
-  { icon: Globe, title: "Live web intelligence", desc: "When a question goes beyond your content, she searches the web for current information." },
+  { icon: Globe, title: "Optional live web lookup", desc: "If you switch it on, she can look up current public information when a question goes beyond your content." },
   { icon: Mic, title: "AI voice technology", desc: "Natural, friendly speech, with a live face that moves as she talks." },
-  { icon: Eye, title: "Visitor detection", desc: "Her camera notices people approaching, so she greets them before they say a word." },
+  { icon: Eye, title: "Visitor detection", desc: "An optional camera notices people approaching, so she greets them before they say a word." },
   { icon: ListOrdered, title: "AI queue manager", desc: "Issues tokens for the right counter, quotes the wait time, and calls visitors in Arabic and English.", hl: true },
   { icon: ShoppingBag, title: "Product recommendations", desc: "Listens to what a visitor wants and suggests the products or services that fit." },
   { icon: BookOpen, title: "Organisation knowledge", desc: "Answers come from your own knowledge base, so every visitor hears the same accurate information." },
@@ -42,6 +44,12 @@ const faqs = [
   { q: "Can Joya wear our brand uniform?", a: "Yes. Her uniform, colours, voice and greeting are all set to match your brand." },
   { q: "What hardware do we need?", a: "Our floor kiosk includes camera, mic, touch screen and token printer. Joya also runs on reception screens you already own and on your website." },
   { q: "How long does it take to go live?", a: "Most teams go live in a few weeks, once we load your knowledge and set up the kiosk." },
+];
+
+const privacy = [
+  { h: "Visitor detection", p: "The camera is optional and set up by you. It detects that a person is near the kiosk so Joya can greet them. Joya does not identify people by face unless the client chooses to enable it and tells visitors clearly." },
+  { h: "Saved answers and conversations", p: "Saved answers and conversation logs are stored in region, in the UAE or KSA, or on your own servers. You decide what is kept and for how long." },
+  { h: "Live web lookup", p: "Web lookup is optional. When it is on, Joya sends only the question to the search service, never visitor details. Your customer data stays in region." },
 ];
 
 const useCases = ["Hotel concierge", "Banking queue", "Hospital check in", "Mall wayfinding", "Government services", "Expo & tradeshow"];
@@ -74,16 +82,7 @@ export default function JoyaPage() {
       <JsonLd data={jsonLd} />
       <JoyaHero />
 
-      {/* Tech marquee */}
-      <div className="marquee overflow-hidden border-b border-line py-[30px]" aria-label="Joya technology">
-        <ul className="marquee-track flex items-center gap-8">
-          {[...tech, ...tech, ...tech, ...tech].map((t, i) => (
-            <li key={i} aria-hidden={i >= tech.length} className="flex items-center gap-8 font-mono text-xs tracking-[0.16em] whitespace-nowrap text-muted">
-              {t}<span aria-hidden className="text-lg text-primary">›</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <TechMarquee items={tech} />
 
       {/* Features */}
       <section aria-labelledby="joya-features" className="section-y">
@@ -94,7 +93,7 @@ export default function JoyaPage() {
               <li key={f.title} data-reveal className={clsx("group flex flex-col gap-4 border-r border-b border-line p-7 transition-colors md:p-9", f.hl ? "bg-primary-strong" : "hover:bg-surface")}>
                 <f.icon aria-hidden strokeWidth={1.6} className={clsx("size-[26px] transition-transform duration-300 group-hover:-translate-y-0.5", f.hl ? "text-white" : "text-primary")} />
                 <h3 className={clsx("font-display text-xl leading-6 font-bold", f.hl ? "text-white" : "text-fg")}>{f.title}</h3>
-                <p className={clsx("text-[15px] leading-6", f.hl ? "text-[#dcebfa]" : "text-muted")}>{f.desc}</p>
+                <p className={clsx("text-[15px] leading-6", f.hl ? "text-[#F1EBDD]" : "text-muted")}>{f.desc}</p>
               </li>
             ))}
           </ul>
@@ -136,6 +135,27 @@ export default function JoyaPage() {
         </div>
       </section>
 
+      {/* Privacy and data */}
+      <section id="privacy" aria-labelledby="joya-privacy" className="section-y border-t border-line">
+        <div className="container-x flex flex-col gap-10 lg:flex-row lg:gap-20">
+          <div data-reveal className="flex flex-col gap-5 lg:w-[440px] lg:shrink-0">
+            <Eyebrow>PRIVACY AND DATA</Eyebrow>
+            <h2 id="joya-privacy" className="h2 text-fg">Clear about data.</h2>
+            <p className="text-[15px] leading-6 text-muted">
+              Read our full <Link href="/legal#privacy" className="text-accent underline underline-offset-2">privacy policy</Link>.
+            </p>
+          </div>
+          <ul className="flex flex-1 flex-col border-t border-line">
+            {privacy.map((p) => (
+              <li key={p.h} data-reveal className="flex flex-col gap-2 border-b border-line py-6">
+                <h3 className="font-display text-[19px] leading-6 font-bold text-fg">{p.h}</h3>
+                <p className="text-[15px] leading-6 text-muted">{p.p}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* FAQ */}
       <section aria-labelledby="joya-faq" className="pb-24 lg:pb-40">
         <div className="container-x flex flex-col gap-10 lg:flex-row lg:gap-20">
@@ -148,16 +168,16 @@ export default function JoyaPage() {
       </section>
 
       {/* Demo form CTA (brand gradient, white text in both themes) */}
-      <section aria-labelledby="joya-cta" className="bg-[linear-gradient(160deg,#0b5fb8_0%,#061a3a_70%)] pt-24 pb-16 lg:pt-40">
+      <section aria-labelledby="joya-cta" className="bg-[linear-gradient(160deg,#0B7A75_0%,var(--navy-900)_70%)] pt-24 pb-16 lg:pt-40">
         <div className="container-x flex flex-col gap-12 lg:flex-row lg:gap-20">
           <div data-reveal className="flex flex-1 flex-col gap-7">
-            <span className="font-mono text-xs tracking-[0.16em] text-[#a9d8f2]">[ SEE JOYA LIVE ]</span>
+            <span className="font-mono text-xs tracking-[0.16em] text-[#F1EBDD]">[ SEE JOYA LIVE ]</span>
             <h2 id="joya-cta" className="h2 text-white">Talk to her yourself.</h2>
             <ol className="flex flex-col gap-4">
               {["Leave your details", "We call you within one working day", "Ask her anything, out loud or with a tap"].map((s, i) => (
                 <li key={s} className="flex items-center gap-3.5">
-                  <span className="font-mono text-[13px] text-[#45b1e5]">0{i + 1}</span>
-                  <span className="text-base text-[#dcebfa]">{s}</span>
+                  <span className="font-mono text-[13px] text-[#2FB7AE]">0{i + 1}</span>
+                  <span className="text-base text-[#F1EBDD]">{s}</span>
                 </li>
               ))}
             </ol>

@@ -9,19 +9,16 @@ export function Chevron({ className, fill = "currentColor" }: { className?: stri
   );
 }
 
-export function Logo({ className, full = false }: { className?: string; full?: boolean }) {
+/**
+ * Logo placement: the existing artwork set in one colour so it sits cleanly on the new palette
+ * (navy on sand by default, white on navy with tone="light"). Wordmark reads "GulfNext Digital".
+ */
+export function Logo({ className, tone = "dark" }: { className?: string; tone?: "dark" | "light"; full?: boolean }) {
   return (
-    <span className={clsx("inline-flex items-center gap-2", className)}>
-      <Chevron className="h-5 w-[14px] text-primary" />
-      <span className="font-display text-[17px] font-extrabold tracking-[-0.02em] text-fg">
-        {full ? (
-          <>
-            <span className="text-primary">G</span>ulf<span className="text-primary">N</span>ext{" "}
-            <span className="font-medium text-[#A9C4E4]">Digital</span>
-          </>
-        ) : (
-          "GulfNext"
-        )}
+    <span className={clsx("inline-flex items-center gap-2", tone === "light" ? "text-white" : "text-fg", className)}>
+      <Chevron className="h-5 w-[14px]" />
+      <span className="font-display text-[17px] font-extrabold tracking-[-0.02em] whitespace-nowrap">
+        GulfNext <span className="font-semibold">Digital</span>
       </span>
     </span>
   );
@@ -29,19 +26,14 @@ export function Logo({ className, full = false }: { className?: string; full?: b
 
 /**
  * Full GulfNext Digital lockup, as in the master logo: large chevron on the left,
- * "GulfNext" with the G and N in Signal Sky, and "Digital" set beneath, right aligned.
+ * one colour (inherits currentColor), wordmark on one line.
  * Use `className` to size it via font size (everything scales in em).
  */
-export function Lockup({ className, mono = false }: { className?: string; mono?: boolean }) {
+export function Lockup({ className }: { className?: string; mono?: boolean }) {
   return (
     <span className={clsx("inline-flex items-center gap-[0.32em] font-display leading-none font-extrabold tracking-[-0.035em]", className)} aria-label="GulfNext Digital">
-      <Chevron className="h-[1.62em] w-auto shrink-0" fill={mono ? "currentColor" : "#45B1E5"} />
-      <span className="flex flex-col items-end">
-        <span>
-          <span className={mono ? undefined : "text-[#45B1E5]"}>G</span>ulf<span className={mono ? undefined : "text-[#45B1E5]"}>N</span>ext
-        </span>
-        <span className="text-[0.52em] tracking-[-0.02em]">Digital</span>
-      </span>
+      <Chevron className="h-[1em] w-auto shrink-0" />
+      <span className="whitespace-nowrap">GulfNext <span className="font-semibold">Digital</span></span>
     </span>
   );
 }
@@ -51,7 +43,7 @@ export function Rosette({ className }: { className?: string }) {
   const arms = [0, 45, 90, 135, 180, 225, 270, 315];
   return (
     <svg viewBox="-200 -200 400 400" className={clsx("pointer-events-none", className)} aria-hidden="true">
-      <g fill="none" stroke="#45B1E5" strokeWidth="2">
+      <g fill="none" stroke="#2FB7AE" strokeWidth="2">
         <circle r="38" />
         <circle r="150" strokeOpacity="0.35" />
         {arms.map((a) => (

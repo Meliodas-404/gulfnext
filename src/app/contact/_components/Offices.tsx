@@ -1,12 +1,14 @@
 "use client";
 import { useEffect, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Mail, Phone } from "lucide-react";
 import { site } from "@/lib/site";
+import { Socials } from "@/components/Socials";
 
-const offices = [
-  { city: "Dubai", tz: "Asia/Dubai", days: [1, 2, 3, 4, 5], lines: ["Headquarters · Business Bay, Dubai, UAE", "Monday to Friday · 9:00 to 18:00 GST"], phone: site.phoneUae },
-  { city: "Riyadh", tz: "Asia/Riyadh", days: [0, 1, 2, 3, 4], lines: ["Regional office · King Fahd Road, Riyadh, KSA", "Sunday to Thursday · 9:00 to 18:00 AST"], phone: site.phoneKsa },
-];
+// Time zone and working days per office (0 = Sunday), keyed by country code.
+const schedule: Record<string, { tz: string; days: number[] }> = {
+  AE: { tz: "Asia/Dubai", days: [1, 2, 3, 4, 5] },
+  SA: { tz: "Asia/Riyadh", days: [0, 1, 2, 3, 4] },
+};
 
 const dayIdx: Record<string, number> = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
 
@@ -27,31 +29,50 @@ export function Offices() {
 
   return (
     <div className="flex flex-col gap-4">
-      {offices.map((o) => {
-        const open = now ? isOpen(o.tz, o.days, now) : null;
+      <div data-reveal className="flex flex-col gap-4 rounded-sm border border-line bg-surface p-6 md:p-8">
+        <a href={`mailto:${site.email}`} className="group flex items-center gap-3 text-fg">
+          <Mail aria-hidden className="size-5 shrink-0 text-accent" strokeWidth={1.6} />
+          <span className="flex flex-col">
+            <span className="text-[13px] text-muted">Email</span>
+            <span className="text-base font-semibold group-hover:text-accent group-hover:underline">{site.email}</span>
+          </span>
+        </a>
+        <a href={site.phoneHref} className="group flex items-center gap-3 text-fg">
+          <Phone aria-hidden className="size-5 shrink-0 text-accent" strokeWidth={1.6} />
+          <span className="flex flex-col">
+            <span className="text-[13px] text-muted">{site.phoneLabel}</span>
+            <span className="text-base font-semibold group-hover:text-accent group-hover:underline">{site.phone}</span>
+          </span>
+        </a>
+        <div className="flex flex-col gap-3 border-t border-line pt-4">
+          <span className="text-[13px] text-muted">Follow us</span>
+          <Socials />
+        </div>
+      </div>
+      {site.offices.map((o) => {
+        const sch = schedule[o.countryCode];
+        const open = now && sch ? isOpen(sch.tz, sch.days, now) : null;
         return (
-          <div key={o.city} data-reveal className="flex flex-col gap-3.5 rounded-sm border border-line p-6 transition-colors hover:border-primary md:p-8">
+          <div key={o.city} data-reveal className="flex flex-col gap-3.5 rounded-sm border border-line bg-surface p-6 transition-colors hover:border-primary md:p-8">
             <div className="flex items-start justify-between gap-4">
               <h3 className="font-display text-[26px] font-bold leading-8 text-fg">{o.city}</h3>
-              <span aria-live="polite" className={`font-mono text-[11px] leading-[14px] ${open === null ? "text-subtle" : open ? "text-success" : "text-muted"}`}>
+              <span aria-live="polite" className={`font-mono text-[11px] leading-[14px] ${open ? "text-success" : "text-muted"}`}>
                 {open === null ? "" : open ? "● OPEN NOW" : "○ CLOSED"}
               </span>
             </div>
-            <p className="text-sm leading-[22px] text-muted">{o.lines[0]}<br />{o.lines[1]}</p>
-            <a href={`tel:${o.phone.replace(/\s/g, "")}`} className="w-fit text-sm text-accent hover:underline">{o.phone}</a>
+            <p className="text-sm leading-[22px] text-muted">{o.line}<br />{o.hours}</p>
           </div>
         );
       })}
-      <a data-reveal href={site.whatsapp} target="_blank" rel="noopener noreferrer"
-        className="group flex items-center justify-between gap-4 rounded-sm border border-[#1F6B4F] bg-[#0E3B2E] px-6 py-6 transition-colors hover:border-[#4ADE80] md:px-8">
-        <span className="flex flex-col gap-1">
-          <span className="font-display text-lg font-bold leading-[22px] text-white">Prefer WhatsApp?</span>
-          <span className="text-[13px] leading-4 text-[#A7F3D0]">Typical reply in under 1 hour</span>
-        </span>
-        <span className="inline-flex items-center gap-1 text-sm font-semibold text-[#4ADE80]">
-          Chat now <ArrowUpRight aria-hidden className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-        </span>
-      </a>
+      {site.whatsapp && (
+        <a data-reveal href={site.whatsapp} target="_blank" rel="noopener noreferrer"
+          className="group flex items-center justify-between gap-4 rounded-sm border border-line bg-surface px-6 py-6 transition-colors hover:border-primary md:px-8">
+          <span className="font-display text-lg font-bold leading-[22px] text-fg">Prefer WhatsApp?</span>
+          <span className="inline-flex items-center gap-1 text-sm font-semibold text-accent">
+            Chat now <ArrowUpRight aria-hidden className="size-4" />
+          </span>
+        </a>
+      )}
     </div>
   );
 }

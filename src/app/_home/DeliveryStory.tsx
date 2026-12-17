@@ -10,7 +10,7 @@ const StoryScene = dynamic(() => import("./StoryScene"), { ssr: false });
 const steps = [
   { n: "01", word: "Design.", title: "We design it with you", body: "Discovery, architecture and UX in Arabic and English, shaped around your regulator and your customers.", img: "/img/chevron-shards.webp", alt: "Glass shards assembling into the GulfNext chevron" },
   { n: "02", word: "Build.", title: "We build on proven platforms", body: "Custom engineering accelerated by our own products: Joya, Business Brain and Beto.", img: "/img/chevron-three.webp", alt: "The chevron split into three glass chevrons" },
-  { n: "03", word: "Run.", title: "We run it, around the clock", body: "In region hosting, 24/7 monitoring and continuous tuning by local teams in Dubai and Riyadh.", img: "/img/chevron-glass.webp", alt: "A single glass chevron turning in light" },
+  { n: "03", word: "Run.", title: "We run it after launch", body: "In region hosting, monitoring and continuous improvement under a clear service agreement.", img: "/img/chevron-glass.webp", alt: "A single glass chevron turning in light" },
 ];
 
 /**
@@ -60,7 +60,7 @@ export function DeliveryStory() {
         <ol className="grid gap-6 md:grid-cols-3">
           {steps.map((s) => (
             <li key={s.n} data-reveal className="flex flex-col gap-5 rounded-sm border border-line bg-surface p-5">
-              <div className="relative aspect-square overflow-hidden rounded-sm bg-[#05070D]">
+              <div className="relative aspect-square overflow-hidden rounded-sm bg-navy-900">
                 <Image src={s.img} alt={s.alt} fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover" />
               </div>
               <span className="font-mono text-xs tracking-[0.14em] text-accent">{s.n}</span>
@@ -91,14 +91,15 @@ export function DeliveryStory() {
             </div>
             <ol className="flex flex-col">
               {steps.map((s, i) => (
-                <li key={s.n} className="flex gap-6 border-t border-line py-6">
+                <li key={s.n} className="relative flex gap-6 py-6">
+                  {/* One line per step: the divider itself fills as the step plays */}
+                  <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-line">
+                    <span className="block h-px origin-left bg-accent" style={{ transform: `scaleX(${stepFill(i)})` }} />
+                  </span>
                   <span className="font-mono text-sm text-accent">{s.n}</span>
                   <div className={clsx("flex flex-1 flex-col gap-2 transition-opacity duration-500", i === active ? "opacity-100" : "opacity-70")}>
                     <h3 className="font-display text-xl font-bold text-fg">{s.title}</h3>
                     <p className={clsx("max-w-[440px] text-[15px] leading-6 text-body transition-[max-height,opacity] duration-500", i === active ? "max-h-24 opacity-100" : "max-h-0 overflow-hidden opacity-0")}>{s.body}</p>
-                    <span className="mt-2 h-px w-full bg-line">
-                      <span className="block h-px origin-left bg-primary" style={{ transform: `scaleX(${stepFill(i)})` }} />
-                    </span>
                   </div>
                 </li>
               ))}

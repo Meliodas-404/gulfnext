@@ -8,8 +8,8 @@ import { IndustryModes } from "./_components/IndustryModes";
 
 const path = "/platforms/business-brain";
 export const metadata = pageMeta({
-  title: "Business Brain: AI ERP for GCC Businesses",
-  description: "Business Brain puts sales, stock, cash and people in one AI brain. Arabic and English, VAT ready, priced in AED and SAR.",
+  title: "AI Business Operating System for the GCC",
+  description: "Business Brain is an AI business operating system for sales, finance and operations. Arabic and English, VAT ready, priced in AED and SAR for GCC teams.",
   path,
 });
 
@@ -27,20 +27,20 @@ const steps = [
 ];
 
 const apps = [
-  { img: "bb-app-orb", title: "Business Brain", desc: "The owner's view of the whole company." },
-  { img: "bb-app-brain", title: "Brain", desc: "Ask anything in Arabic or English, get answers from your ledger." },
+  { img: "bb-app-orb", title: "Business Owner", desc: "The owner's view of the whole company." },
+  { img: "bb-app-brain", title: "Ask", desc: "Ask anything in Arabic or English, get answers from your ledger." },
   { img: "bb-app-field", title: "Business Field", desc: "Sales officers: visits, orders and collections on the road." },
   { img: "bb-app-counter", title: "Business Counter", desc: "Point of sale for every branch, VAT invoices included." },
   { img: "bb-app-saathi", title: "Business Saathi", desc: "The staff companion: attendance, leave and tasks." },
   { img: "bb-app-console", title: "Business Console", desc: "Admin, roles, devices and company settings." },
-  { img: "bb-app-gateway", title: "Business Gateway", desc: "One identity and set of scopes for every app, partner system or AI assistant: REST, webhooks, SSE, WebSocket, MCP and SDKs.", wide: true },
+  { img: "bb-app-gateway", title: "Business Gateway", desc: "One sign in and one set of permissions for every app, partner system or AI assistant.", wide: true },
 ];
 
 const jsonLd = [
   {
     "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Business Brain",
     applicationCategory: "BusinessApplication", operatingSystem: "iOS, Android, Web",
-    description: "AI business suite for sales, stock, cash and people. Arabic and English, priced in AED and SAR.",
+    description: "AI business operating system for sales, finance and operations. Arabic and English, priced in AED and SAR.",
     url: `${site.url}${path}`, image: `${site.url}/img/bb-orb-256.webp`, inLanguage: ["ar", "en"],
     publisher: { "@type": "Organization", name: site.name, url: site.url },
   },
@@ -60,24 +60,24 @@ export default function BusinessBrainPage() {
       <JsonLd data={jsonLd} />
 
       {/* Hero: photo backdrop, always dark, white text */}
-      <section aria-labelledby="bb-hero" className="relative overflow-hidden bg-[#05070d]">
+      <section aria-labelledby="bb-hero" className="relative overflow-hidden bg-navy-900">
         <div aria-hidden className="absolute inset-0 overflow-hidden">
           <div data-parallax="0.15" className="absolute -inset-y-[10%] inset-x-0">
             <Image src="/img/bb-hero-ring.webp" alt="" fill priority sizes="100vw" className="object-cover object-top" />
           </div>
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,7,13,0.75)_0%,rgba(5,7,13,0.85)_60%,#05070d_100%)]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,7,13,0.75)_0%,rgba(5,7,13,0.85)_60%,var(--navy-900)_100%)]" />
         </div>
         <div className="container-x relative flex flex-col items-center gap-8 pt-[130px] text-center lg:pt-[150px]">
           <Image src="/img/bb-orb-256.webp" alt="" width={88} height={88} className="size-[72px] animate-[spin_30s_linear_infinite] lg:size-[88px]" />
-          <span className="font-mono text-xs tracking-[0.16em] text-primary">BUSINESS BRAIN · BY GULFNEXT DIGITAL</span>
+          <span className="font-mono text-xs tracking-[0.16em] text-primary">BUSINESS BRAIN · AI BUSINESS OPERATING SYSTEM</span>
           <h1 id="bb-hero" className="h1 text-white">Do more.<br />Spend less.</h1>
-          <p className="lead max-w-[620px] text-[#d6e4f3]">Sales, stock, cash and people in one place. Arabic and English, priced in AED and SAR.</p>
+          <p className="lead max-w-[620px] text-[#F1EBDD]">The AI business operating system for sales, finance and operations. Arabic and English, priced in AED and SAR.</p>
           <div className="flex flex-wrap justify-center gap-3">
             <Button href="/contact">Book a demo</Button>
-            <Button href="/contact" variant="ghost" icon="none">See pricing</Button>
+            <Button href="/contact?intent=demo" variant="ghost" icon="none">Request pricing</Button>
           </div>
-          <div data-reveal className="relative mt-6 aspect-[380/600] w-[300px] overflow-hidden rounded-t-sm border border-b-0 border-white/20 shadow-[0_-40px_120px_rgba(69,177,229,0.25)] md:w-[380px]">
-            <Image src="/img/bb-shot-home.webp" alt="Business Brain home screen showing sales, cash and stock" fill sizes="380px" className="object-cover object-top" />
+          <div data-reveal className="relative mt-6 aspect-[380/600] w-[300px] md:w-[380px]">
+            <Image src="/img/bb-shot-home.webp" alt="Business Brain home screen showing sales, cash and stock" fill sizes="380px" className="object-contain object-top drop-shadow-[0_30px_60px_rgba(47,183,174,0.25)]" />
           </div>
         </div>
       </section>
@@ -115,8 +115,8 @@ export default function BusinessBrainPage() {
               ))}
             </ol>
           </div>
-          <div data-reveal className="relative aspect-[400/640] w-full max-w-[400px] shrink-0 overflow-hidden rounded-sm border border-line-strong shadow-[0_40px_100px_rgba(11,95,184,0.3)]">
-            <Image src="/img/bb-shot-agents.webp" alt="Agent proposals waiting for approval in Business Brain" fill sizes="400px" className="object-cover object-left-top" />
+          <div data-reveal className="relative aspect-[400/640] w-full max-w-[400px] shrink-0">
+            <Image src="/img/bb-shot-agents.webp" alt="Agent proposals waiting for approval in Business Brain" fill sizes="400px" className="object-contain object-top drop-shadow-[0_30px_60px_rgba(11,31,58,0.25)]" />
           </div>
         </div>
       </section>
@@ -130,7 +130,7 @@ export default function BusinessBrainPage() {
               <li key={a.title} data-reveal className={clsx("group flex flex-col gap-4 rounded-sm p-7", a.wide ? "bg-primary-strong sm:col-span-2" : "border border-line-strong bg-bg transition-colors hover:border-primary")}>
                 <Image src={`/img/${a.img}.webp`} alt="" width={56} height={56} className="size-14 rounded-sm transition-transform duration-300 group-hover:scale-105" />
                 <h3 className={clsx("font-display text-xl leading-6 font-bold", a.wide ? "text-white" : "text-fg")}>{a.title}</h3>
-                <p className={clsx("text-sm leading-[22px]", a.wide ? "text-[#dcebfa]" : "text-muted")}>{a.desc}</p>
+                <p className={clsx("text-sm leading-[22px]", a.wide ? "text-[#F1EBDD]" : "text-muted")}>{a.desc}</p>
               </li>
             ))}
           </ul>
@@ -152,6 +152,16 @@ export default function BusinessBrainPage() {
         </div>
       </section>
 
+      {/* For developers */}
+      <section aria-labelledby="bb-dev" className="border-t border-line py-16">
+        <div className="container-x flex flex-col gap-4 lg:flex-row lg:gap-20">
+          <h2 id="bb-dev" className="font-mono text-xs tracking-[0.16em] text-accent lg:w-[440px] lg:shrink-0">FOR DEVELOPERS</h2>
+          <p className="max-w-[720px] text-[15px] leading-6 text-muted">
+            Business Gateway connects other systems through REST APIs, webhooks, server sent events (SSE), WebSocket, the Model Context Protocol (MCP) for AI assistants, and SDKs. Full technical details are shared during onboarding.
+          </p>
+        </div>
+      </section>
+
       {/* Industry modes + CTA */}
       <section aria-labelledby="bb-industry" className="p-3">
         <div className="flex flex-col gap-4 lg:flex-row">
@@ -162,11 +172,11 @@ export default function BusinessBrainPage() {
             </div>
             <IndustryModes />
           </div>
-          <div data-reveal className="flex flex-col justify-between gap-12 rounded-sm bg-[linear-gradient(160deg,#0b5fb8_0%,#061a3a_100%)] p-6 md:p-14 lg:flex-1">
+          <div data-reveal className="flex flex-col justify-between gap-12 rounded-sm bg-[linear-gradient(160deg,#0B7A75_0%,var(--navy-900)_100%)] p-6 md:p-14 lg:flex-1">
             <Image src="/img/bb-orb-256.webp" alt="" width={72} height={72} className="size-[72px]" />
             <div className="flex flex-col gap-6">
               <p className="h2 text-white">See your company in one brain.</p>
-              <p className="text-base leading-[26px] text-[#dcebfa]">30 minutes, using your own data.</p>
+              <p className="text-base leading-[26px] text-[#F1EBDD]">30 minutes, using your own data.</p>
               <div><Button href="/contact" variant="light">Book a demo</Button></div>
             </div>
           </div>

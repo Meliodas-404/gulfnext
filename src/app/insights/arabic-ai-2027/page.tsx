@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { pageMeta } from "@/lib/seo";
+import { crumbs, pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
 import { featuredInsight as f } from "@/content/insights";
@@ -10,8 +10,8 @@ import { ReadingProgress, ShareButtons } from "../_components/ArticleClient";
 const path = "/insights/arabic-ai-2027";
 
 export const metadata = pageMeta({
-  title: "Arabic AI in 2027: What GCC Enterprises Should Deploy",
-  description: "A CIO guide to Arabic AI in the UAE and KSA: Gulf dialect tuning, PDPL data residency, private vs public models and where to start.",
+  title: "Arabic AI in 2027: A Guide for GCC CIOs",
+  description: "A CIO guide to Arabic AI in the UAE and KSA from GulfNext Digital: Gulf dialect tuning, PDPL data residency, private vs public models and where to start.",
   path,
   image: f.image,
 });
@@ -39,8 +39,8 @@ const compare = [
 const steps = ["Pick one high volume Arabic use case.", "Pilot on in region or private infrastructure.", "Measure, tune on dialect, then scale."];
 
 const related = [
-  { cat: "COMPLIANCE", title: "UAE PDPL vs KSA PDPL: the checklist", href: "/insights" },
-  { cat: "AI", title: "Digital humans at the front desk", href: "/insights" },
+  { cat: "COMPLIANCE", title: "UAE PDPL vs KSA PDPL: the checklist" },
+  { cat: "AI", title: "Digital humans at the front desk" },
 ];
 
 function SectionTitle({ n, id, children }: { n: string; id: string; children: string }) {
@@ -65,21 +65,12 @@ export default function ArticlePage() {
           image: [`${site.url}${f.image}`],
           datePublished: f.isoDate,
           dateModified: f.isoDate,
-          author: { "@type": "Person", name: f.author, jobTitle: f.authorRole },
+          author: { "@type": "Organization", name: site.name, url: site.url },
           publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: `${site.url}/icon.svg` } },
           mainEntityOfPage: url,
         }}
       />
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Insights", item: `${site.url}/insights` },
-            { "@type": "ListItem", position: 2, name: "Arabic AI in 2027", item: url },
-          ],
-        }}
-      />
+      <JsonLd data={crumbs([["Insights", "/insights"], ["Arabic AI in 2027", path]])} />
 
       <article aria-labelledby="article-title">
         <header className="container-x flex flex-col items-center gap-7 pt-[140px] pb-14 lg:pt-[170px]">
@@ -93,11 +84,11 @@ export default function ArticlePage() {
           <h1 id="article-title" data-reveal className="h2 max-w-[960px] text-center text-fg">{f.title}</h1>
           <div data-reveal className="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-2 text-sm">
             <span aria-hidden className="size-10 shrink-0 rounded-full border border-line-strong bg-surface-2" />
-            <span className="text-fg">{f.author}, {f.authorRole}</span>
+            <span className="text-fg">{f.author}</span>
             <span className="text-subtle"><time dateTime={f.isoDate}>{f.date}</time> · {f.minutes} min read</span>
           </div>
           <div data-reveal className="relative mt-5 h-[260px] w-full overflow-hidden rounded-sm border border-line md:h-[400px] lg:h-[520px]">
-            <Image src={f.image} alt="Glossy 3D glass book with Arabic AI guide" fill priority sizes="(min-width: 1440px) 1288px, 100vw" className="object-cover object-[50%_40%]" />
+            <Image src={f.image} alt="Glossy 3D glass book representing the Arabic AI guide" fill priority sizes="(min-width: 1440px) 1288px, 100vw" className="object-cover object-[50%_40%]" />
           </div>
         </header>
 
@@ -191,10 +182,10 @@ export default function ArticlePage() {
                 <span aria-hidden className="size-14 shrink-0 rounded-full border border-line-strong bg-surface-2" />
                 <div className="flex flex-1 flex-col gap-1">
                   <span className="font-display text-[17px] leading-[22px] font-bold text-fg">{f.author}</span>
-                  <span className="text-sm text-muted">{f.authorRole}, GulfNext Digital · Dubai</span>
+                  <span className="text-sm text-muted">Dubai and Riyadh</span>
                 </div>
                 <Link href="/contact" className="group inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-accent">
-                  Talk to the author <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                  Talk to our team <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
                 </Link>
               </div>
             </div>
@@ -204,10 +195,10 @@ export default function ArticlePage() {
               <ul>
                 {related.map((r) => (
                   <li key={r.title} className="border-t border-line">
-                    <Link href={r.href} className="group flex flex-col gap-2 py-5">
-                      <span className="font-mono text-[11px] text-accent">{r.cat}</span>
-                      <span className="font-display text-[17px] leading-6 font-bold text-fg transition-colors group-hover:text-accent">{r.title}</span>
-                    </Link>
+                    <div className="flex flex-col gap-2 py-5">
+                      <span className="font-mono text-[11px] text-accent">{r.cat} · COMING SOON</span>
+                      <span className="font-display text-[17px] leading-6 font-bold text-fg">{r.title}</span>
+                    </div>
                   </li>
                 ))}
               </ul>

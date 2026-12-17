@@ -12,7 +12,7 @@ export function CheckMark() {
     >
       <svg viewBox="0 0 24 24" className="size-10" aria-hidden>
         <motion.path
-          d="M20 6L9 17l-5-5" fill="none" stroke="#05070D" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round"
+          d="M20 6L9 17l-5-5" fill="none" stroke="var(--navy-900)" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round"
           initial={reduce ? false : { pathLength: 0 }} animate={{ pathLength: 1 }}
           transition={{ duration: 0.5, ease: "easeOut", delay: 0.45 }}
         />

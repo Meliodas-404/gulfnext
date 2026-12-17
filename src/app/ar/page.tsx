@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpLeft } from "lucide-react";
 import { site } from "@/lib/site";
-import { Rosette } from "@/components/brand";
 
 export const metadata: Metadata = {
   title: "جلف نكست ديجيتال | نهندس ما هو قادم",
   description: "الذكاء الاصطناعي والبرمجيات والسحابة والأمن السيبراني لمؤسسات الخليج. من دبي والرياض.",
-  alternates: { canonical: "/ar", languages: { "en-AE": "/", "ar-AE": "/ar", "x-default": "/" } },
+  // Not linked or indexed until the full Arabic site ships (brief, section 6).
+  robots: { index: false, follow: false },
+  alternates: { canonical: "/ar" },
   openGraph: { title: "جلف نكست ديجيتال", description: "نهندس ما هو قادم", url: "/ar", siteName: site.name, locale: "ar_AE", type: "website" },
 };
 
@@ -15,7 +16,6 @@ export default function ArabicPage() {
   return (
     <div lang="ar" dir="rtl" className="font-arabic">
       <section aria-labelledby="ar-title" className="relative overflow-hidden bg-[radial-gradient(ellipse_60%_70%_at_20%_30%,var(--navy)_0%,var(--bg)_70%)] pb-24 pt-[160px] lg:min-h-[100svh] lg:pb-40 lg:pt-[220px]">
-        <Rosette className="absolute -left-24 top-24 size-[360px] opacity-[0.09] lg:size-[560px]" />
         <div className="container-x relative flex flex-col items-start gap-8">
           <span data-reveal className="font-arabic text-sm tracking-normal text-accent">[ جلف نكست ديجيتال ]</span>
           <h1 id="ar-title" data-reveal className="font-arabic text-[clamp(48px,7vw,104px)] font-medium leading-[1.15] text-fg">نهندس ما هو قادم</h1>

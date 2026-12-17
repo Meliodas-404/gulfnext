@@ -1,13 +1,17 @@
 "use client";
 import clsx from "clsx";
+import Image from "next/image";
 import { useEffect, useState } from "react";
+import { practices } from "@/lib/site";
 
-const tabs = [
-  { id: "software", n: "01", label: "Software" },
-  { id: "ai", n: "02", label: "AI & automation" },
-  { id: "cloud", n: "03", label: "Cloud" },
-  { id: "security", n: "04", label: "Cybersecurity" },
-];
+const meta: Record<string, { desc: string; img: string }> = {
+  software: { desc: "Web, mobile and enterprise systems", img: "/img/svc-code.webp" },
+  ai: { desc: "Arabic AI agents and automation", img: "/img/svc-ai-chip.webp" },
+  cloud: { desc: "Hosting in UAE and KSA regions", img: "/img/svc-cloud.webp" },
+  security: { desc: "Testing, monitoring, compliance", img: "/img/svc-shield.webp" },
+  teams: { desc: "Engineers, PMs, UI/UX and data", img: "/img/svc-teams-glass.webp" },
+};
+const tabs = practices.map((p, i) => ({ id: p.id, n: `0${i + 1}`, label: p.short, name: p.name, ...meta[p.id] }));
 
 function scrollToId(id: string) {
   const el = document.getElementById(id);
@@ -21,12 +25,11 @@ function scrollToId(id: string) {
 
 /**
  * Practice navigation.
- * 1. The tab bar sits in the hero exactly as in the design (not sticky, never covers content).
- * 2. On desktop, a slim vertical index lives in the empty left gutter while the practices are
- *    on screen: numbers with a progress line, the active label slides out next to its number.
+ * 1. The tab bar sits in the hero (not sticky, never covers content); each tab opens its own anchor section.
+ * 2. On wide screens, a slim vertical index lives in the left gutter while the practices are on screen.
  */
 export function PracticeTabs() {
-  const [active, setActive] = useState("software");
+  const [active, setActive] = useState<string>(tabs[0].id);
   const [inView, setInView] = useState(false);
   const [progress, setProgress] = useState(0);
 
@@ -55,29 +58,28 @@ export function PracticeTabs() {
 
   return (
     <>
-      {/* Hero tab bar (static) */}
-      <nav aria-label="Practices" className="relative z-10 -mt-[106px] mb-[50px]">
-        <div className="container-x">
-          <ul className="flex w-fit max-w-full gap-0.5 overflow-x-auto rounded-sm border border-white/12 bg-[#05070db3] p-1 backdrop-blur-md lg:ml-[52px]">
-            {tabs.map((t, i) => (
-              <li key={t.id} className="shrink-0">
-                <a
-                  href={`#${t.id}`}
-                  onClick={(e) => go(e, t.id)}
-                  className={clsx(
-                    "flex min-h-11 items-center rounded-sm px-[18px] py-3 font-sans text-sm whitespace-nowrap transition-colors duration-300",
-                    i === 0 ? "bg-primary font-semibold text-on-primary" : "text-[#e2e8f0] hover:bg-white/10 hover:text-white",
-                  )}
-                >
-                  {t.n} {t.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+      {/* Practice index: a full width band under the hero. Equal columns, no overlap with content. */}
+      <nav aria-label="Practices" className="border-b border-line bg-surface">
+        <ul className="container-x flex snap-x snap-mandatory overflow-x-auto lg:grid lg:grid-cols-5 lg:overflow-visible">
+          {tabs.map((t, i) => (
+            <li key={t.id} className={clsx("w-[78%] shrink-0 snap-start sm:w-[44%] lg:w-auto", i > 0 && "border-l border-line")}>
+              <a href={`#${t.id}`} onClick={(e) => go(e, t.id)}
+                className="group relative flex h-full items-center gap-4 px-5 py-6 transition-colors hover:bg-sand-100 lg:px-6">
+                <span aria-hidden className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-accent transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-x-100" />
+                <span className="relative size-14 shrink-0 overflow-hidden rounded-sm bg-navy-900">
+                  <Image src={t.img} alt="" fill sizes="56px" className="object-cover transition-transform duration-500 group-hover:scale-110" />
+                </span>
+                <span className="flex min-w-0 flex-col gap-0.5">
+                  <span className="font-mono text-[11px] tracking-[0.14em] text-accent">{t.n}</span>
+                  <span className="font-display text-[15px] leading-5 font-semibold text-fg">{t.name}</span>
+                  <span className="text-[13px] leading-5 text-muted">{t.desc}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </nav>
 
-      {/* Desktop side index in the left gutter */}
       <nav
         aria-label="Practice progress"
         className={clsx(

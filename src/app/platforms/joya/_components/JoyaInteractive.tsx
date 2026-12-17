@@ -5,13 +5,15 @@ import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "motion/react";
 import { Minus, Plus, ChevronDown, ArrowUpRight } from "lucide-react";
 import clsx from "clsx";
+import { FormGuard } from "@/components/FormGuard";
+import { submitLead } from "@/lib/lead";
 
 /* ───────── Conversation demo: bubbles reveal in sequence on scroll ───────── */
 const msgs = [
   { me: true, ar: true, text: "وين المكتب الرئيسي حقكم؟" },
-  { me: false, ar: true, text: "مكتبنا الرئيسي في دبي، في مركز دبي المالي العالمي." },
-  { me: true, ar: false, text: "Do you also have a team in Riyadh?" },
-  { me: false, ar: false, text: "Yes, our Riyadh team covers all of Saudi Arabia. Would you like me to book a meeting?" },
+  { me: false, ar: true, text: "مكتبنا الرئيسي في دبي." },
+  { me: true, ar: false, text: "Do you also work with clients in Saudi Arabia?" },
+  { me: false, ar: false, text: "Yes, we work with clients across Saudi Arabia. Would you like me to book a meeting?" },
 ];
 
 export function ConversationChat() {
@@ -95,9 +97,19 @@ const field = "w-full rounded-sm border border-line-strong bg-surface px-4 py-3.
 
 export function DemoForm({ useCases }: { useCases: string[] }) {
   const router = useRouter();
-  const onSubmit = (e: FormEvent) => { e.preventDefault(); router.push("/thank-you"); };
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setBusy(true);
+    setError(null);
+    const err = await submitLead(e.currentTarget, "demo");
+    setBusy(false);
+    if (err) setError(err);
+    else router.push("/thank-you");
+  };
   return (
-    <form onSubmit={onSubmit} data-reveal className="flex w-full flex-col gap-3.5 rounded-sm border border-line-strong bg-bg p-6 md:p-8 lg:w-[520px] lg:shrink-0">
+    <form onSubmit={onSubmit} aria-busy={busy} data-reveal className="flex w-full flex-col gap-3.5 rounded-sm border border-line-strong bg-bg p-6 md:p-8 lg:w-[520px] lg:shrink-0">
       <div className="flex flex-col gap-3.5 sm:flex-row sm:gap-3">
         <label className="flex flex-1 flex-col gap-2 text-[13px] text-muted">Full name
           <input name="name" required autoComplete="name" placeholder="Your name" className={field} />
@@ -117,11 +129,12 @@ export function DemoForm({ useCases }: { useCases: string[] }) {
           <ChevronDown aria-hidden className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-muted" />
         </span>
       </label>
-      <button type="submit" className="group flex items-center justify-center gap-2 rounded-sm bg-primary p-4 text-[15px] font-semibold text-on-primary transition-colors hover:bg-primary-strong hover:text-white">
-        Book my live demo
+      <FormGuard id="joya-consent" />
+      {error && <p role="alert" className="text-sm text-[#B42318]">{error}</p>}
+      <button type="submit" disabled={busy} className="group disabled:opacity-60 flex items-center justify-center gap-2 rounded-sm bg-primary p-4 text-[15px] font-semibold text-on-primary transition-colors hover:bg-primary-strong hover:text-white">
+        {busy ? "Sending" : "Book my live demo"}
         <ArrowUpRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </button>
-      <p className="text-xs text-subtle">By submitting you agree to our privacy policy (UAE and KSA PDPL).</p>
     </form>
   );
 }

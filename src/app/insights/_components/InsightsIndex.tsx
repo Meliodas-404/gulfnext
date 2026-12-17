@@ -1,10 +1,11 @@
 "use client";
 import Image from "next/image";
+import { Figure } from "@/components/Figure";
 import Link from "next/link";
 import clsx from "clsx";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { featuredInsight as f, insightFilters, insights, matchesInsight, type InsightFilter } from "@/content/insights";
 
 /** Insights heading, filter chips, featured guide and the filterable editorial index. */
@@ -28,10 +29,8 @@ export function InsightsIndex() {
                 type="button"
                 aria-pressed={filter === c.id}
                 onClick={() => setFilter(c.id)}
-                {...("arabic" in c ? { lang: "ar", dir: "rtl" as const } : {})}
                 className={clsx(
                   "inline-flex min-h-[44px] items-center rounded-sm px-4 py-2.5 text-sm whitespace-nowrap transition-colors duration-200",
-                  "arabic" in c && "font-arabic",
                   filter === c.id ? "bg-primary font-semibold text-on-primary" : "border border-line-strong text-fg hover:border-primary hover:text-accent",
                 )}
               >
@@ -75,7 +74,7 @@ export function InsightsIndex() {
                 <div className="flex items-center gap-3 pt-2 text-sm">
                   <span aria-hidden className="size-9 shrink-0 rounded-full border border-line-strong bg-surface-2" />
                   <span className="text-fg">{f.author}</span>
-                  <span className="text-subtle">· {f.date}</span>
+                  <span className="text-subtle">· <time dateTime={f.isoDate}>{f.date}</time></span>
                 </div>
               </div>
             </Link>
@@ -83,6 +82,7 @@ export function InsightsIndex() {
         )}
       </AnimatePresence>
 
+      <div className="container-x pt-12"><Figure src="/img/pg-insights.webp" alt="A desk with a tablet showing a data chart, a notebook and Arabic coffee" ratio="aspect-[16/5]" /></div>
       <section aria-label="Latest articles" className="container-x flex flex-col gap-16 pt-12 pb-24 lg:flex-row lg:pb-40">
         <div className="flex-1 border-t border-line-strong">
           <motion.ul layout>
@@ -97,12 +97,22 @@ export function InsightsIndex() {
                   transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                   className="border-b border-line"
                 >
-                  <Link href={a.href} className="group grid grid-cols-[auto_1fr_auto] items-center gap-x-6 gap-y-2 py-6 transition-colors hover:bg-surface md:flex md:gap-8 md:py-7">
-                    <span className="font-mono text-xs text-subtle md:w-[90px] md:shrink-0">{a.date}</span>
-                    <span className="font-mono text-[11px] tracking-[0.12em] text-accent uppercase md:w-[110px] md:shrink-0">{a.category}</span>
-                    <span className="text-right font-mono text-xs text-subtle md:order-last">{a.minutes} MIN</span>
-                    <h3 className="col-span-3 font-display text-[20px] leading-7 font-bold text-fg transition-colors group-hover:text-accent md:flex-1 md:text-[22px]">{a.title}</h3>
-                  </Link>
+                  {(() => {
+                    const cls = "grid grid-cols-[auto_1fr_auto] items-center gap-x-6 gap-y-2 py-6 md:flex md:gap-8 md:py-7";
+                    const body = (
+                      <>
+                        <span className="font-mono text-xs text-subtle md:w-[150px] md:shrink-0">{a.date}</span>
+                        <span className="font-mono text-[11px] tracking-[0.12em] text-accent uppercase md:w-[110px] md:shrink-0">{a.category}</span>
+                        <span className="text-right font-mono text-xs text-subtle md:order-last">{a.href ? `${a.minutes} MIN` : "Coming soon"}</span>
+                        <h3 className={clsx("col-span-3 font-display text-[20px] leading-7 font-bold text-fg md:flex-1 md:text-[22px]", a.href && "transition-colors group-hover:text-accent")}>{a.title}</h3>
+                      </>
+                    );
+                    return a.href ? (
+                      <Link href={a.href} className={clsx("group transition-colors hover:bg-surface", cls)}>{body}</Link>
+                    ) : (
+                      <div className={cls}>{body}</div>
+                    );
+                  })()}
                 </motion.li>
               ))}
             </AnimatePresence>
@@ -113,20 +123,20 @@ export function InsightsIndex() {
         <aside
           data-reveal
           aria-labelledby="report-title"
-          className="flex min-h-[420px] w-full shrink-0 flex-col justify-between gap-10 rounded-sm bg-[linear-gradient(160deg,#0b5fb8_0%,#061a3a_100%)] p-9 lg:w-[360px]"
+          className="flex min-h-[420px] w-full shrink-0 flex-col justify-between gap-10 rounded-sm bg-[linear-gradient(160deg,#0B7A75_0%,var(--navy-900)_100%)] p-9 lg:w-[360px]"
         >
-          <span className="font-mono text-[11px] tracking-[0.14em] text-[#A9D8F2]">[ ANNUAL REPORT ]</span>
+          <span className="font-mono text-[11px] tracking-[0.14em] text-[#F1EBDD]">[ ANNUAL REPORT ]</span>
           <div className="flex flex-col gap-4">
             <span aria-hidden className="font-display text-[96px] leading-[90px] font-extrabold tracking-[-0.05em] text-white">2027</span>
             <h2 id="report-title" className="font-display text-2xl leading-[30px] font-medium text-white">State of AI adoption in GCC enterprises</h2>
-            <p className="text-sm leading-[22px] text-[#DCEBFA]">Survey of 300 leaders across the UAE, KSA and Qatar.</p>
-            <a
-              href="/contact"
-              className="group inline-flex min-h-[44px] w-fit items-center gap-2 rounded-sm bg-white px-5 py-3.5 text-sm font-semibold text-ink transition-colors hover:bg-[#e6f4fc]"
+            <p className="text-sm leading-[22px] text-[#F1EBDD]">Survey of 300 leaders across the UAE, KSA and Qatar.</p>
+            <Link
+              href="/contact?intent=demo"
+              className="group inline-flex min-h-[44px] w-fit items-center gap-2 rounded-sm bg-white px-5 py-3.5 text-sm font-semibold text-[#0B1F3A] transition-colors hover:bg-[#e6f4fc]"
             >
-              Download the report
-              <ArrowDown aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-y-0.5" />
-            </a>
+              Request the report
+              <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+            </Link>
           </div>
         </aside>
       </section>

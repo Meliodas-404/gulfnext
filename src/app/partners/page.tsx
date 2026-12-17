@@ -1,16 +1,16 @@
 import clsx from "clsx";
+import { Figure } from "@/components/Figure";
 import { pageMeta } from "@/lib/seo";
-import { Rosette } from "@/components/brand";
 import { Button, Eyebrow } from "@/components/ui";
 
 export const metadata = pageMeta({
-  title: "Partner Programme for GCC Resellers and Integrators",
-  description: "Join the GulfNext Digital partner programme. Earn up to 30% margin reselling Joya, Business Brain and Beto across the GCC with local engineers beside you.",
+  title: "Partner Programme for GCC Resellers",
+  description: "Join the GulfNext Digital partner programme. Resell or refer Joya, Business Brain and Beto across the GCC, with margins by tier and local engineers beside you.",
   path: "/partners",
 });
 
 const stats = [
-  { label: "Margin on platform resale", value: "up to 30%", accent: true },
+  { label: "Margin on platform resale¹", value: "up to 30%", accent: true },
   { label: "Referral fee per signed deal", value: "10%", count: 10, suffix: "%" },
   { label: "Partner manager response", value: "24 h" },
 ];
@@ -23,7 +23,7 @@ const tiers = [
 
 type Cell = string | boolean;
 const rows: [string, Cell, Cell, Cell][] = [
-  ["Revenue share", "10% fee", "up to 30% margin", "Joint P&L"],
+  ["Revenue share", "10% fee", "up to 30% margin¹", "Joint P&L²"],
   ["Sales and demo kit", true, true, true],
   ["Dedicated partner manager", false, true, true],
   ["Technical training and certification", false, true, true],
@@ -49,7 +49,6 @@ export default function PartnersPage() {
   return (
     <>
       <section aria-labelledby="partner-title" className="relative overflow-hidden bg-[radial-gradient(ellipse_60%_70%_at_80%_30%,var(--navy)_0%,var(--bg)_70%)] pb-24 pt-[140px] lg:pt-[170px]">
-        <Rosette className="absolute -bottom-[200px] -left-40 size-[400px] opacity-[0.08] lg:size-[560px]" />
         <div className="container-x relative flex flex-col gap-12 lg:flex-row lg:items-end lg:gap-16">
           <div className="flex flex-1 flex-col gap-7">
             <div data-reveal><Eyebrow>Partner programme</Eyebrow></div>
@@ -57,7 +56,7 @@ export default function PartnersPage() {
             <p data-reveal className="lead max-w-[560px] text-body">You bring the client relationship. We bring proven AI platforms and local engineers.</p>
             <div data-reveal className="flex flex-wrap gap-3">
               <Button href="/contact?intent=partner">Apply to partner</Button>
-              <Button href="/contact?intent=partner" variant="secondary" icon="none">Download partner kit</Button>
+              <Button href="/contact?intent=partner" variant="secondary" icon="none">Request the partner kit</Button>
             </div>
           </div>
           <dl className="flex w-full flex-col border-t border-line lg:w-[420px] lg:shrink-0">
@@ -71,6 +70,8 @@ export default function PartnersPage() {
           </dl>
         </div>
       </section>
+
+      <div className="container-x pb-16"><Figure src="/img/pg-partners.webp" alt="Two business partners shaking hands across a meeting table in a Gulf office" /></div>
 
       <section aria-labelledby="tiers-title" className="section-y border-y border-line bg-surface">
         <div className="container-x flex flex-col gap-12">
@@ -88,7 +89,7 @@ export default function PartnersPage() {
                     <th key={t.name} scope="col" className="px-2 py-3 align-middle font-normal">
                       <span className={clsx("flex flex-col gap-1 rounded-sm px-4 py-3", i === 2 && "bg-primary-strong")}>
                         <span className={clsx("font-display text-xl font-bold leading-6", i === 2 ? "text-white" : "text-fg")}>{t.name}</span>
-                        <span className={clsx("text-[13px] leading-4", i === 2 ? "text-[#DCEBFA]" : "text-muted")}>{t.sub}</span>
+                        <span className={clsx("text-[13px] leading-4", i === 2 ? "text-[#F1EBDD]" : "text-muted")}>{t.sub}</span>
                       </span>
                     </th>
                   ))}
@@ -108,6 +109,10 @@ export default function PartnersPage() {
               </tbody>
             </table>
           </div>
+          <ol aria-label="Notes" className="flex flex-col gap-1.5 text-[13px] leading-5 text-muted">
+            <li>¹ Margins depend on platform, deal size and partner tier; confirmed in the partner agreement.</li>
+            <li>² Joint P&amp;L: for agreed strategic projects, we and the partner share the revenue and costs of the project on terms set in the partner agreement.</li>
+          </ol>
         </div>
       </section>
 

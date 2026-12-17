@@ -1,19 +1,20 @@
 import Image from "next/image";
+import { Figure } from "@/components/Figure";
 import Link from "next/link";
-import { pageMeta } from "@/lib/seo";
+import { crumbs, pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
 import { Toc } from "../_components/Toc";
 import { BeforeAfter } from "../_components/BeforeAfter";
 
 export const metadata = pageMeta({
-  title: "AI Dispatch Routing in Dubai: 38% Faster | Case Study",
+  title: "AI Dispatch Routing Case Study, Dubai",
   description: "How GulfNext Digital built an AI routing engine for a Jebel Ali logistics fleet: 38% less planning time, 21% lower fuel cost, live in 12 weeks.",
   path: "/case-studies/ai-dispatch-routing-uae",
 });
 
 const facts = [
-  ["CLIENT", "Client name"],
+  ["CLIENT", "A UAE logistics operator"],
   ["LOCATION", "Jebel Ali, Dubai"],
   ["SERVICES", "AI · Cloud · Software"],
   ["TIMELINE", "12 weeks"],
@@ -32,6 +33,12 @@ const phases = [
   { when: "WEEKS 9 TO 12", title: "Driver app & rollout", body: "Driver app in Arabic, English and Urdu with live rerouting." },
 ];
 
+const summary = [
+  ["Baseline", "600+ daily routes planned in spreadsheets, 8.0 planning hours a day"],
+  ["Timeframe", "12 weeks from kickoff to live"],
+  ["Result", "5.0 planning hours a day: 38% less planning time, 21% lower fuel cost, 97% on time delivery"],
+];
+
 const toc = [
   { id: "challenge", label: "The challenge" },
   { id: "approach", label: "Our approach" },
@@ -47,13 +54,17 @@ export default function CaseStudyPage() {
       <JsonLd
         data={{
           "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Case studies", item: `${site.url}/case-studies` },
-            { "@type": "ListItem", position: 2, name: "AI dispatch routing, UAE", item: `${site.url}${path}` },
-          ],
+          "@type": "Article",
+          headline: "38% faster dispatch with AI routing",
+          description: metadata.description,
+          image: [`${site.url}/img/case-control-room.webp`],
+          about: "AI routing for a UAE logistics operator",
+          author: { "@type": "Organization", name: site.name, url: site.url },
+          publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: `${site.url}/icon.svg` } },
+          mainEntityOfPage: `${site.url}${path}`,
         }}
       />
+      <JsonLd data={crumbs([["Case studies", "/case-studies"], ["AI dispatch routing, UAE", path]])} />
 
       {/* Hero */}
       <section aria-labelledby="case-title" className="container-x flex flex-col gap-10 pt-[140px] lg:gap-12 lg:pt-[170px]">
@@ -105,6 +116,19 @@ export default function CaseStudyPage() {
         </ul>
       </section>
 
+      {/* Baseline, timeframe, result */}
+      <section aria-labelledby="summary-h" className="container-x pb-16 lg:pb-20">
+        <h2 id="summary-h" className="sr-only">Baseline, timeframe and result</h2>
+        <dl data-reveal className="grid rounded-sm border border-line-strong bg-surface md:grid-cols-3">
+          {summary.map(([k, v], i) => (
+            <div key={k} className={`flex flex-col gap-2 p-6 md:p-7 ${i > 0 ? "border-t border-line md:border-t-0 md:border-l" : ""}`}>
+              <dt className="font-mono text-[11px] tracking-[0.14em] text-accent uppercase">{k}</dt>
+              <dd className="text-[15px] leading-[22px] text-fg">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
       {/* Story */}
       <div className="border-t border-line">
         <div className="container-x flex gap-20 pt-16 pb-24 lg:pt-20 lg:pb-40">
@@ -134,6 +158,8 @@ export default function CaseStudyPage() {
               </ol>
             </section>
 
+            <Figure src="/img/pg-case-logistics.webp" alt="Delivery trucks lined up at a logistics hub near Jebel Ali, Dubai, at dawn" ratio="aspect-[16/8]" sizes="(min-width:1024px) 860px, 100vw" />
+
             <section id="before-after" aria-label="Before vs after" className="scroll-mt-32">
               <BeforeAfter />
             </section>
@@ -143,26 +169,26 @@ export default function CaseStudyPage() {
                 <blockquote className="font-display text-[24px] leading-[34px] font-semibold text-fg md:text-[30px] md:leading-[42px]">
                   “Our planners now spend their mornings handling exceptions, not building spreadsheets.”
                 </blockquote>
-                <figcaption className="text-sm text-muted">Client name · Head of Operations</figcaption>
+                <figcaption className="text-sm text-muted">Head of Operations, a UAE logistics operator</figcaption>
               </figure>
             </section>
           </div>
         </div>
       </div>
 
-      {/* Prev / next */}
-      <nav aria-label="More case studies" className="flex flex-col gap-4 px-3 pb-3 md:flex-row">
+      {/* More */}
+      <nav aria-label="More from GulfNext Digital" className="flex flex-col gap-4 px-3 pb-3 md:flex-row">
         <Link href="/case-studies" className="group flex flex-1 flex-col gap-2.5 rounded-sm border border-line p-8 transition-colors hover:border-primary md:p-12">
           <span className="font-mono text-[11px] tracking-[0.14em] text-subtle">
-            <span aria-hidden className="inline-block transition-transform duration-300 group-hover:-translate-x-1">←</span> PREVIOUS
+            <span aria-hidden className="inline-block transition-transform duration-300 group-hover:-translate-x-1">←</span> ALL CASES
           </span>
-          <span className="font-display text-[22px] leading-[30px] font-bold text-fg md:text-2xl">Bilingual commerce · Qatar</span>
+          <span className="font-display text-[22px] leading-[30px] font-bold text-fg md:text-2xl">See all case studies</span>
         </Link>
-        <Link href="/case-studies" className="group flex flex-1 flex-col gap-2.5 rounded-sm bg-primary-strong p-8 transition-[filter] hover:brightness-110 md:p-12">
-          <span className="font-mono text-[11px] tracking-[0.14em] text-[#A9D8F2]">
-            NEXT CASE <span aria-hidden className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
+        <Link href="/contact" className="group flex flex-1 flex-col gap-2.5 rounded-sm bg-primary-strong p-8 transition-[filter] hover:brightness-110 md:p-12">
+          <span className="font-mono text-[11px] tracking-[0.14em] text-[#F1EBDD]">
+            NEXT STEP <span aria-hidden className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
           </span>
-          <span className="font-display text-[22px] leading-[30px] font-bold text-white md:text-2xl">PDPL in 90 days · KSA banking</span>
+          <span className="font-display text-[22px] leading-[30px] font-bold text-white md:text-2xl">Plan a similar project</span>
         </Link>
       </nav>
     </>

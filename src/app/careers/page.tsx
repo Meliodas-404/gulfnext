@@ -1,14 +1,18 @@
 import { Clock, Globe, Heart, BookOpen } from "lucide-react";
-import { pageMeta } from "@/lib/seo";
+import { Figure } from "@/components/Figure";
+import { crumbs, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import { Eyebrow } from "@/components/ui";
 import { jobs } from "@/content/jobs";
 import { RolesList } from "./_components/RolesList";
 
 export const metadata = pageMeta({
-  title: "Careers at GulfNext Digital in Dubai and Riyadh",
-  description: "Careers at GulfNext Digital. Open engineering, AI, sales and security roles in Dubai and Riyadh with tax free salaries, relocation and a learning budget.",
+  title: "Careers: AI Jobs in Dubai and Riyadh",
+  description: "Careers at GulfNext Digital: engineering, AI, sales and security roles in Dubai and Riyadh, with tax free salaries, relocation and a learning budget.",
   path: "/careers",
 });
+
+const cities = new Set(jobs.map((j) => j.city)).size;
 
 const perks = [
   { label: "Tax free salaries", Icon: Clock },
@@ -20,6 +24,7 @@ const perks = [
 export default function CareersPage() {
   return (
     <>
+      <JsonLd data={crumbs([["Careers", "/careers"]])} />
       <section aria-labelledby="careers-title" className="border-b border-line bg-[radial-gradient(ellipse_50%_70%_at_85%_20%,var(--navy)_0%,var(--bg)_70%)] pb-[72px] pt-[140px] lg:pt-[170px]">
         <div className="container-x flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           <div className="flex flex-col gap-6">
@@ -33,11 +38,13 @@ export default function CareersPage() {
             </div>
             <div className="flex flex-col-reverse gap-1">
               <dt className="text-[13px] leading-4 text-muted">cities</dt>
-              <dd className="font-display text-[40px] font-bold leading-[48px] text-fg" data-count="2">2</dd>
+              <dd className="font-display text-[40px] font-bold leading-[48px] text-fg" data-count={cities}>{cities}</dd>
             </div>
           </dl>
         </div>
       </section>
+
+      <div className="container-x py-12"><Figure src="/img/pg-careers.webp" alt="A Saudi engineer and a colleague pair programming in a Riyadh office" /></div>
 
       <section aria-label="Perks" className="border-b border-line">
         <ul className="container-x grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">

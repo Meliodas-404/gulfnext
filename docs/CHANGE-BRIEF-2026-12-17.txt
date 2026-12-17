@@ -1,0 +1,379 @@
+GulfNext Digital – Website Change Details
+Dec 17, 2026 · @Jabed
+1. Overview and priorities
+The new site (gulfnext.vercel.app) has a solid page map and strong proof points, but it is not ready to launch: it still carries placeholder content, fake phone numbers, misrouted links and a stub Arabic page. This brief lists every change we need, in priority order.
+Scope reviewed: all 19 pages in the sitemap you sent (live new site, including its CSS), full-page screenshots of 8 pages of the old site (Home, About, Services, Industries, Technology, Why Us, Engagements, Contact), and our group’s Leadership page (betopialimited.com/about/leadership) as the model for the new team page.
+Priority
+Change
+Section
+P0 – blocker
+Replace email, phone, WhatsApp with real details; link the 5 social profiles
+2
+P0 – blocker
+Remove every placeholder (client logos, “Client name”, “Full name”, “Author name”, empty FAQ answers)
+6
+P0 – blocker
+Fix misrouted links (case studies, careers roles, insights, partner kit)
+6
+P1 – must have
+New colour palette and visual refresh
+3
+P1 – must have
+New Leadership page (CEO, CTO, Milon – Dubai, Jabed)
+5
+P1 – must have
+Restructure navigation, footer and page order
+4
+P2 – should have
+Finish the Arabic site (full RTL, not a stub); complete the Legal page
+6, 7
+P2 – should have
+SEO, performance, accessibility, analytics
+7
+Old site. It loads normally in a regular browser, but automated visitors get a Cloudflare “Suspected Malware” block (HTTP 403). Please confirm there is no real security issue and that search-engine bots are not blocked (section 7). Section 6 compares old and new and lists content that must be carried over or confirmed.
+2. Contact details and social links (P0)
+Every email, phone and social link on the site must use the details below. Today the site shows placeholder numbers (+971 4 000 0000, +966 11 000 0000, WhatsApp 97140000000), hello@gulfnextdigital.com, and three social icons that point to the bare homepages of LinkedIn, X and YouTube.
+Item
+Replace with
+Where it appears
+Email
+info@gulfnextdigital.com
+Footer on all pages, /contact, /partners, /careers, /legal, the 404 page, every mailto: link
+Phone
++1 (646) 255-3729 (tel:+16462553729)
+Footer on all pages, /contact office cards, schema.org markup
+WhatsApp
+https://wa.me/16462553729, only if this number is on WhatsApp; otherwise remove the WhatsApp buttons
+Home closing CTA, /contact, footer
+Social profiles. Show all five as labelled icons (with aria-label), open in a new tab with rel="noopener noreferrer", in this order:
+Network
+URL
+LinkedIn
+https://www.linkedin.com/company/gulfnext-digital/
+Facebook
+https://www.facebook.com/gulfnextdigital/
+Instagram
+https://www.instagram.com/gulfnext.digital/
+YouTube
+https://www.youtube.com/@GulfNextDigital
+X (Twitter)
+https://x.com/gulfnextdigital
+Place them in the footer of every page, on /contact, on /about, and on each leader card on the new Leadership page where a personal profile exists. Add sameAs links for all five in the Organization JSON-LD (section 7).
+Notes for the developer
+	•	Keep the email and phone in one config file or constant so they change in one place. Do not hard-code them per page.
+	•	The Legal page uses privacy@gulfnextdigital.com and dpo@gulfnextdigital.com. Keep them only if those mailboxes exist; otherwise point both to info@gulfnextdigital.com. We will confirm.
+	•	The phone is a US (+1) number, while the site presents Dubai and Riyadh offices. Label it “Global line” and keep the office cards for address and opening hours. Do not show placeholder local numbers: if we have no real UAE or KSA number, leave the field out.
+	•	Make the email and phone tappable on mobile, and add a header “Call” icon on small screens.
+Old-site details to remove. The old footer shows sales@gulfnextdigital.com and a UAE number, +971-524157275, and the old Contact page shows info@ with a placeholder phone. Remove both sales@ and the UAE number. For now the only phone number on the site is +1 (646) 255-3729, and the only email is info@gulfnextdigital.com. Do not add any other number, including the Riyadh and Dubai placeholders.
+3. Colour palette and visual design (P1)
+The current colour combination is rejected. Please replace it with the palette below, defined once as CSS variables or Tailwind theme tokens so every page picks it up. The goal is a calm, premium, Gulf-enterprise look: deep navy for trust, a teal accent for technology, sand neutrals for warmth, and a restrained gold used only for highlights.
+Token
+Hex
+Use
+--navy-900
+#0B1F3A
+Header, hero and footer backgrounds, headings on light sections
+--navy-700
+#163559
+Cards on dark sections, hover states
+--teal-600
+#0B7A75
+Primary buttons, links, active nav item, icons
+--teal-400
+#2FB7AE
+Accents on dark backgrounds, chart highlights
+--gold-500
+#C8963E
+One highlight per section at most: stat numbers, small labels, underline accents
+--sand-50
+#FAF7F0
+Default page background (replaces pure white)
+--sand-100
+#F1EBDD
+Alternating section background, table stripes
+--ink-900
+#111827
+Body text on light backgrounds
+--slate-600
+#526070
+Secondary text, captions
+--line
+#E2DBCB
+Borders and dividers
+Rules
+	•	Alternate sections between sand and navy so the page has rhythm. Never put more than two accent colours in one section.
+	•	One primary button style (teal on light, gold-outline or white on dark). Secondary buttons are outlined. No gradients on buttons.
+	•	Text contrast must meet WCAG AA: 4.5:1 for body text, 3:1 for large text. Do not set teal-400 or gold text on a light background; use teal-600 or navy.
+	•	Status colours (success, warning, error) are separate from the brand palette and used only in forms.
+	•	Fonts: one sans family for English (Inter or similar) and one Arabic family that matches in weight (IBM Plex Sans Arabic, Noto Kufi Arabic or Cairo). Use the same type scale in both languages.
+	•	Replace any stock-looking imagery with real photography, product screenshots or clean illustrations in the new palette. Give every meaningful image descriptive alt text; many are empty today.
+	•	Re-colour the logo to white-on-navy and navy-on-sand versions, and set the logo wordmark as “GulfNext Digital” (two words); it currently renders as “GulfNextDigital”.
+What the current builds use. New site: dark theme #05070D with sky-blue accent #45B1E5, light theme warm grey #F2F0ED with near-black buttons, Inter body and Montserrat headings, and a light/dark toggle. Old site: the same sky blue (about #30ADE4) on full-width bands, light-blue hero panels, a near-black hero, an Orbitron-style display font for headings, and Montserrat for body text. The blue-and-black combination is what is being replaced. Remove the light/dark toggle unless we ask for it: one well-designed theme is better than two average ones.
+Logo. Keep the current logo artwork until we approve a rebrand. The white-on-navy and navy-on-sand versions in the rules above are for placing the existing logo on the new backgrounds only.
+Please send us a mock of the home page hero and one inner page in the new palette for sign-off before it is applied to every page.
+4. Structure and navigation (P1)
+Keep the 19-page map you sent and add one page: /about/leadership (section 5). The changes are in the navigation, the footer and the order of the home page.
+Header navigation
+Position
+Label
+Goes to
+Change
+1
+Services
+/services
+Add a dropdown with the 4 practices (Software, AI & automation, Cloud, Cybersecurity)
+2
+Industries
+/industries
+Dropdown with the same 6 sectors everywhere
+3
+Platforms
+/platforms/joya
+“Platforms” has no link today. Make the label clickable and list Joya, Business Brain, Beto in the dropdown, each with a one-line description
+4
+Case studies
+/case-studies
+Promote to the top level; it is our strongest proof
+5
+Company
+/about
+Dropdown: About, Leadership, Partner programme, Careers, Insights
+6
+EN / عربي
+/ar
+Language switch with a clear label, kept on the right
+CTA
+Talk to us
+/contact
+Keep. Single primary button; remove the stray “000” next to the tagline
+Home page order. The home page has about 17 sections and is too long. Reorder and trim to this:
+	•	Hero: one clear promise, one primary and one secondary button (see headline note below)
+	•	Proof strip: real client logos with permission, or the stat strip if logos are not ready
+	•	The four practices (Design, Build, Run summary)
+	•	Our platforms: Joya, Business Brain, Beto
+	•	Selected work: three case studies, each linking to its own case page
+	•	Industries: all six sectors
+	•	Why GulfNext: Arabic-first, data stays in the Gulf, we run what we build (merge the comparison table, security bullets and engagement models into short blocks)
+	•	Leadership teaser: four portraits linking to /about/leadership
+	•	Testimonial and partner or certification logos, only when real
+	•	FAQ with every answer filled in
+	•	Closing CTA with the contact form
+Move the partner teaser to a slim banner above the footer and delete the two-column partner block from the home page; /partners already covers it.
+One brand voice. Choose one tagline. We recommend “Engineering what’s next” and removing “Signal, not noise” and “What’s next is yours”. Rewrite the home headline so it says what we do, for example “AI, software, cloud and security for GCC enterprises”, with the tagline as a small label. Use “GulfNext Digital” everywhere, including the page-title suffix on the home page, which is missing today.
+Footer
+	•	Columns: Services, Platforms, Industries, Company (add Leadership), Legal. Link “Cookies” to /legal#cookies; it is plain text today.
+	•	Add the five social icons, email, phone and both office addresses (section 2).
+	•	The newsletter “Subscribe” button has no email field. Add the field and a working form, or remove the block.
+	•	The new site already shows a “Your privacy” panel. Make sure it has equal-weight Accept and Reject buttons and a Manage option, and load analytics only after consent, as the privacy policy promises.
+Consistency fixes
+	•	Sectors: the home page lists 4, the footer 5 and /industries 6. Use the same 6 everywhere: Banking, Government, Real estate, Healthcare, Retail & FMCG, Hospitality. Add Telecom if Beto serves it, otherwise remove it from Beto.
+	•	Each “Explore” button on /services should open its own anchor section or its own page (/services/software and so on), not the contact form.
+	•	Each sector card on /industries needs its own profile; only Banking has one today.
+5. New Leadership page (P1)
+Create /about/leadership, modelled on Betopia’s Leadership page, and replace the three empty “PORTRAIT / Full name” cards on /about with four real leaders and a link to the new page.
+Page layout, top to bottom
+	•	Hero: small label “Our Leadership”, H1 “The people behind GulfNext”, one intro sentence, dark navy background.
+	•	Leader grid: four large cards, 2 columns on desktop and 1 on mobile (Betopia uses compact cards for secondary roles; with only four leaders every card gets a photo and a short bio).
+	•	Values strip: three or four short principles (Arabic-first, data stays in the Gulf, we run what we build, measured results).
+	•	Closing CTA: “Want to build with us?” with buttons to /careers and /contact.
+Leaders
+Order
+Name
+Title
+Based in
+Status
+1
+To be supplied
+Chief Executive Officer (CEO)
+To be supplied
+Name, photo and bio needed
+2
+To be supplied
+Chief Technology Officer (CTO)
+To be supplied
+Name, photo and bio needed
+3
+Milon
+To be confirmed (full name and title to be supplied)
+Dubai, UAE
+Photo and bio needed
+4
+Jabed
+Abu Sadek Jabed
+To be supplied
+Photo and bio needed
+We will send the full names, final job titles, photos and bios. Build the page so adding or reordering a leader means editing one data file (name, title, location, photo, bio, LinkedIn URL), not the layout. Until the content arrives, use neutral silhouettes, and do not publish the page with “Full name” or “PORTRAIT” text visible.
+Card content
+	•	Portrait: square or 4:5 crop, consistent background and framing across all four, delivered as WebP with a JPEG fallback, 800 px wide minimum. Descriptive alt text, for example “Portrait of [Name], CTO of GulfNext Digital”.
+	•	Name as the card heading, then title, then a location tag (for example “Dubai, UAE”).
+	•	Bio: 40 to 70 words, plain language, no buzzwords.
+	•	A LinkedIn icon on each card where the leader has a profile. Link it to the personal profile, not the company page.
+	•	On mobile, tapping a card opens a short detail view or modal with the full bio. On desktop the bio shows in the card.
+Technical
+	•	Route /about/leadership, plus the Arabic version /ar/about/leadership once /ar is built out (section 6).
+	•	Add “Leadership” under Company in the header and the footer.
+	•	Add Person JSON-LD for each leader and a unique title and meta description for the page.
+	•	Add the page to sitemap.xml.
+6. Page-by-page feedback
+Findings are from the live new site and from screenshots of the old site. The first table covers the new site; the second part, “Old site vs new site”, lists what the old site had that is missing or contradicted in the new build.
+Page
+Problems found
+Change required
+Home /
+12 “CLIENT LOGO” boxes, 3 “PARTNER LOGO” plus “CERTIFICATION” boxes, “Client name” on 3 case cards and the testimonial; 4 of 5 FAQ answers empty; 3 different taglines; claims like “6 GCC markets” vs 2 offices, unsourced comparison table
+Remove or fill every placeholder; write all FAQ answers; trim to the section order in section 4; source or delete unsupported claims
+/services
+Every “Explore” button goes to /contact; stats (99.95% uptime, 40% hours automated, 120+ projects) have no source
+Link each practice to its own anchor or page; show only figures we can back up
+/industries
+Only Banking has a profile; the other 5 sectors link to /contact; sector list differs from home and footer
+Build all 6 profiles or an expandable card for each; one shared sector list
+/about
+3 empty leadership cards; no founding year, legal entity or address; “Arabic first” claim while /ar is a stub; “Remote” roles claimed but none listed
+Replace with the Leadership teaser (section 5); add company story and legal entity; align claims with reality
+/about/leadership
+Does not exist
+Build as in section 5
+/contact
+Placeholder phones and WhatsApp; “reply in one working day” conflicts with “under 1 hour” on WhatsApp; no phone or service field; budget only in AED
+Use real details (section 2); pick one response promise; add phone and service fields; add SAR and USD budget options; add the social links
+/partners
+“Download partner kit” has no file; “Joint P&L” undefined; “up to 30%” unqualified; no partner logos
+Upload the real kit PDF or rename the button; define terms in a footnote; add conditions
+/platforms/joya
+Camera visitor detection and answer-saving are not explained in privacy terms; “live web intelligence” conflicts with “data stays in UAE/KSA”; empty image alt text
+Add a short “Privacy and data” block; reconcile with /legal; fix alt text
+/platforms/business-brain
+Called “AI ERP” in the title and “Business operating system” in the nav; “See pricing” goes to /contact; product and one app share the name; developer jargon (MCP, SSE, WebSocket)
+One product description; rename the button to “Request pricing” or add a pricing page; rename the app; move technical terms to a docs section
+/platforms/beto
+“QSor GPUs” never explained; absolute claims (“nobody else’s AI learns from you”); no certifications
+Define QSor in one line; soften claims; add security and compliance badges only if held
+/case-studies
+5 of 6 rows link to the same logistics case; clients anonymous with no baseline or timeframe
+Create a page for each case, or disable links until they exist; add baseline, timeframe and a named client where permitted
+/case-studies/ai-dispatch-routing-uae
+Only case page that exists
+Use it as the template for the other five
+/insights
+Featured author shown as “Author name”; list items all link to /insights; dates lack a year; report download goes to /contact; "بالعربية" filter leads to a stub
+Add a real author; give each article its own URL; add the year; host the report PDF behind a short form
+/insights/arabic-ai-2027
+Article page for the featured guide
+Check it matches the listing: read time, date, author, share buttons
+/careers
+All 12 roles link to the same job page; no apply button
+One page per role with an Apply form or email; list remote roles or drop the claim
+/careers/senior-ai-engineer-arabic-nlp
+Only job page that exists
+Use as template; add salary range, apply button, and JobPosting JSON-LD
+/legal
+Terms and Cookies tabs show no content; no legal entity name, licence or address; section numbering starts at 2
+Write Terms and Cookies; add entity name, registration number, registered address; fix numbering; support #terms and #cookies deep links
+/thank-you
+Not reviewed in depth
+Show the next step, a link back to Home, and fire the conversion event once
+/ar
+Stub with English nav and footer; “full site coming soon”
+Build the full Arabic site: RTL layout, translated nav, footer, forms and pages, lang="ar" and dir="rtl", hreflang pairs. If it cannot ship at launch, hide the switch rather than show a stub
+404
+Returns a correct 404 status
+Add a branded page with search, the main links and a Contact button
+Old site vs new site
+The old site presents GulfNext as a global, UAE-headquartered engineering partner (“Your Global Partner for Intelligent Digital Transformation”, delivery from the UAE to the US, UK, Europe and Bangladesh). The new site repositions it as a GCC AI and platforms company. The new direction is fine, but the items below were dropped or are not supported by anything on the old site.
+Old page
+What it had
+New site
+Action
+Home
+Global Partner headline, 4 service cards, “Global Delivery. UAE Reliability.” with US, GB, EU, Middle East and Bangladesh
+Home
+We focus on the GCC: keep the GCC positioning and remove “global” and “worldwide” claims
+About
+Who we are, Vision, Mission, 5 core values
+/about
+Carry over vision, mission and values, rewritten (all 5 values share one identical sentence on the old site)
+Services
+Software Development; IT Services & Digital Transformation; Dedicated Remote Teams; Digital Solutions (e-commerce, CRM and ERP, HR and finance, AI/ML, AR/VR)
+/services
+We still sell Dedicated Remote Teams: add it as a fifth service on /services, the home page, the footer and the nav dropdown (engineers, project managers, UI/UX, data and BI). E-commerce, HR and AR/VR: we will confirm
+Industries
+9 sectors: IT, Retail & E-commerce, Healthcare, Education & EdTech, Financial Services, Logistics & Supply Chain, Real Estate & Property Tech, Professional Services, Global Startup Ecosystem
+/industries (6 sectors)
+Add Logistics (our only case study is logistics); decide on Education, IT, Professional Services and Startups
+Technology
+Languages and frameworks, mobile (Flutter, React Native, native), Cloud/DevOps/Security (Docker, Kubernetes, AWS, Azure, Google Cloud, CI/CD, WAF), Data & Analytics
+none
+Add a Technology section on /services; technical buyers and search engines look for it
+Why Us
+8 reasons incl. NDA and IP protection, fast onboarding, competitive pricing, US and UK portfolio
+partly in home “Why GulfNext”
+Merge in NDA and IP protection and fast onboarding; keep only claims we can prove
+Engagements
+Fixed-cost, Time & Material, Dedicated Team, Hybrid, Maintenance & AMC
+home: Consult, Build, Run
+Add Time & Material, Dedicated Team and Maintenance (AMC) or confirm they are discontinued
+Contact
+Form (name, phone, email, message), info@ address, UAE location
+/contact
+Keep the phone field; see section 2 for details
+Redirects: /about, /services, /industries and /contact keep their URLs. Add 301s: /technology to /services#technology, /why-us to /about#why-gulfnext, /engagements to /services#engagements.
+Defects on the old site not to repeat
+	•	The Engagements page shows “Fixed-cost Projects” twice; the third card should be Dedicated Teams.
+	•	The Industries subtitle is copied from the values section (“The principles that guide everything we do”).
+	•	The Contact page shows the placeholder “+971-XXX-XXXX”, the footer uses sales@ and the Contact page uses info@.
+	•	The footer shows both the old Twitter bird and the X icon, and has no YouTube.
+	•	The Contact page’s closing blue band has no button; on the home hero, the text overlaps a decorative box.
+	•	No leadership, case studies, testimonials or Arabic page; mostly stock imagery.
+Claims on the new site that nothing on the old site supports. Confirm each with us before it stays: a Riyadh office and phone, Doha in the hero, 150+ engineers, 120+ projects shipped, 12 open roles, “6 GCC markets”, 24/7 local SOC. The old site shows a UAE head office only. Also use the legal entity from the old footer, “GulfNext Digital LLC FZ”, in the footer and on /legal; the new footer shows only “GulfNext Digital”.
+7. Technical, SEO, performance and accessibility (P2)
+Old domain access. Automated tools and our test browser got a Cloudflare “Suspected Malware” page (HTTP 403) on gulfnextdigital.com, while a normal browser loads the site. This is probably Cloudflare treating bots as threats, but please confirm and tell us the result before launch:
+	•	Open Cloudflare, Security, Events, and find the rule that produced the block. Fix it so it does not block real visitors.
+	•	Check Google Search Console (Security issues) and Safe Browsing for the domain.
+	•	Scan the old site and server for injected scripts, unknown files and spam pages.
+	•	Make sure Googlebot, Bingbot and link-preview bots (LinkedIn, WhatsApp, X) are allowed through, or search ranking and link sharing will break.
+	•	Confirm the new site loads no scripts from unknown third-party hosts.
+Domain and redirects
+	•	Launch on gulfnextdigital.com with HTTPS and a single canonical host (www or non-www). Do not leave the vercel.app address indexable: add noindex there.
+	•	301-redirect every old URL to its new equivalent. Send us the old sitemap or URL list first.
+	•	Generate sitemap.xml and robots.txt; submit the sitemap in Google Search Console and Bing Webmaster.
+SEO
+	•	Unique title (50 to 60 characters) and meta description (140 to 160 characters) on every page; none are set today. Keep the “| GulfNext Digital” suffix everywhere, including the home page.
+	•	Open Graph and Twitter card images for every page; a branded 1200 x 630 share image.
+	•	JSON-LD: Organization (with the email, phone and sameAs social links), WebSite, BreadcrumbList, Article, JobPosting, FAQPage, Person (leaders).
+	•	hreflang pairs between English and Arabic pages, and one H1 per page.
+Performance and accessibility
+	•	Core Web Vitals targets on mobile: LCP under 2.5 s, CLS under 0.1, INP under 200 ms. Lazy-load below-the-fold images and use WebP or AVIF.
+	•	WCAG 2.2 AA: contrast, keyboard navigation, visible focus, labelled form fields, alt text on all meaningful images, aria-label on icon-only links (the social icons have none today), reduced-motion support for the Joya ticker and animations.
+	•	Test on iPhone Safari, Android Chrome, and desktop Chrome, Edge and Safari. Test the Arabic site in RTL on each.
+Forms and tracking
+	•	Every form (home, /services, /contact, Joya, partners, careers) emails info@gulfnextdigital.com and stores the lead in a CRM or sheet; show an error state; redirect to /thank-you; add spam protection (honeypot or Turnstile) and a consent line for PDPL.
+	•	Install GA4 and Search Console, loaded after cookie consent. Track form submits, phone and WhatsApp clicks, and demo requests as conversions.
+	•	Add a visible “Last updated” date to /legal and keep a changelog of policy versions.
+8. Developer checklist and acceptance criteria
+Tick each item when it is done on the staging site. We will review staging before the domain goes live.
+P0 – before anything else
+	•	☐ info@gulfnextdigital.com replaces hello@ everywhere, including mailto: links and the Legal page
+	•	☐ +1 (646) 255-3729 replaces every placeholder number; WhatsApp link updated or removed
+	•	☐ The five social links in section 2 are live in the footer, /contact and /about, with labels
+	•	☐ No “CLIENT LOGO”, “PARTNER LOGO”, “Client name”, “Full name”, “PORTRAIT” or “Author name” text left on any page
+	•	☐ All FAQ answers filled in
+	•	☐ Case-study, careers, insights and partner-kit links open the right page or are disabled
+P1 – design and structure
+	•	☐ New colour tokens applied site-wide; mock approved by us first
+	•	☐ Navigation, footer and home page order match section 4
+	•	☐ One tagline; “GulfNext Digital” spelled the same everywhere
+	•	☐ /about/leadership live with four leaders, data-driven cards, linked from the header, footer, /about and home
+	•	☐ Industries and services pages have their own sections or pages
+P2 – completeness and quality
+	•	☐ Full Arabic site in RTL, or the language switch hidden
+	•	☐ Legal page has Privacy, Terms and Cookies content, entity name and address; cookie banner works
+	•	☐ Unique titles and descriptions, sitemap, robots.txt, structured data, 301 redirects from old URLs
+	•	☐ Cloudflare bot block on the old domain explained and fixed; Googlebot and Bingbot confirmed allowed
+	•	☐ Lighthouse mobile scores of 90 or more for Performance, Accessibility, Best Practices and SEO on Home, Services and Contact
+	•	☐ All forms deliver to info@gulfnextdigital.com and fire a conversion event
+Content we will supply
+	•	Full names, titles, photos, bios and LinkedIn URLs for the four leaders
+	•	Real client logos, testimonials and case-study details we have permission to publish
+	•	Confirmation of the WhatsApp number, the privacy@ and dpo@ mailboxes, and the legal entity details
+	•	Sign-off on the colour mock and on the final Arabic copy

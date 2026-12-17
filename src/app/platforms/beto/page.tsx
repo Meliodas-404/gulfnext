@@ -8,7 +8,7 @@ import { BetoHero } from "./_components/BetoHero";
 const path = "/platforms/beto";
 export const metadata = pageMeta({
   title: "Beto Private AI Cloud for GCC Enterprises",
-  description: "Beto is a private, sovereign AI cloud on QSor GPUs, your UAE or KSA cloud, or your own data centre. Your data, your models, your keys.",
+  description: "Beto is a private AI cloud hosted in the Gulf on QSor GPUs, in your UAE or KSA cloud, or on your own servers. Your data, your models and your keys stay yours.",
   path,
 });
 
@@ -21,8 +21,7 @@ const runs = [
 const industries = [
   { img: "beto-ind-bank", title: "Banking", desc: "Compliance Q&A, KYC review" },
   { img: "beto-ind-gov", title: "Government", desc: "Sovereign, air gapped AI" },
-  { img: "beto-ind-telecom", title: "Telecom", desc: "Network docs, support agents" },
-  { img: "beto-ind-health", title: "Healthcare", desc: "Patient data stays in house" },
+  { img: "beto-ind-health", title: "Healthcare", desc: "Patient data kept on your servers" },
 ];
 
 const jsonLd = [
@@ -82,8 +81,8 @@ export default function BetoPage() {
                 <span className={`${box} border-primary bg-primary font-semibold text-on-primary`}>Your Beto · QSor GPUs or your servers</span>
               </div>
               <ul className="flex flex-col gap-3 text-[15px] text-fg">
-                <li>✓ Data stays on your infrastructure</li>
-                <li>✓ Nobody else&apos;s AI learns from you</li>
+                <li>✓ Data stays on the infrastructure you choose</li>
+                <li>✓ Your data is not used to train shared models</li>
                 <li>✓ Switch models with a setting, not a rebuild</li>
               </ul>
             </div>
@@ -138,7 +137,7 @@ export default function BetoPage() {
               </div>
             </div>
             <div className="flex justify-between border-t border-line pt-3 font-mono text-[11px] text-subtle">
-              <span>● ON PREMISE · DATA NEVER LEFT</span>
+              <span>● ON PREMISE · DATA STAYED ON SITE</span>
               <span>0.8s</span>
             </div>
           </div>
@@ -147,17 +146,17 @@ export default function BetoPage() {
 
       {/* Industries + CTA */}
       <section aria-labelledby="beto-cta" className="flex flex-col gap-4 px-3 pb-3">
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Industries">
+        <ul className="grid gap-4 sm:grid-cols-3" aria-label="Industries">
           {industries.map((d) => (
             <li key={d.title} data-reveal className="group relative flex h-[300px] flex-col justify-end gap-1.5 overflow-hidden rounded-sm p-6 lg:h-[360px]">
-              <Image src={`/img/${d.img}.webp`} alt="" fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+              <Image src={`/img/${d.img}.webp`} alt="" fill sizes="(min-width: 640px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
               <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,7,13,0)_40%,rgba(5,7,13,0.92)_100%)]" />
               <h3 className="relative font-display text-[22px] leading-7 font-bold text-white">{d.title}</h3>
               <p className="relative text-[13px] leading-4 text-white/70">{d.desc}</p>
             </li>
           ))}
         </ul>
-        <div data-reveal className="flex flex-col items-start gap-8 rounded-sm bg-[linear-gradient(120deg,#0b5fb8_0%,#061a3a_100%)] p-8 md:flex-row md:items-center md:justify-between md:p-16">
+        <div data-reveal className="flex flex-col items-start gap-8 rounded-sm bg-[linear-gradient(120deg,#0B7A75_0%,var(--navy-900)_100%)] p-8 md:flex-row md:items-center md:justify-between md:p-16">
           <h2 id="beto-cta" className="h2 max-w-[640px] text-white">Own your AI, from day one.</h2>
           <Button href="/contact" variant="light" size="lg">Book a briefing</Button>
         </div>
