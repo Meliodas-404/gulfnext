@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
 import { HeroAr } from "./_home/Hero";
 import { DeliveryStoryAr } from "./_home/DeliveryStory";
-import { Stats, Services, Platforms, CaseStudies, Industries, WhyGulfNext, LeadershipTeaser, Faq, FinalCta, faqs } from "./_home/sections";
+import { Stats, Services, Platforms, CaseStudies, Industries, WhyGulfNext, Faq, FinalCta, faqs } from "./_home/sections";
 
 export const metadata = pageMeta({
   title: "الذكاء الاصطناعي والبرمجيات والسحابة والأمن للخليج",
@@ -33,7 +33,6 @@ export default function HomeAr() {
       <CaseStudies />
       <Industries />
       <WhyGulfNext />
-      <LeadershipTeaser />
       <Faq />
       <FinalCta />
     </>
