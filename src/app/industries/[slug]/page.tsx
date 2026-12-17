@@ -63,7 +63,6 @@ export default async function IndustryPage({ params }: Params) {
           <div data-reveal className="flex flex-wrap items-center gap-3">
             <Button href={`/contact?intent=project`}>Talk to us</Button>
             {p.caseStudy && <Button href={p.caseStudy} variant="ghost" icon="none">Read the case study</Button>}
-            {p.reg && <span className="rounded-sm border border-white/25 px-3 py-2 font-mono text-xs tracking-[0.12em] text-white/80">Built for {p.reg}</span>}
           </div>
         </div>
       </section>
