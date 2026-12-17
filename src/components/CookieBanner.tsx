@@ -57,7 +57,7 @@ export function CookieBanner() {
           {prefs && (
             <div className="mt-5 flex flex-col border-t border-line">
               {([["necessary", tc.necessary, tc.necessaryD], ["analytics", tc.analytics, tc.analyticsD], ["marketing", tc.marketing, tc.marketingD]] as const).map(([k, l, d]) => (
-                <label key={k} className="flex items-center justify-between border-b border-line py-3">
+                <label key={k} className="flex items-center justify-between gap-4 border-b border-line py-3">
                   <span className="flex flex-col">
                     <span className="text-sm font-semibold text-fg">{l}</span>
                     <span className="text-xs text-subtle">{d}</span>
@@ -65,9 +65,10 @@ export function CookieBanner() {
                   <button
                     type="button" role="switch" aria-checked={c[k]} disabled={k === "necessary"}
                     onClick={() => k !== "necessary" && setC({ ...c, [k]: !c[k] })}
-                    className={`relative h-6 w-11 rounded-full transition-colors ${c[k] ? "bg-primary" : "bg-line-strong"} disabled:opacity-60`}
+                    className={`inline-flex h-6 w-11 !min-h-0 !min-w-0 shrink-0 items-center rounded-full p-0.5 transition-colors ${c[k] ? "justify-end bg-primary" : "justify-start bg-line-strong"} disabled:cursor-not-allowed disabled:opacity-60`}
                   >
-                    <span className={`absolute top-0.5 size-5 rounded-full bg-white transition-transform ${c[k] ? "translate-x-[22px]" : "translate-x-0.5"}`} />
+                    {/* Knob sits at the "on" end when checked (mirrors automatically in Arabic). */}
+                    <span aria-hidden className="block size-5 rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.25)]" />
                   </button>
                 </label>
               ))}
@@ -75,11 +76,13 @@ export function CookieBanner() {
           )}
 
           {/* Accept and Reject carry equal weight; Manage opens the choices. */}
-          <div className="mt-5 grid grid-cols-2 gap-2">
-            <Button size="sm" icon="none" variant="secondary" className="justify-center" onClick={() => save({ necessary: true, analytics: false, marketing: false })}>{tc.reject}</Button>
-            <Button size="sm" icon="none" variant="secondary" className="justify-center" onClick={() => save({ necessary: true, analytics: true, marketing: true })}>{tc.accept}</Button>
+          <div className="mt-5 grid grid-cols-2 gap-2 [&>button]:flex [&>button>span]:w-full">
+            <Button size="sm" icon="none" variant="secondary" className="w-full justify-center" onClick={() => save({ necessary: true, analytics: false, marketing: false })}>{tc.reject}</Button>
+            <Button size="sm" icon="none" variant="secondary" className="w-full justify-center" onClick={() => save({ necessary: true, analytics: true, marketing: true })}>{tc.accept}</Button>
             {prefs ? (
-              <Button size="sm" icon="none" variant="secondary" className="col-span-2 justify-center" onClick={() => save(c)}>{tc.save}</Button>
+              <div className="col-span-2 flex [&>button]:flex [&>button]:w-full [&>button>span]:w-full">
+                <Button size="sm" icon="none" className="w-full justify-center" onClick={() => save(c)}>{tc.save}</Button>
+              </div>
             ) : (
               <button type="button" onClick={() => setPrefs(true)} className="col-span-2 py-2 text-sm font-semibold text-accent underline underline-offset-4 hover:text-primary-strong">{tc.manage}</button>
             )}
