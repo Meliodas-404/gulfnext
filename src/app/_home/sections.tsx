@@ -78,7 +78,7 @@ export function Platforms() {
           </div>
           <p className="max-w-[380px] text-[17px] leading-7 text-white/75">Three AI platforms, made in the Gulf for Arabic first businesses.</p>
         </div>
-        <ul className="grid gap-4 md:grid-cols-3">
+        <ul className="grid gap-4 lg:grid-cols-3">
           {platforms.map((p) => (
             <li key={p.name} data-reveal>
               <Link href={p.href} className="group flex h-full items-center gap-5 rounded-sm border border-white/15 bg-navy-700 p-6 transition-colors hover:border-[#2FB7AE]">

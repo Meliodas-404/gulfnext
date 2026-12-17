@@ -178,10 +178,10 @@ export function Nav() {
           : "max-w-[1320px] rounded-sm border-line shadow-[0_12px_40px_rgba(11,31,58,0.10)]",
       )}>
       {/* Three zones on one grid: brand | navigation | utilities. */}
-      <nav aria-label="Main" className={clsx("relative mx-auto grid max-w-[1440px] grid-cols-[1fr_auto] items-center gap-6 px-5 transition-[height] duration-500 lg:grid-cols-[1fr_auto_1fr] lg:px-8", scrolled ? "h-[72px] xl:px-[76px]" : "h-16")}>
+      <nav aria-label="Main" className={clsx("relative mx-auto grid max-w-[1440px] grid-cols-[1fr_auto] items-center gap-6 px-5 transition-[height] duration-500 xl:grid-cols-[1fr_auto_1fr] lg:px-8", scrolled ? "h-[72px] xl:px-[76px]" : "h-16")}>
         <Link href="/" aria-label="GulfNext Digital home" className="justify-self-start"><Logo /></Link>
 
-        <ul className="hidden h-full items-center gap-1 lg:flex">
+        <ul className="hidden h-full items-center gap-1 xl:flex">
           {mainNav.map((item) => {
             const key = "menu" in item ? (item.menu as MenuKey) : null;
             const active = isActive(item.href);
@@ -204,19 +204,19 @@ export function Nav() {
 
         <div className="flex items-center justify-self-end gap-3">
           {SHOW_LANGUAGE_SWITCH && (
-            <Link href="/ar" lang="ar" className="hidden h-9 items-center rounded-sm border border-line-strong px-3 text-[13px] font-medium text-body transition-colors hover:border-accent hover:text-accent lg:flex" aria-label="Arabic version">
+            <Link href="/ar" lang="ar" className="hidden h-9 items-center rounded-sm border border-line-strong px-3 text-[13px] font-medium text-body transition-colors hover:border-accent hover:text-accent xl:flex" aria-label="Arabic version">
               EN <span aria-hidden className="mx-1.5 text-line-strong">|</span> <span className="font-arabic">عربي</span>
             </Link>
           )}
-          <ThemeToggle className="hidden lg:flex" />
-          <span aria-hidden className="hidden h-6 w-px bg-line-strong lg:block" />
+          <ThemeToggle className="hidden xl:flex" />
+          <span aria-hidden className="hidden h-6 w-px bg-line-strong xl:block" />
           <div className="hidden sm:block"><Button href="/contact" size="sm">Talk to us</Button></div>
 
-        <a href={site.phoneHref} aria-label={`Call GulfNext Digital, ${site.phoneLabel} ${site.phone}`} className="flex size-10 items-center justify-center rounded-sm border border-line-strong text-fg lg:hidden">
+        <a href={site.phoneHref} aria-label={`Call GulfNext Digital, ${site.phoneLabel} ${site.phone}`} className="flex size-10 items-center justify-center rounded-sm border border-line-strong text-fg xl:hidden">
           <Phone className="size-[18px]" aria-hidden />
         </a>
         <button onClick={() => setMobile((v) => !v)} aria-label={mobile ? "Close menu" : "Open menu"} aria-expanded={mobile}
-          className="flex size-10 items-center justify-center rounded-sm border border-line-strong text-fg lg:hidden">
+          className="flex size-10 items-center justify-center rounded-sm border border-line-strong text-fg xl:hidden">
           {mobile ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
         </div>
@@ -226,7 +226,7 @@ export function Nav() {
 
       <AnimatePresence>
         {mobile && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 top-0 -z-10 flex flex-col overflow-y-auto bg-bg px-6 pt-28 pb-10 lg:hidden">
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 top-0 -z-10 flex flex-col overflow-y-auto bg-bg px-6 pt-28 pb-10 xl:hidden">
             <ul className="flex flex-col">
               {[...mainNav.map((m) => ({ label: m.label, href: m.href })), { label: "Leadership", href: "/about/leadership" }, { label: "Contact", href: "/contact" }].map((l, i) => (
                 <motion.li key={l.href + l.label} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.04 * i }}>
@@ -239,7 +239,10 @@ export function Nav() {
             <div className="mt-8 flex flex-col gap-3">
               <a href={site.phoneHref} className="text-base text-fg">{site.phoneLabel}: {site.phone}</a>
               <a href={`mailto:${site.email}`} className="text-base text-accent">{site.email}</a>
-              <div className="mt-2 flex items-center gap-4"><ThemeToggle /><Button href="/contact" size="sm">Talk to us</Button></div>
+              <div className="mt-2 flex flex-wrap items-center gap-4">
+                {SHOW_LANGUAGE_SWITCH && <Link href="/ar" lang="ar" className="flex h-10 items-center rounded-sm border border-line-strong px-3 text-sm text-body">EN <span aria-hidden className="mx-1.5 text-line-strong">|</span> <span className="font-arabic">عربي</span></Link>}
+                <ThemeToggle /><Button href="/contact" size="sm">Talk to us</Button>
+              </div>
             </div>
           </motion.div>
         )}
