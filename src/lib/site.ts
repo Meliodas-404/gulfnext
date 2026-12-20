@@ -12,7 +12,7 @@ export const site = {
   email: "info@gulfnextdigital.com",
   phone: "+1 (646) 255-3729",
   phoneHref: "tel:+16462553729",
-  phoneLabel: "Global line",
+  phoneLabel: "Phone",
   /** Set to "https://wa.me/16462553729" once the number is confirmed on WhatsApp. */
   whatsapp: null as string | null,
   offices: [
@@ -54,7 +54,6 @@ export const mainNav = [
   { label: "Services", href: "/services", menu: "services" },
   { label: "Industries", href: "/industries", menu: "industries" },
   { label: "Platforms", href: "/platforms/joya", menu: "platforms" },
-  { label: "Case studies", href: "/case-studies" },
   { label: "Company", href: "/about", menu: "company" },
 ] as const;
 
@@ -72,6 +71,6 @@ export const footerCols = [
   { title: "Services", links: practices.map((p) => [p.name, `/services#${p.id}`] as const) },
   { title: "Platforms", links: platforms.map((p) => [p.name, p.href] as const) },
   { title: "Industries", links: sectors.map((x) => [x.name, `/industries/${x.id}`] as const) },
-  { title: "Company", links: [...companyLinks, ["Case studies", "/case-studies"], ["Contact", "/contact"]] as const },
+  { title: "Company", links: [...companyLinks, ["Contact", "/contact"]] as const },
   { title: "Legal", links: [["Privacy", "/legal#privacy"], ["Terms", "/legal#terms"], ["Cookies", "/legal#cookies"]] as const },
 ];

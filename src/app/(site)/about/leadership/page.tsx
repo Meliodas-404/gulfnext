@@ -39,7 +39,6 @@ export default function LeadershipPage() {
 
       <section aria-labelledby="leadership-title" className="bg-navy-900 pt-[150px] pb-20 text-white lg:pt-[190px] lg:pb-28">
         <div className="container-x flex flex-col gap-6">
-          <span data-reveal className="font-mono text-xs tracking-[0.16em] text-[#2FB7AE] uppercase">Our Leadership</span>
           <h1 id="leadership-title" data-reveal className="h1 max-w-[900px] text-white">The people behind GulfNext</h1>
           <p data-reveal className="max-w-[620px] text-lg leading-[30px] text-white/80">A small leadership team accountable for every system we design, build and run for our clients.</p>
         </div>

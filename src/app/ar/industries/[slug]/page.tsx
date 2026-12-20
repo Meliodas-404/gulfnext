@@ -60,10 +60,10 @@ export default async function ArIndustryPage({ params }: Params) {
 
       {/* Hero */}
       <section aria-labelledby="sector-title" className="relative flex min-h-[620px] items-end overflow-hidden bg-navy-900 pt-40 pb-16 lg:min-h-[720px] lg:pb-20">
-        <Image src={p.img} alt={p.alt} fill priority sizes="100vw" className="object-cover" />
+        <Image src={p.scene.src} alt={p.scene.alt} fill priority sizes="100vw" className="object-cover" />
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,color-mix(in_oklab,var(--navy-900)_92%,transparent)_0%,color-mix(in_oklab,var(--navy-900)_60%,transparent)_50%,color-mix(in_oklab,var(--navy-900)_15%,transparent)_100%)] max-md:bg-[color-mix(in_oklab,var(--navy-900)_75%,transparent)]" />
         <div className="container-x relative flex flex-col gap-6">
-          <nav aria-label="مسار التنقل" className="flex items-center gap-2 font-mono text-xs tracking-[0.14em] text-white/70 uppercase">
+          <nav aria-label="مسار التنقل" className="flex items-center gap-2 text-sm text-white/70">
             <Link href={L("/industries", "ar")} className="hover:text-white">القطاعات</Link><span aria-hidden>/</span><span className="text-[#2FB7AE]">{nm(s.id)}</span>
           </nav>
           <h1 id="sector-title" data-reveal className="h1 max-w-[880px] text-white">{p.headline}</h1>
@@ -80,14 +80,10 @@ export default async function ArIndustryPage({ params }: Params) {
         <div data-reveal className="flex flex-col gap-5">
           <Eyebrow>التحدي</Eyebrow>
           <h2 id="problems-title" className="h2 text-fg">ما الذي يبطئ فرق قطاع {nm(s.id)}.</h2>
-          <figure className="relative mt-4 aspect-[4/3] w-full overflow-hidden rounded-sm bg-sand-100">
-            <Image src={p.scene.src} alt={p.scene.alt} fill sizes="(min-width:1024px) 560px, 100vw" className="object-cover" />
-          </figure>
         </div>
         <ul className="grid gap-px self-end border border-line bg-line sm:grid-cols-2">
-          {p.problems.map((x, i) => (
+          {p.problems.map((x) => (
             <li key={x} data-reveal className="flex flex-col gap-3 bg-bg p-6">
-              <span className="font-mono text-xs text-accent">0{i + 1}</span>
               <p className="text-[17px] leading-7 text-fg">{x}</p>
             </li>
           ))}
@@ -98,7 +94,6 @@ export default async function ArIndustryPage({ params }: Params) {
       <section aria-labelledby="solutions-title" className="bg-navy-900 text-white">
         <div className="container-x section-y flex flex-col gap-12">
           <div className="flex flex-col gap-5">
-            <span className="font-mono text-xs tracking-[0.16em] text-[#2FB7AE] uppercase">ما نبنيه</span>
             <h2 id="solutions-title" className="h2 max-w-[760px] text-white">كيف تساعد جلف نكست قطاع {nm(s.id)}.</h2>
           </div>
           <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -125,7 +120,7 @@ export default async function ArIndustryPage({ params }: Params) {
         <div className="flex flex-col justify-end gap-8">
           {[["الخدمات", services], ["منصاتنا", platforms]].filter(([, l]) => (l as typeof services).length).map(([label, list]) => (
             <div key={label as string} className="flex flex-col gap-3">
-              <h3 className="font-mono text-xs tracking-[0.14em] text-muted uppercase">{label as string}</h3>
+              <h3 className="font-display text-base font-semibold text-fg">{label as string}</h3>
               <ul className="flex flex-wrap gap-2">
                 {(list as typeof services).map((f) => (
                   <li key={f.href}>
@@ -158,7 +153,7 @@ export default async function ArIndustryPage({ params }: Params) {
           {others.map((o) => (
             <li key={o.id}>
               <Link href={L(`/industries/${o.id}`, "ar")} className="group relative flex h-[160px] items-end overflow-hidden rounded-sm p-4">
-                <Image src={profiles[o.id as SectorId].img} alt="" fill sizes="(min-width:1024px) 16vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                <Image src={profiles[o.id as SectorId].scene.src} alt="" fill sizes="(min-width:1024px) 16vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                 <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_30%,color-mix(in_oklab,var(--navy-900)_90%,transparent)_100%)]" />
                 <span className="relative font-display text-[17px] font-semibold text-white">{nm(o.id)}</span>
               </Link>

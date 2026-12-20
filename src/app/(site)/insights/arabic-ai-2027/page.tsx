@@ -137,17 +137,6 @@ export default function ArticlePage() {
                   </div>
                   <figcaption className="text-sm text-muted">Hosting models in a UAE or KSA region, or on your own servers, keeps personal data inside the country.</figcaption>
                 </figure>
-
-                <div data-reveal className="flex flex-col gap-6 rounded-sm border border-line-strong p-7 sm:flex-row sm:gap-8">
-                  <div className="flex flex-1 flex-col gap-1.5">
-                    <span data-count="68" data-suffix="%" className="font-display text-5xl leading-[58px] font-bold text-accent">68%</span>
-                    <span className="text-sm text-muted">of GCC leaders require in region data</span>
-                  </div>
-                  <div className="flex flex-1 flex-col gap-1.5 border-t border-line pt-6 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-8">
-                    <span data-count="3" data-suffix="x" className="font-display text-5xl leading-[58px] font-bold text-fg">3x</span>
-                    <span className="text-sm text-muted">better intent accuracy with dialect tuning</span>
-                  </div>
-                </div>
               </section>
 
               <aside data-reveal aria-label="Quote" className="flex flex-col gap-4 rounded-sm bg-navy-900 p-7 text-white md:p-9">

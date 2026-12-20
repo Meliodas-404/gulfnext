@@ -14,10 +14,10 @@ export const metadata = pageMeta({
 });
 
 const outcomes = [
-  { count: "31", suffix: "%", prefix: "", text: "31%", title: "Fewer stockouts", desc: "The Brain spots low stock across branches before shelves go empty." },
-  { count: "12", suffix: " days", prefix: "", text: "12 days", title: "Cash collected, not chased", desc: "Faster collections with automatic, polite reminders." },
-  { count: "1", suffix: "", prefix: "Day ", text: "Day 1", title: "Books that close themselves", desc: "VAT ready ledgers that reconcile as you trade." },
-  { count: "1", suffix: " tap", prefix: "", text: "1 tap", title: "Approvals in one tap", desc: "POs, discounts and leave, approved from your phone." },
+  { title: "Low stock alerts", desc: "The Brain spots low stock across branches before shelves go empty." },
+  { title: "Cash collected, not chased", desc: "Automatic, polite payment reminders." },
+  { title: "VAT ready books", desc: "VAT ready ledgers that reconcile as you trade." },
+  { title: "Approvals from your phone", desc: "POs, discounts and leave, approved from your phone." },
 ];
 
 const steps = [
@@ -83,11 +83,10 @@ export default function BusinessBrainPage() {
       </section>
 
       {/* Outcomes */}
-      <section aria-label="Outcomes" className="border-y border-line">
+      <section aria-label="Features" className="border-y border-line">
         <ul className="grid sm:grid-cols-2 lg:grid-cols-4">
           {outcomes.map((o, i) => (
             <li key={o.title} data-reveal className={clsx("flex flex-col gap-3.5 border-line px-6 py-10 transition-colors hover:bg-surface md:px-10 md:py-11", i < 3 && "lg:border-r", i % 2 === 0 && "sm:border-r", i < 2 && "border-b lg:border-b-0", i === 2 && "max-sm:border-b")}>
-              <span data-count={o.count} data-suffix={o.suffix} data-prefix={o.prefix} className="font-display text-[44px] leading-[54px] font-bold text-accent">{o.text}</span>
               <h3 className="font-display text-xl leading-6 font-bold text-fg">{o.title}</h3>
               <p className="text-sm leading-[22px] text-muted">{o.desc}</p>
             </li>

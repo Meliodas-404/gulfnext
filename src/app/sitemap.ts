@@ -4,9 +4,9 @@ import { site, sectors } from "@/lib/site";
 export const routes = [
   "/", "/services", "/industries", ...sectors.map((x) => `/industries/${x.id}`), "/about", "/about/leadership", "/contact", "/partners",
   "/platforms/joya", "/platforms/business-brain", "/platforms/beto",
-  "/case-studies", "/case-studies/ai-dispatch-routing-uae",
+  "/case-studies",
   "/insights", "/insights/arabic-ai-2027",
-  "/careers", "/careers/senior-ai-engineer-arabic-nlp", "/legal",
+  "/careers", "/legal",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

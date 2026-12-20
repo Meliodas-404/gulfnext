@@ -53,7 +53,6 @@ export default function LeadershipPageAr() {
 
       <section aria-labelledby="leadership-title" className="bg-navy-900 pt-[150px] pb-20 text-white lg:pt-[190px] lg:pb-28">
         <div className="container-x flex flex-col gap-6">
-          <span data-reveal className="font-mono text-xs text-[#2FB7AE]">فريقنا القيادي</span>
           <h1 id="leadership-title" data-reveal className="h1 max-w-[900px] text-white">الفريق وراء جلف نكست</h1>
           <p data-reveal className="max-w-[620px] text-lg leading-[30px] text-white/80">فريق قيادي صغير مسؤول عن كل نظام نصممه ونبنيه ونشغّله لعملائنا.</p>
         </div>

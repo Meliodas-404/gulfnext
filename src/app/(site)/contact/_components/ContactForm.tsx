@@ -30,8 +30,6 @@ const extra: Record<Exclude<Intent, "careers">, { label: string; options: string
     label: "Budget range",
     options: [
       "Under AED 100K", "AED 100K to 500K", "AED 500K to 2M", "Above AED 2M",
-      "Under SAR 100K", "SAR 100K to 500K", "SAR 500K to 2M", "Above SAR 2M",
-      "Under USD 25K", "USD 25K to 150K", "USD 150K to 500K", "Above USD 500K",
       "Not sure yet",
     ],
   },
@@ -60,8 +58,6 @@ const titlesAr: Record<Intent, string> = {
 // Arabic labels for option values; the submitted value stays English for the CRM.
 const optAr: Record<string, string> = {
   "Under AED 100K": "أقل من 100 ألف درهم", "AED 100K to 500K": "من 100 ألف إلى 500 ألف درهم", "AED 500K to 2M": "من 500 ألف إلى 2 مليون درهم", "Above AED 2M": "أكثر من 2 مليون درهم",
-  "Under SAR 100K": "أقل من 100 ألف ريال", "SAR 100K to 500K": "من 100 ألف إلى 500 ألف ريال", "SAR 500K to 2M": "من 500 ألف إلى 2 مليون ريال", "Above SAR 2M": "أكثر من 2 مليون ريال",
-  "Under USD 25K": "أقل من 25 ألف دولار", "USD 25K to 150K": "من 25 ألف إلى 150 ألف دولار", "USD 150K to 500K": "من 150 ألف إلى 500 ألف دولار", "Above USD 500K": "أكثر من 500 ألف دولار",
   "Not sure yet": "لم أحدد بعد", Referral: "إحالة", Reseller: "إعادة بيع", Strategic: "شراكة استراتيجية",
   Joya: "جويا", "Business Brain": "بزنس برين", Beto: "بيتو", "All three": "المنصات الثلاث",
   "A platform: Joya, Business Brain or Beto": "منصة: جويا أو بزنس برين أو بيتو", "Something else": "شيء آخر",

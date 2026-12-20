@@ -27,7 +27,7 @@ export const ui = {
     footer: { tagline: "AI, software, cloud and security for GCC enterprises.", partner: "Resell or integrate our platforms in the GCC?", partnerMuted: "Join the partner programme.", partnerCta: "Become a partner →", rights: "All rights reserved.", cookieSettings: "Cookie settings", sitemap: "Sitemap", social: "GulfNext Digital on social media" },
     cookie: { title: "Your privacy", body: "We use necessary cookies to run this site. With your consent we also use analytics to improve it.", policy: "Cookie policy", reject: "Reject all", accept: "Accept all", manage: "Manage cookies", save: "Save my choices", necessary: "Necessary", necessaryD: "Always on", analytics: "Analytics", analyticsD: "Usage stats", marketing: "Marketing", marketingD: "Campaign tracking" },
     form: { consent: "I agree that GulfNext Digital may use these details to reply to my enquiry, as described in the", notice: "privacy notice", consentTail: "(UAE and KSA PDPL).", hp: "Leave this field empty", name: "Full name", email: "Work email", phone: "Phone", service: "Service", choose: "Choose one", help: "How can we help?", send: "Send message", sending: "Sending…", orEmail: "or email", platformOpt: "A platform: Joya, Business Brain or Beto", other: "Something else" },
-    globalLine: "Global line",
+    globalLine: "Phone",
   },
   ar: {
     skip: "انتقل إلى المحتوى",
@@ -35,7 +35,7 @@ export const ui = {
     footer: { tagline: "الذكاء الاصطناعي والبرمجيات والسحابة والأمن لمؤسسات الخليج.", partner: "هل تعيد بيع منصاتنا أو تدمجها في الخليج؟", partnerMuted: "انضم إلى برنامج الشركاء.", partnerCta: "كن شريكًا ←", rights: "جميع الحقوق محفوظة.", cookieSettings: "إعدادات ملفات الارتباط", sitemap: "خريطة الموقع", social: "جلف نكست ديجيتال على وسائل التواصل" },
     cookie: { title: "خصوصيتك", body: "نستخدم ملفات الارتباط الضرورية لتشغيل هذا الموقع. وبموافقتك نستخدم التحليلات أيضًا لتحسينه.", policy: "سياسة ملفات الارتباط", reject: "رفض الكل", accept: "قبول الكل", manage: "إدارة ملفات الارتباط", save: "حفظ اختياراتي", necessary: "ضرورية", necessaryD: "مفعلة دائمًا", analytics: "التحليلات", analyticsD: "إحصاءات الاستخدام", marketing: "التسويق", marketingD: "تتبع الحملات" },
     form: { consent: "أوافق على أن تستخدم جلف نكست ديجيتال هذه البيانات للرد على استفساري، كما هو موضح في", notice: "إشعار الخصوصية", consentTail: "(قانون حماية البيانات الشخصية في الإمارات والسعودية).", hp: "اترك هذا الحقل فارغًا", name: "الاسم الكامل", email: "البريد الإلكتروني للعمل", phone: "الهاتف", service: "الخدمة", choose: "اختر واحدًا", help: "كيف يمكننا مساعدتك؟", send: "أرسل الرسالة", sending: "جارٍ الإرسال…", orEmail: "أو راسلنا على", platformOpt: "منصة: جويا أو بزنس برين أو بيتو", other: "شيء آخر" },
-    globalLine: "الخط الدولي",
+    globalLine: "الهاتف",
   },
 } as const;
 

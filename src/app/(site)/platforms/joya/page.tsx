@@ -8,17 +8,15 @@ import { Eyebrow, SectionHead } from "@/components/ui";
 import { JoyaHero } from "./_components/JoyaHero";
 import { KioskUseCases } from "./_components/KioskUseCases";
 import { ConversationChat, Faq, DemoForm } from "./_components/JoyaInteractive";
-import { TechMarquee } from "./_components/TechMarquee";
 import Link from "next/link";
 
 const path = "/platforms/joya";
 export const metadata = pageMeta({
   title: "Joya, Arabic AI Receptionist for the GCC",
-  description: "Joya is a bilingual Arabic and English AI receptionist that greets visitors, answers from your own knowledge and manages your queue, 24/7, across the GCC.",
+  description: "Joya is a bilingual Arabic and English AI receptionist that greets visitors, answers from your own knowledge and manages your queue, across the GCC.",
   path,
 });
 
-const tech = ["CONVERSATIONAL AI", "ARABIC SPEECH RECOGNITION", "VOICE SYNTHESIS", "COMPUTER VISION", "ENTERPRISE KNOWLEDGE", "OPTIONAL LIVE WEB LOOKUP"];
 
 const features: { icon: LucideIcon; title: string; desc: string; hl?: boolean }[] = [
   { icon: Languages, title: "Bilingual communication", desc: "Fluent in Arabic and English. She replies in whichever language each visitor uses." },
@@ -35,7 +33,7 @@ const features: { icon: LucideIcon; title: string; desc: string; hl?: boolean }[
 const deploy = [
   { n: "01", img: "/img/joya-deploy-kiosk.webp", title: "Floor kiosk", desc: "Camera, mic, touch and token printer" },
   { n: "02", img: "/img/joya-deploy-screen.webp", title: "Reception screen", desc: "Works with the displays you already have" },
-  { n: "03", img: "/img/joya-deploy-phone.webp", title: "Website & WhatsApp", desc: "The same Joya, available 24/7 online" },
+  { n: "03", img: "/img/joya-deploy-phone.webp", title: "Website & WhatsApp", desc: "The same Joya, on your website and WhatsApp" },
 ];
 
 const faqs = [
@@ -81,8 +79,6 @@ export default function JoyaPage() {
     <>
       <JsonLd data={jsonLd} />
       <JoyaHero />
-
-      <TechMarquee items={tech} />
 
       {/* Features */}
       <section aria-labelledby="joya-features" className="section-y">

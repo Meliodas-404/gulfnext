@@ -40,32 +40,8 @@ export function SmoothScroll() {
     const ctx = gsap.context(() => {
       if (reduce) return;
 
-      ScrollTrigger.batch("[data-reveal]", {
-        start: "top 88%",
-        once: true,
-        onEnter: (els) =>
-          gsap.to(els, { opacity: 1, y: 0, duration: 1, ease: "expo.out", stagger: 0.08, overwrite: true }),
-      });
-
-      // Section headings: lines rise from behind a mask (Musemind style, our type scale).
-      gsap.utils.toArray<HTMLElement>(".h2:not([data-words]), main h1:not(#hero-title)").forEach((el) => {
-        SplitText.create(el, {
-          type: "lines", mask: "lines", autoSplit: true, linesClass: "split-line",
-          onSplit: (self) => gsap.from(self.lines, {
-            yPercent: 110, duration: 1.15, ease: "expo.out", stagger: 0.1,
-            scrollTrigger: { trigger: el, start: "top 90%", once: true },
-          }),
-        });
-      });
-
-      // Photos: clip wipe from the bottom while settling from a slight zoom.
-      gsap.utils.toArray<HTMLImageElement>("main img:not([fetchpriority='high']):not([data-parallax])").forEach((img) => {
-        if (img.getBoundingClientRect().width < 160) return;
-        gsap.fromTo(img,
-          { clipPath: "inset(100% 0% 0% 0%)", scale: 1.15 },
-          { clipPath: "inset(0% 0% 0% 0%)", scale: 1, duration: 1.4, ease: "expo.out",
-            scrollTrigger: { trigger: img, start: "top 92%", once: true } });
-      });
+      // Round 2 brief: no reveal effect may hide content. Sections, headings and photos render
+      // as they are; motion is limited to smooth scroll, hover states and marquees.
 
       // Velocity marquees: speed up and skew with scroll speed.
       gsap.utils.toArray<HTMLElement>("[data-velocity]").forEach((el) => {

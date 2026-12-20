@@ -12,8 +12,8 @@ const layers = ["06 Apps", "05 Security", "04 Agents", "03 Knowledge hub", "02 M
 const layersAr = ["06 التطبيقات", "05 الأمن", "04 الوكلاء", "03 مركز المعرفة", "02 النماذج", "01 البنية التحتية"];
 
 const copy = {
-  en: { tag: "BETO · PRIVATE AI CLOUD FOR ENTERPRISES", h1a: "Your own AI.", h1b: "Your rules.", lead: "A private AI cloud, hosted in the Gulf or on your own servers. Your data, your models, your keys.", note: "Hosted option runs on QSor, our GPU hosting partner in the Gulf.", chips: ["Private", "Sovereign", "Made for you"], book: "Book a briefing", talk: "Talk to Beto", avatar: "Beto, the private AI assistant avatar", stack: "Beto stack layers" },
-  ar: { tag: "بيتو · سحابة ذكاء اصطناعي خاصة للمؤسسات", h1a: "ذكاؤك الاصطناعي الخاص.", h1b: "بقواعدك أنت.", lead: "سحابة ذكاء اصطناعي خاصة، مستضافة في الخليج أو على خوادمك. بياناتك ونماذجك ومفاتيحك.", note: "خيار الاستضافة يعمل على QSor، شريكنا لاستضافة وحدات معالجة الرسومات في الخليج.", chips: ["خاصة", "سيادية", "مصممة لك"], book: "احجز جلسة تعريفية", talk: "تحدث إلى بيتو", avatar: "بيتو، الصورة الرمزية لمساعد الذكاء الاصطناعي الخاص", stack: "طبقات منظومة بيتو" },
+  en: { tag: "BETO · PRIVATE AI CLOUD FOR ENTERPRISES", h1a: "Your own AI.", h1b: "Your rules.", lead: "A private AI cloud, hosted in the Gulf or on your own servers. Your data, your models, your keys.", chips: ["Private", "Sovereign", "Made for you"], book: "Book a briefing", talk: "Talk to Beto", avatar: "Beto, the private AI assistant avatar", stack: "Beto stack layers" },
+  ar: { tag: "بيتو · سحابة ذكاء اصطناعي خاصة للمؤسسات", h1a: "ذكاؤك الاصطناعي الخاص.", h1b: "بقواعدك أنت.", lead: "سحابة ذكاء اصطناعي خاصة، مستضافة في الخليج أو على خوادمك. بياناتك ونماذجك ومفاتيحك.", chips: ["خاصة", "سيادية", "مصممة لك"], book: "احجز جلسة تعريفية", talk: "تحدث إلى بيتو", avatar: "بيتو، الصورة الرمزية لمساعد الذكاء الاصطناعي الخاص", stack: "طبقات منظومة بيتو" },
 };
 
 /** Always dark stage (both themes), white text. */
@@ -43,7 +43,6 @@ export function BetoHero() {
             </div>
             <h1 id="beto-hero" className="h1 text-white">{t.h1a}<br /><span className="text-[#2FB7AE]">{t.h1b}</span></h1>
             <p className="lead max-w-[540px] text-[#F1EBDD]">{t.lead}</p>
-            <p className="max-w-[540px] text-sm leading-[22px] text-white/70">{t.note}</p>
             <ul className="flex flex-wrap gap-2.5">
               {t.chips.map((c) => (
                 <li key={c} className="rounded-sm border border-white/20 px-3.5 py-2 text-[13px] text-white transition-colors hover:border-primary">{c}</li>

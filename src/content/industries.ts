@@ -15,7 +15,6 @@ export const S = {
 } satisfies Record<string, Fit>;
 
 export type Profile = {
-  reg?: string;
   headline: string;
   intro: string;
   problems: string[];
@@ -35,10 +34,9 @@ export type Profile = {
 /** One profile per sector. Each powers its own page at /industries/<id>. */
 export const profiles: Record<SectorId, Profile> = {
   banking: {
-    reg: "CBUAE · SAMA",
     headline: "Digital banking that stays in country.",
     intro: "Banks need fast Arabic service and digital channels while meeting strict cloud and data rules.",
-    problems: ["Keeping customer data in country under CBUAE and SAMA rules", "Slow onboarding from paper based KYC", "Branch queues and repetitive service questions", "Proving security controls to auditors"],
+    problems: ["Keeping customer data in country under central bank rules", "Slow onboarding from paper based KYC", "Branch queues and repetitive service questions", "Proving security controls to auditors"],
     solutions: [
       { t: "Digital onboarding", d: "Arabic first onboarding and KYC flows linked to UAE Pass and Nafath." },
       { t: "Private AI for banking", d: "Assistants and document search that run on in country infrastructure with Beto." },
@@ -50,12 +48,11 @@ export const profiles: Record<SectorId, Profile> = {
     fit: [S.ai, S.security, S.cloud, S.beto, S.joya],
     img: "/img/industries-banking.webp", alt: "Glass bank building above a Gulf city skyline at night",
     faqs: [
-      { q: "Can banking data stay inside the UAE or KSA?", a: "Yes. We host in UAE or KSA cloud regions or on your own servers, designed around CBUAE and SAMA cloud requirements." },
+      { q: "Can banking data stay inside the UAE or KSA?", a: "Yes. We host in UAE or KSA cloud regions or on your own servers, designed around central bank cloud requirements." },
       { q: "Do you integrate with core banking systems?", a: "Yes, through their official APIs and integration layers. We scope each integration with your IT and security teams first." },
     ],
   },
   government: {
-    reg: "TDRA · DGA",
     headline: "Arabic first services for citizens.",
     intro: "Government entities are moving services online and need Arabic first channels that meet national standards.",
     problems: ["Citizen services that still depend on counters and calls", "Legacy systems that do not share data", "Arabic documents that are hard to search", "National security and hosting requirements"],
@@ -75,7 +72,6 @@ export const profiles: Record<SectorId, Profile> = {
     ],
   },
   "real-estate": {
-    reg: "RERA · REGA",
     headline: "Never miss a buyer again.",
     intro: "Developers and brokers handle high enquiry volumes and long sales cycles across many channels.",
     problems: ["Leads lost between portals, calls and WhatsApp", "Sales and finance data spread across tools", "Slow replies to buyer questions in Arabic and English", "Manual reporting for management"],
@@ -95,7 +91,6 @@ export const profiles: Record<SectorId, Profile> = {
     ],
   },
   healthcare: {
-    reg: "DHA · MOH · NPHIES",
     headline: "Less waiting, safer patient data.",
     intro: "Hospitals and clinics must protect patient data while reducing waiting times and admin work.",
     problems: ["Front desk load from bookings and routine questions", "Claims and records that depend on manual entry", "Patient data that must stay protected and in region", "Systems that do not connect to national platforms"],
@@ -115,13 +110,12 @@ export const profiles: Record<SectorId, Profile> = {
     ],
   },
   retail: {
-    reg: "FTA VAT · ZATCA",
     headline: "One view of stock, sales and customers.",
     intro: "Retail and FMCG teams need one view of stock, sales and customers across stores and online.",
     problems: ["Stock and sales data split across systems", "E invoicing and VAT obligations", "Online and in store channels that do not connect", "Slow, manual reporting"],
     solutions: [
       { t: "Bilingual commerce", d: "Arabic and English storefronts and apps connected to your stock." },
-      { t: "E invoicing", d: "ZATCA and FTA ready invoicing built into your sales flow." },
+      { t: "E invoicing", d: "E invoicing in the required national formats, built into your sales flow." },
       { t: "Business Brain", d: "Live sales, stock and cash across branches, with alerts and Arabic answers." },
       { t: "Cloud and integration", d: "Connect POS, ERP and delivery partners on reliable in region cloud." },
     ],
@@ -130,12 +124,11 @@ export const profiles: Record<SectorId, Profile> = {
     fit: [S.software, S.cloud, S.ai, S.bb],
     img: "/img/ind-retail.webp", alt: "Retail store interior with shelves of products",
     faqs: [
-      { q: "Do you support ZATCA e invoicing?", a: "Yes. We build e invoicing into your sales and finance flows so invoices meet the required format." },
+      { q: "Do you support e invoicing?", a: "Yes. We build e invoicing into your sales and finance flows so invoices meet the required format." },
       { q: "Can we see all branches in one place?", a: "Yes. Business Brain brings sales, stock and cash from every branch into one live view." },
     ],
   },
   hospitality: {
-    reg: "DET · MT",
     headline: "Guest service in every language, all day.",
     intro: "Hotels and venues want consistent guest service around the clock, in the guest's own language.",
     problems: ["Front desks stretched at peak hours", "Repeated guest questions across channels", "Guest data spread across separate systems", "Service quality that varies by shift"],
@@ -168,7 +161,6 @@ export const profiles: Record<SectorId, Profile> = {
     product: { src: "/img/case-control-room.webp", alt: "Logistics control room with live route maps" },
     fit: [S.ai, S.software, S.cloud, S.teams, S.bb],
     img: "/img/case-port.webp", alt: "Container port at dusk",
-    caseStudy: "/case-studies/ai-dispatch-routing-uae",
     faqs: [
       { q: "Have you built route planning before?", a: "Yes. Our AI dispatch routing case study shows how a UAE logistics operator cut planning time." },
       { q: "Can it connect to our fleet and warehouse systems?", a: "Yes, through their APIs or data exports, scoped with your operations team." },

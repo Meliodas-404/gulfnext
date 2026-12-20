@@ -72,8 +72,10 @@ export function TextLink({ href, children, className }: { href: string; children
   );
 }
 
-export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
-  return <span className={clsx("eyebrow", className)}>[ {children} ]</span>;
+/** Round 2 brief: bracketed monospace labels above headings are gone. Kept as a no-op so call sites compile. */
+export function Eyebrow(props: { children?: ReactNode; className?: string }) {
+  void props;
+  return null;
 }
 
 export function SectionHead({

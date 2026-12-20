@@ -8,20 +8,21 @@
   --teal-600: #0b7a75;  /* primary buttons, links, active nav, icons */
   --teal-400: #2fb7ae;  /* accents on dark backgrounds only */
   --gold-500: #c8963e;  /* one highlight per section at most, never as text on light */
-  --sand-50: #faf7f0;   /* default page background */
-  --sand-100: #f1ebdd;  /* alternating sections, table stripes */
+  --sand-50: #ffffff;   /* Round 2: page backgrounds are white; sand is accent only */
+  --sand-100: #f4f6f9;  /* alternate sections: light grey */
+  --sand-accent: #faf7f0; /* the one sand accent (a single card or quote block) */
   --ink-900: #111827;   /* body text on light */
   --slate-600: #526070; /* secondary text, captions */
 
   /* Semantic tokens used by components */
-  --bg: var(--sand-50);
+  --bg: #ffffff;              /* Round 2: white is the main background */
   --surface: #ffffff;
-  --surface-2: var(--sand-100);
-  --line: #e2dbcb;
-  --line-strong: #cfc6b2;
+  --surface-2: #f4f6f9;       /* light grey for alternate sections */
+  --line: #e3e7ee;
+  --line-strong: #c9d0db;
   --text: var(--navy-900);
   --text-muted: var(--slate-600);
-  --text-subtle: var(--slate-600); /* 5.9:1 on sand-50 */
+  --text-subtle: var(--slate-600);
   --body: var(--ink-900);
   --ink: var(--navy-900);
   --accent: var(--teal-600);       /* 5.1:1 on sand-50 */
@@ -29,11 +30,11 @@
   --on-primary: #ffffff;
   --primary-strong: #095f5b;       /* teal hover */
   --highlight: var(--teal-600);    /* stat numbers on light (gold text fails contrast here) */
-  --navy: var(--sand-100);         /* legacy alias: soft alternate panel */
+  --navy: #f4f6f9;                 /* legacy alias: soft alternate panel */
   --success: #15803d;
   --danger: #b91c1c;
   --warning: #b45309;
-  --glass: rgba(250, 247, 240, 0.86);
+  --glass: #ffffff;
   --desert-top: 55%; --desert-mid: 0%; --desert-low: 45%;
   color-scheme: light;
 }
@@ -94,9 +95,9 @@
   --color-success: var(--success);
   --color-danger: var(--danger);
 
-  --font-display: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-heading), system-ui, sans-serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-mono: var(--font-inter), system-ui, sans-serif; /* monospace dropped (Round 2) */
   --font-arabic: var(--font-plex-arabic), system-ui, sans-serif;
 
   --radius-sm: 2px;
@@ -143,24 +144,19 @@ html.lenis, html.lenis body { height: auto; }
 .h1 {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(44px, 6.4vw, 92px);
-  line-height: 1;
-  letter-spacing: -0.03em;
+  font-size: clamp(38px, 4.6vw, 64px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
 }
 .h2 {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(34px, 3.9vw, 56px);
-  line-height: 1.07;
-  letter-spacing: -0.025em;
+  font-size: clamp(28px, 2.9vw, 42px);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
 }
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
+/* Round 2 brief: no small labels above headings anywhere. */
+.eyebrow { display: none !important; }
 
 /* Skip link (keyboard users) */
 .skip-link { position: absolute; left: 16px; top: -60px; z-index: 200; padding: 12px 16px; background: var(--primary); color: var(--ink); font-weight: 600; border-radius: 2px; transition: top .2s; }
@@ -171,9 +167,7 @@ html.lenis, html.lenis body { height: auto; }
 .lead { font-size: clamp(17px, 1.35vw, 19px); line-height: 1.6; }
 
 /* Reveal defaults (GSAP takes over when JS runs) */
-.js [data-reveal] { opacity: 0; transform: translateY(28px); }
 @media (prefers-reduced-motion: reduce) {
-  .js [data-reveal] { opacity: 1 !important; transform: none !important; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 
@@ -222,6 +216,13 @@ html.lenis, html.lenis body { height: auto; }
   letter-spacing: 0;
 }
 [dir="rtl"] .h1, [dir="rtl"] .h2 { line-height: 1.25; font-weight: 600; }
-[dir="rtl"] .font-mono, [dir="rtl"] .eyebrow { font-family: var(--font-arabic); letter-spacing: 0; text-transform: none; }
+[dir="rtl"] .font-mono, [dir="rtl"] .eyebrow {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--accent);
+}
 /* Latin fragments (phone numbers, emails, brand names) keep their own direction */
 [dir="rtl"] [dir="ltr"] { unicode-bidi: isolate; }

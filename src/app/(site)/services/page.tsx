@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Figure } from "@/components/Figure";
 import clsx from "clsx";
 import { FileCheck, Clock, Users, Wrench, ShieldCheck, Zap } from "lucide-react";
@@ -8,6 +7,7 @@ import { TechIcon } from "@/components/TechIcon";
 import { JsonLd } from "@/components/JsonLd";
 import { Eyebrow, TextLink } from "@/components/ui";
 import { PracticeTabs } from "./_components/PracticeTabs";
+import { practiceIcons } from "./_components/practiceIcons";
 import { Faq } from "./_components/Faq";
 import { ScopeForm } from "./_components/ScopeForm";
 
@@ -78,9 +78,9 @@ const steps = [
 ];
 
 const faqs = [
-  { q: "Can you work with our existing systems?", a: "Yes. We integrate with SAP, Oracle, Microsoft Dynamics, Salesforce, UAE Pass, Nafath and ZATCA e invoicing, using their official APIs where available." },
+  { q: "Can you work with our existing systems?", a: "Yes. We integrate with SAP, Oracle, Microsoft Dynamics, Salesforce, UAE Pass, Nafath and national e invoicing systems, using their official APIs where available." },
   { q: "Do you offer fixed price projects?", a: "Yes. After a short discovery we agree a clear scope, timeline and fixed quote. Time and material work and dedicated teams are billed monthly." },
-  { q: "Which compliance frameworks do you cover?", a: "We design for UAE IA, NCA ECC, CBUAE and SAMA cloud rules, and UAE and KSA PDPL, with data hosted in region when required." },
+  { q: "Which compliance frameworks do you cover?", a: "We design for UAE IA, NCA ECC, central bank cloud rules, and UAE and KSA PDPL, with data hosted in region when required." },
   { q: "Can you provide a dedicated team?", a: "Yes. We provide dedicated engineers, project managers, UI and UX designers, and data and BI specialists who work in your sprints and report to your lead." },
   { q: "How do you protect our code and data?", a: "We sign an NDA before any detailed discussion, and the contract assigns the intellectual property for work we build for you to your company." },
   { q: "What support do you offer after launch?", a: "A maintenance and support contract (AMC) covering fixes, updates, monitoring and small enhancements, with response times agreed in writing." },
@@ -125,13 +125,11 @@ export default function ServicesPage() {
         <div className="relative flex min-h-[640px] flex-col justify-end overflow-hidden rounded-sm px-5 pt-32 pb-16 md:px-10 lg:h-[680px] lg:px-16">
           <div className="absolute inset-0 overflow-hidden" aria-hidden>
             <div data-parallax="0.15" className="absolute -inset-y-[10%] inset-x-0">
-              <Image src="/img/services-hero.webp" alt="" fill priority sizes="100vw" className="object-cover" />
             </div>
             <div className="absolute inset-0 bg-[linear-gradient(90deg,color-mix(in_oklab,var(--navy-900)_95%,transparent)_0%,color-mix(in_oklab,var(--navy-900)_60%,transparent)_50%,color-mix(in_oklab,var(--navy-900)_10%,transparent)_85%)]" />
           </div>
           <div className="relative flex max-w-[760px] flex-col gap-6">
-            <span data-reveal className="eyebrow text-[#2FB7AE]!">[ SERVICES ]</span>
-            <h1 id="services-title" data-reveal className="h1 text-white">Design. Build. Run.</h1>
+            <h1 id="services-title" data-reveal className="h1 text-white">Software, AI, cloud, security and dedicated teams for Gulf enterprises</h1>
             <p data-reveal className="lead max-w-[580px] text-white/85">Five practices, in Arabic and English, hosted in region.</p>
           </div>
         </div>
@@ -141,15 +139,17 @@ export default function ServicesPage() {
         <PracticeTabs />
 
         {practices.map((p, i) => {
-          const flip = i % 2 === 1;
+          const Icon = practiceIcons[p.id];
           return (
             <section key={p.id} id={p.id} aria-labelledby={`${p.id}-title`} className="scroll-mt-28">
-              <div className={clsx("container-x flex flex-col gap-10 py-16 md:py-20 lg:items-center lg:gap-20", flip ? "lg:flex-row-reverse" : "lg:flex-row", i === 0 && "lg:pt-28")}>
-                <div data-reveal className="group relative aspect-[580/560] w-full shrink-0 overflow-hidden rounded-sm border border-line bg-navy-900 lg:w-[44%] lg:max-w-[580px]">
-                  <Image src={p.img!} alt={p.alt ?? ""} fill sizes="(min-width:1024px) 580px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div className={clsx("container-x grid gap-8 py-16 md:py-20 lg:grid-cols-[260px_1fr] lg:gap-20", i > 0 && "border-t border-line")}>
+                <div data-reveal className="flex flex-col gap-5">
+                  <span className="flex size-16 items-center justify-center rounded-sm border border-line bg-surface text-accent">
+                    <Icon aria-hidden className="size-8" strokeWidth={1.5} />
+                  </span>
+                  <p className="font-display text-lg font-semibold text-fg">{p.name}</p>
                 </div>
-                <div className="flex min-w-0 flex-1 flex-col gap-7">
-                  <span data-reveal className="eyebrow">0{i + 1} · {p.label}</span>
+                <div className="flex min-w-0 flex-col gap-7">
                   <h2 id={`${p.id}-title`} data-reveal className="h2 text-fg">{p.title}</h2>
                   <p data-reveal className="text-[17px] leading-7 text-muted">{p.body}</p>
                   <ul data-reveal className="grid border-t border-line sm:grid-cols-2">
@@ -174,7 +174,6 @@ export default function ServicesPage() {
       <section id="technology" aria-labelledby="tech-title" className="section-y mt-16 scroll-mt-24 bg-navy-900">
         <div className="container-x flex flex-col gap-14">
           <div data-reveal className="flex max-w-[760px] flex-col gap-5">
-            <span className="eyebrow text-[#2FB7AE]!">[ TECHNOLOGY ]</span>
             <h2 id="tech-title" className="h2 text-white">The stack we build on.</h2>
             <p className="text-[17px] leading-7 text-white/80">Proven, widely supported tools, so your team can maintain what we deliver.</p>
           </div>
@@ -225,13 +224,12 @@ export default function ServicesPage() {
         <div className="container-x flex flex-col gap-14">
           <div data-reveal className="flex flex-col gap-5">
             <Eyebrow>FROM DEMO TO LIVE</Eyebrow>
-            <h2 id="steps-title" className="h2 text-fg">Four steps. Zero guesswork.</h2>
+            <h2 id="steps-title" className="h2 text-fg">How a project moves from the first call to a live service</h2>
           </div>
           <ol className="grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
             {steps.map((s) => (
               <li key={s.n} data-reveal className="group flex flex-col gap-3 border-t border-line pt-8 transition-colors hover:border-primary">
-                <span className="font-display text-5xl font-light text-accent">{s.n}</span>
-                <h3 className="pt-4 font-display text-xl font-bold text-fg">{s.t}</h3>
+                <h3 className=" font-display text-xl font-bold text-fg">{s.t}</h3>
                 <p className="text-base leading-6 text-muted">{s.d}</p>
               </li>
             ))}
@@ -254,12 +252,11 @@ export default function ServicesPage() {
       <section id="scope" aria-labelledby="scope-title" className="relative scroll-mt-24 overflow-hidden bg-navy-900 py-24 lg:py-28">
         <div className="container-x relative grid gap-12 lg:grid-cols-[1fr_520px] lg:items-center lg:gap-20">
           <div className="flex flex-col gap-7">
-            <span data-reveal className="eyebrow text-[#2FB7AE]!">[ START A PROJECT ]</span>
             <h2 id="scope-title" data-reveal className="h2 text-white">Let&apos;s scope it together.</h2>
             <ol className="flex flex-col gap-4">
-              {["Tell us what you need", "A senior person replies within one working day", "Get a clear scope, timeline and quote"].map((t, i) => (
-                <li key={t} data-reveal className="flex items-baseline gap-4 text-base text-white/90">
-                  <span className="font-mono text-xs text-[#2FB7AE]">0{i + 1}</span>{t}
+              {["Tell us what you need", "A senior person replies within one working day", "Get a clear scope, timeline and quote"].map((t) => (
+                <li key={t} data-reveal className="flex items-center gap-4 text-base text-white/90">
+                  <span aria-hidden className="size-1.5 shrink-0 translate-y-[-2px] rounded-full bg-[#2FB7AE]" />{t}
                 </li>
               ))}
             </ol>

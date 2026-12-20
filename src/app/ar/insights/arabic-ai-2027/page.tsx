@@ -149,17 +149,6 @@ export default function ArticlePageAr() {
                   </div>
                   <figcaption className="text-sm text-muted">استضافة النماذج في منطقة سحابية بالإمارات أو السعودية، أو على خوادمك الخاصة، تُبقي البيانات الشخصية داخل الدولة.</figcaption>
                 </figure>
-
-                <div data-reveal className="flex flex-col gap-6 rounded-sm border border-line-strong p-7 sm:flex-row sm:gap-8">
-                  <div className="flex flex-1 flex-col gap-1.5">
-                    <span data-count="68" data-suffix="%" className="font-display text-5xl leading-[58px] font-bold text-accent">68%</span>
-                    <span className="text-sm text-muted">من قادة الخليج يشترطون بقاء البيانات داخل المنطقة</span>
-                  </div>
-                  <div className="flex flex-1 flex-col gap-1.5 border-t border-line pt-6 sm:border-t-0 sm:border-s sm:pt-0 sm:ps-8">
-                    <span data-count="3" data-suffix="x" className="font-display text-5xl leading-[58px] font-bold text-fg">3x</span>
-                    <span className="text-sm text-muted">دقة أعلى في فهم المقصد مع الضبط على اللهجة</span>
-                  </div>
-                </div>
               </section>
 
               <aside data-reveal aria-label="اقتباس" className="flex flex-col gap-4 rounded-sm bg-navy-900 p-7 text-white md:p-9">

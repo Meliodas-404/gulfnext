@@ -18,14 +18,6 @@ export const metadata = pageMeta({
   enTitle: "About GulfNext Digital, Dubai and Riyadh",
 });
 
-const values = [
-  { t: "العربية أولًا", d: "كل شاشة ومستند ونموذج يعمل بالعربية قبل إطلاقه، لا كإضافة لاحقة." },
-  { t: "البيانات تبقى في الخليج", d: "نستضيف افتراضيًا في مناطق الإمارات أو السعودية أو على خوادمك، بما يتوافق مع قوانين حماية البيانات المحلية." },
-  { t: "نشغّل ما نبنيه", d: "نشغّل منصاتنا بأنفسنا، لذا نصمم للسنوات التي تلي الإطلاق، لا للإطلاق وحده." },
-  { t: "نتائج قابلة للقياس", d: "نتفق على المؤشرات المهمة منذ البداية ونرفع التقارير عنها بوضوح." },
-  { t: "ملكيتك الفكرية لك", d: "اتفاقيات عدم الإفصاح ووضوح ملكية الملكية الفكرية معيار ثابت. ما نبنيه لك ملك لك." },
-];
-
 const agendas = [
   { t: "استراتيجية الإمارات الوطنية للذكاء الاصطناعي 2031", d: "ذكاء اصطناعي بالعربية أولًا للخدمات الحكومية والخاصة." },
   { t: "رؤية السعودية 2030", d: "تحول رقمي مع إبقاء البيانات داخل المملكة." },
@@ -55,15 +47,14 @@ export default function AboutPageAr() {
           <div className="absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_oklab,var(--navy-900)_40%,transparent)_0%,color-mix(in_oklab,var(--navy-900)_80%,transparent)_55%,var(--navy-900)_100%)]" />
         </div>
         <div className="container-x relative flex flex-col gap-8">
-          <span data-reveal className="font-mono text-xs text-[#2FB7AE]">عن جلف نكست ديجيتال</span>
-          <h1 id="about-title" data-reveal className="h1 max-w-[1100px] text-white">من الخليج.<br />للخليج.</h1>
+          <h1 id="about-title" data-reveal className="h1 max-w-[1100px] text-white">شركة تقنية من الخليج، تبني لمؤسسات الخليج.</h1>
           <p data-reveal className="max-w-[620px] border-t border-white/15 pt-8 text-lg leading-[30px] text-white/85">
             شركة تقنية خليجية. نصمم ونبني ونشغّل حلول الذكاء الاصطناعي والبرمجيات والسحابة والأمن للمؤسسات والجهات الحكومية، بالعربية والإنجليزية.
           </p>
         </div>
       </section>
 
-      {/* Story, vision, mission */}
+      {/* Story */}
       <section aria-labelledby="story-title" className="container-x section-y grid gap-14 lg:grid-cols-[1fr_1fr]">
         <div data-reveal className="flex flex-col gap-5">
           <Eyebrow>قصتنا</Eyebrow>
@@ -80,40 +71,18 @@ export default function AboutPageAr() {
             <div><dt className="text-muted">المكتب الرئيسي</dt><dd className="font-semibold text-fg">الخليج التجاري، دبي، الإمارات</dd></div>
           </dl>
         </div>
-        <div className="flex flex-col gap-4">
-          <div data-reveal className="rounded-sm bg-navy-900 p-8 text-white">
-            <span className="font-mono text-xs text-[#2FB7AE]">الرؤية</span>
-            <p className="mt-3 font-display text-2xl leading-8 font-semibold">خليج تُبنى فيه أفضل التقنيات هنا، بالعربية، للناس الذين يستخدمونها.</p>
-          </div>
-          <div data-reveal className="rounded-sm border border-line bg-surface p-8">
-            <span className="font-mono text-xs text-accent">الرسالة</span>
-            <p className="mt-3 font-display text-2xl leading-8 font-semibold text-fg">تصميم وبناء وتشغيل حلول موثوقة في الذكاء الاصطناعي والبرمجيات والسحابة والأمن لمؤسسات الخليج، وتحمّل المسؤولية عن أدائها.</p>
-          </div>
+        <div data-reveal className="flex flex-col gap-6 lg:pt-14">
+          <Figure src="/img/pg-about-values.webp" alt="زميلان بالكندورة والعباءة يضعان ملاحظات على لوح أبيض في مكتب خليجي" ratio="aspect-[4/3]" sizes="(min-width:1024px) 620px, 100vw" />
+          <h3 className="font-display text-xl font-semibold text-fg">ما نلتزم به</h3>
+          <p className="text-[17px] leading-7 text-body">نصمم ونبني بالعربية أولًا، ونُبقي بياناتك في الخليج افتراضيًا، ونستمر في تشغيل ما نسلّمه بعد الإطلاق، وما نبنيه لك ملك لك، تحت اتفاقية عدم إفصاح منذ أول محادثة.</p>
         </div>
       </section>
 
-      {/* Values */}
-      <section aria-labelledby="values-title" className="bg-sand-100">
-        <div className="container-x section-y flex flex-col gap-10">
-          <SectionHead eyebrow="قيمنا" title={<span id="values-title">ما نلتزم به.</span>} />
-          <Figure src="/img/pg-about-values.webp" alt="زميلان بالكندورة والعباءة يضعان ملاحظات على لوح أبيض في مكتب خليجي" ratio="aspect-[16/6]" />
-          <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-            {values.map((v, i) => (
-              <li key={v.t} data-reveal className="flex flex-col gap-3 rounded-sm border border-line bg-surface p-6">
-                <span className="font-mono text-xs text-accent">0{i + 1}</span>
-                <h3 className="font-display text-xl font-semibold text-fg">{v.t}</h3>
-                <p className="text-[15px] leading-6 text-muted">{v.d}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
 
       {/* Why GulfNext (old /why-us redirects here) */}
       <section id="why-gulfnext" aria-labelledby="why-title" className="scroll-mt-28 bg-navy-900 text-white">
         <div className="container-x section-y grid gap-12 lg:grid-cols-[1fr_1.2fr]">
           <div className="flex flex-col gap-5">
-            <span className="font-mono text-xs text-[#2FB7AE]">لماذا جلف نكست</span>
             <h2 id="why-title" className="h2 text-white">لماذا تختارنا الفرق.</h2>
           </div>
           <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
@@ -163,7 +132,7 @@ export default function AboutPageAr() {
             ))}
             <li data-reveal className="col-span-2 lg:col-span-1">
               <Link href="/ar/careers" className="group flex h-full min-h-[300px] flex-col justify-between rounded-sm bg-navy-900 p-7 text-white transition-colors hover:bg-navy-700">
-                <span className="font-mono text-[11px] text-[#2FB7AE]">الوظائف</span>
+                <span className="text-sm font-semibold text-[#2FB7AE]">الوظائف</span>
                 <span className="flex flex-col gap-4">
                   <span className="font-display text-[26px] leading-[34px] font-semibold">ابنِ معنا منصات الخليج القادمة.</span>
                   <span className="inline-flex items-center gap-2 text-[15px] font-semibold">اطّلع على الوظائف المتاحة <ArrowRight aria-hidden className="size-4 transition-transform duration-300 rtl:-scale-x-100 group-hover:-translate-x-1" /></span>

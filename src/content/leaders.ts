@@ -21,8 +21,8 @@ export type Leader = {
 export const leaders: Leader[] = [
   { id: "ceo", name: "Gourab Krishna Gupta", title: "Chief Executive Officer", location: null, photo: "/img/leaders/gourab-krishna-gupta.webp", bio: null, linkedin: null, ar: { name: "غوراب كريشنا غوبتا", title: "الرئيس التنفيذي" } },
   { id: "cto", name: "Mustafa Imran", title: "Chief Technology Officer", location: null, photo: "/img/leaders/mustafa-imran.webp", bio: null, linkedin: null, ar: { name: "مصطفى عمران", title: "الرئيس التقني" } },
-  { id: "milon", name: "Milon", title: null, location: "Dubai, UAE", photo: null, bio: null, linkedin: null, ar: { name: "ميلون", location: "دبي، الإمارات" } },
-  { id: "jabed", name: "Abu Sadek Jabed", title: "Head of Partnerships & Alliances, International Sales", location: null, photo: "/img/leaders/abu-sadek-jabed.webp", bio: null, linkedin: null, ar: { name: "أبو صادق جابد", title: "رئيس الشراكات والتحالفات، المبيعات الدولية" } },
+  { id: "milon", name: "Milon", title: null, location: "Dubai, UAE", photo: "/img/leaders/milon.webp", bio: null, linkedin: null, ar: { name: "ميلون", location: "دبي، الإمارات" } },
+  { id: "jabed", name: "Abu Sadek Jabed", title: "Head of Partnerships & Alliances", location: null, photo: "/img/leaders/abu-sadek-jabed.webp", bio: null, linkedin: null, ar: { name: "أبو صادق جابد", title: "رئيس الشراكات والتحالفات" } },
 ];
 
 /** Card heading: the name, or the role while the name is still to come. */

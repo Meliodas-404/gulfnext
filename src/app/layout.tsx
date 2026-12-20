@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, IBM_Plex_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Inter, Instrument_Sans, IBM_Plex_Sans_Arabic } from "next/font/google";
 import "./globals.css";
-import { Preloader } from "@/components/Preloader";
 import { CookieBanner } from "@/components/CookieBanner";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { JsonLd } from "@/components/JsonLd";
@@ -10,7 +9,7 @@ import { indexable, orgJsonLd, websiteJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex-mono", display: "swap" });
+const heading = Instrument_Sans({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-heading", display: "swap" });
 const plexArabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "600", "700"], variable: "--font-plex-arabic", display: "swap" });
 
 export const metadata: Metadata = {
@@ -42,14 +41,13 @@ const themeScript = `(function(){var d=document.documentElement;try{d.dataset.th
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" dir="ltr" data-theme="light" suppressHydrationWarning
-      className={`${inter.variable} ${plexMono.variable} ${plexArabic.variable}`}>
+      className={`${inter.variable} ${heading.variable} ${plexArabic.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <JsonLd data={orgJsonLd} />
         <JsonLd data={websiteJsonLd} />
       </head>
       <body>
-        <Preloader />
         <SmoothScroll />
         {children}
         <CookieBanner />

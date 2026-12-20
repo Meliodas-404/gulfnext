@@ -39,7 +39,6 @@ const listLd = {
 };
 
 export default function ArIndustriesPage() {
-  const total = String(sectors.length).padStart(2, "0");
   return (
     <>
       <JsonLd data={crumbs} />
@@ -51,7 +50,7 @@ export default function ArIndustriesPage() {
           <div className="flex flex-col gap-7">
             <Eyebrow>القطاعات</Eyebrow>
             <h1 id="ind-title" data-reveal className="h1 text-fg">مصممة للقطاعات الخليجية الخاضعة للتنظيم.</h1>
-            <p data-reveal className="text-lg leading-7 text-muted">سبعة قطاعات، لكل منها جهاته التنظيمية وأنظمته وعملاؤه. اختر قطاعك لتتعرف على المشكلات التي نحلها والخدمات التي تناسبه.</p>
+            <p data-reveal className="text-lg leading-7 text-muted">سبعة قطاعات، لكل منها قواعده وأنظمته وعملاؤه. اختر قطاعك لتتعرف على المشكلات التي نحلها والخدمات التي تناسبه.</p>
           </div>
           <nav aria-label="القطاعات">
             <ul className="border-t border-line">
@@ -61,8 +60,7 @@ export default function ArIndustriesPage() {
                     <span className="font-display text-[30px] leading-tight font-bold tracking-[-0.03em] text-fg transition-colors duration-300 group-hover:text-accent md:text-[44px]">
                       {nm(s.id)}
                     </span>
-                    <span className="flex shrink-0 items-center gap-2 font-mono text-[11px] tracking-[0.12em] text-muted transition-colors group-hover:text-accent md:text-xs">
-                      {profiles[s.id].reg && <span dir="ltr" className="hidden sm:inline">{profiles[s.id].reg}</span>}
+                    <span className="flex shrink-0 items-center text-muted transition-colors group-hover:text-accent">
                       <ArrowRight aria-hidden className="size-4 rtl:-scale-x-100" />
                     </span>
                   </Link>
@@ -78,38 +76,38 @@ export default function ArIndustriesPage() {
         const p = profiles[s.id];
         return (
           <section key={s.id} id={s.id} aria-labelledby={`${s.id}-title`} className={clsx("section-y scroll-mt-24 border-t border-line", i % 2 === 0 ? "bg-sand-100" : "bg-bg")}>
-            <div className={clsx("container-x grid gap-4 lg:grid-cols-[480px_1fr]", i % 2 === 1 && "lg:grid-cols-[1fr_480px]")}>
-              <div data-reveal className={clsx("group relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-sm border border-line p-8 lg:min-h-[520px] lg:p-10", i % 2 === 1 && "lg:order-2")}>
-                <Image src={p.img} alt={p.alt} fill sizes="(min-width:1024px) 480px, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_oklab,var(--navy-900)_20%,transparent)_0%,color-mix(in_oklab,var(--navy-900)_0%,transparent)_40%,color-mix(in_oklab,var(--navy-900)_85%,transparent)_100%)]" />
-                <span className="relative w-fit rounded-sm border border-white/30 bg-[color-mix(in_oklab,var(--navy-900)_60%,transparent)] px-3 py-2 font-mono text-[11px] tracking-[0.16em] text-white">القطاع {String(i + 1).padStart(2, "0")} / {total}</span>
-                <div className="relative flex flex-col gap-2">
-                  <h2 id={`${s.id}-title`} className="h2 text-white">{nm(s.id)}</h2>
-                  {p.reg && <p dir="ltr" className="text-sm text-white/85 text-end">{p.reg}</p>}
-                </div>
-              </div>
-              <div className="flex flex-col rounded-sm border border-line bg-surface">
-                <p data-reveal className="border-b border-line p-8 text-lg leading-7 text-fg">{p.intro}</p>
-                <div data-reveal className="flex flex-col gap-4 border-b border-line p-8">
-                  <h3 className="font-mono text-[11px] tracking-[0.16em] text-muted">المشكلات التي نحلها</h3>
-                  <ul className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
-                    {p.problems.map((t) => (
-                      <li key={t} className="flex gap-2 text-[15px] leading-6 text-body"><span aria-hidden className="text-accent">‹</span>{t}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div data-reveal className="flex flex-1 flex-col gap-5 p-8">
-                  <h3 className="font-mono text-[11px] tracking-[0.16em] text-muted">الخدمات والمنصات</h3>
-                  <ul className="flex flex-wrap gap-2.5">
-                    {p.fit.map((f) => (
-                      <li key={f.href}>
-                        <Link href={f.href} className="inline-flex rounded-sm border border-line-strong px-3 py-2.5 text-[13px] text-fg transition-colors hover:border-primary hover:text-accent">{f.label}</Link>
-                      </li>
-                    ))}
-                  </ul>
-                  <Link href={L(`/industries/${s.id}`, "ar")} className="mt-auto inline-flex w-fit items-center gap-2 pt-2 text-[15px] font-semibold text-accent hover:underline">
+            <div className="container-x flex flex-col gap-10 lg:gap-14">
+              <Link href={L(`/industries/${s.id}`, "ar")} className="group relative block aspect-[4/3] overflow-hidden rounded-sm bg-navy-900 md:aspect-[21/9]">
+                <Image src={p.scene.src} alt={p.scene.alt} fill sizes="100vw" className="object-cover transition-transform duration-[2400ms] ease-out group-hover:scale-[1.06] motion-reduce:transition-none" />
+                <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,color-mix(in_oklab,var(--navy-900)_80%,transparent)_100%)]" />
+                <h2 id={`${s.id}-title`} className="h2 absolute bottom-0 start-0 p-6 text-white md:p-10 lg:p-12">{nm(s.id)}</h2>
+              </Link>
+              <div className="grid gap-10 lg:grid-cols-2 lg:gap-20">
+                <div data-reveal className="flex flex-col gap-6">
+                  <p className="text-lg leading-8 text-fg">{p.intro}</p>
+                  <Link href={L(`/industries/${s.id}`, "ar")} className="inline-flex w-fit items-center gap-2 text-[15px] font-semibold text-accent hover:underline">
                     استكشف قطاع {nm(s.id)} <ArrowRight aria-hidden className="size-4 rtl:-scale-x-100" />
                   </Link>
+                </div>
+                <div data-reveal className="flex flex-col gap-8">
+                  <div className="flex flex-col gap-3">
+                    <h3 className="font-display text-base font-semibold text-fg">المشكلات التي نحلها</h3>
+                    <ul className="border-t border-line">
+                      {p.problems.map((t) => (
+                        <li key={t} className="border-b border-line py-3 text-[15px] leading-6 text-body">{t}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="flex flex-col gap-3">
+                    <h3 className="font-display text-base font-semibold text-fg">الخدمات والمنصات</h3>
+                    <ul className="flex flex-wrap gap-2.5">
+                      {p.fit.map((f) => (
+                        <li key={f.href}>
+                          <Link href={f.href} className="inline-flex rounded-sm border border-line-strong px-3 py-2.5 text-[13px] text-fg transition-colors hover:border-primary hover:text-accent">{f.label}</Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               </div>
             </div>

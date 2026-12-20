@@ -35,7 +35,6 @@ ${platforms.map((p) => `- [${p.name}](${u}${p.href}): ${p.desc}`).join("\n")}
 - [Industries](${u}/industries): ${sectors.map((x) => x.name).join(", ")}
 - [About](${u}/about)
 - [Leadership](${u}/about/leadership)
-- [Case studies](${u}/case-studies)
 - [Insights](${u}/insights)
 - [Partner programme](${u}/partners)
 - [Careers](${u}/careers)

@@ -1,19 +1,19 @@
 "use client";
 import clsx from "clsx";
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { practices } from "@/lib/site";
 import { arDesc, localeFromPath, tr } from "@/lib/i18n";
+import { practiceIcons } from "./practiceIcons";
 
-const meta: Record<string, { desc: string; img: string }> = {
-  software: { desc: "Web, mobile and enterprise systems", img: "/img/svc-code.webp" },
-  ai: { desc: "Arabic AI agents and automation", img: "/img/svc-ai-chip.webp" },
-  cloud: { desc: "Hosting in UAE and KSA regions", img: "/img/svc-cloud.webp" },
-  security: { desc: "Testing, monitoring, compliance", img: "/img/svc-shield.webp" },
-  teams: { desc: "Engineers, PMs, UI/UX and data", img: "/img/svc-teams-glass.webp" },
+const meta: Record<string, { desc: string }> = {
+  software: { desc: "Web, mobile and enterprise systems" },
+  ai: { desc: "Arabic AI agents and automation" },
+  cloud: { desc: "Hosting in UAE and KSA regions" },
+  security: { desc: "Testing, monitoring, compliance" },
+  teams: { desc: "Engineers, PMs, UI/UX and data" },
 };
-const tabs = practices.map((p, i) => ({ id: p.id, n: `0${i + 1}`, label: p.short, name: p.name, ...meta[p.id] }));
+const tabs = practices.map((p) => ({ id: p.id, label: p.short, name: p.name, Icon: practiceIcons[p.id], ...meta[p.id] }));
 const tabsAr = tabs.map((t) => ({ ...t, label: tr(t.id, "ar"), name: tr(t.id, "ar"), desc: arDesc[t.id] ?? t.desc }));
 
 function scrollToId(id: string) {
@@ -81,11 +81,10 @@ export function PracticeTabs() {
               <a href={`#${t.id}`} onClick={(e) => go(e, t.id)}
                 className="group relative flex h-full items-center gap-4 px-5 py-6 transition-colors hover:bg-sand-100 lg:px-6">
                 <span aria-hidden className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-accent transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-x-100" />
-                <span className="relative size-14 shrink-0 overflow-hidden rounded-sm bg-navy-900">
-                  <Image src={t.img} alt="" fill sizes="56px" className="object-cover transition-transform duration-500 group-hover:scale-110" />
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-sm border border-line text-accent">
+                  <t.Icon aria-hidden className="size-6" strokeWidth={1.5} />
                 </span>
                 <span className="flex min-w-0 flex-col gap-0.5">
-                  <span className="font-mono text-[11px] tracking-[0.14em] text-accent">{t.n}</span>
                   <span className="font-display text-[15px] leading-5 font-semibold text-fg">{t.name}</span>
                   <span className="text-[13px] leading-5 text-muted">{t.desc}</span>
                 </span>
@@ -109,13 +108,8 @@ export function PracticeTabs() {
                 <li key={t.id} data-id={t.id} className="shrink-0 snap-start">
                   <a href={`#${t.id}`} onClick={(e) => go(e, t.id)} tabIndex={inView ? 0 : -1} aria-current={on ? "true" : undefined}
                     className={clsx("relative flex items-center gap-2.5 px-3 py-2.5 transition-colors md:px-4", on ? "text-fg" : "text-muted hover:text-fg")}>
-                    <span className={clsx("relative size-8 shrink-0 overflow-hidden rounded-sm bg-navy-900 ring-1", on ? "ring-accent" : "ring-transparent")}>
-                      <Image src={t.img} alt="" fill sizes="32px" className="object-cover" />
-                    </span>
-                    <span className="flex flex-col leading-tight">
-                      <span className={clsx("font-mono text-[10px]", on ? "text-accent" : "text-subtle")}>{t.n}</span>
-                      <span className={clsx("whitespace-nowrap text-[13px]", on ? "font-semibold" : "font-medium")}>{t.label}</span>
-                    </span>
+                    <t.Icon aria-hidden className={clsx("size-5 shrink-0", on ? "text-accent" : "text-subtle")} strokeWidth={1.5} />
+                    <span className={clsx("whitespace-nowrap text-[13px]", on ? "font-semibold" : "font-medium")}>{t.label}</span>
                     <span aria-hidden className={clsx("absolute inset-x-3 bottom-0 h-[2px] bg-accent transition-transform duration-300", on ? "scale-x-100" : "scale-x-0")} />
                   </a>
                 </li>

@@ -1,8 +1,7 @@
 import { pageMeta } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { Hero } from "./_home/Hero";
-import { DeliveryStory } from "./_home/DeliveryStory";
-import { Stats, Services, Platforms, CaseStudies, Industries, WhyGulfNext, Faq, FinalCta, faqs } from "./_home/sections";
+import { Stats, Services, Platforms, Industries, WhyGulfNext, Faq, FinalCta, faqs } from "./_home/sections";
 
 export const metadata = pageMeta({
   title: "AI, Software, Cloud and Security for GCC",
@@ -24,9 +23,7 @@ export default function Home() {
       <Hero />
       <Stats />
       <Services />
-      <DeliveryStory />
       <Platforms />
-      <CaseStudies />
       <Industries />
       <WhyGulfNext />
       <Faq />

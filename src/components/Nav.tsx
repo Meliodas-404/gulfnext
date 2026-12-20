@@ -51,8 +51,8 @@ const companyEn: Record<string, [string, LucideIcon]> = {
 
 function MenuItem({ it, onClose, compact }: { it: Item; onClose: () => void; compact?: boolean }) {
   return (
-    <Link href={it.href} onClick={onClose} className={clsx("group flex items-center gap-3.5 rounded-sm transition-colors hover:bg-sand-50 focus-visible:bg-sand-50", compact ? "px-3 py-2.5" : "p-3")}>
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-sm bg-sand-100 text-accent transition-colors group-hover:bg-accent group-hover:text-white">
+    <Link href={it.href} onClick={onClose} className={clsx("group flex items-center gap-3.5 rounded-sm transition-colors hover:bg-surface-2 focus-visible:bg-surface-2", compact ? "px-3 py-2.5" : "p-3")}>
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-sm bg-surface-2 text-accent transition-colors group-hover:bg-accent group-hover:text-white">
         <it.Icon aria-hidden className="size-[18px]" strokeWidth={1.7} />
       </span>
       <span className="flex min-w-0 flex-1 flex-col">
@@ -98,7 +98,7 @@ function PlatformsMenu({ onClose, locale }: { onClose: () => void; locale: Local
           <span className={label}>{ui[locale].nav.ourPlatforms}</span>
           {platforms.map((p, i) => (
             <Link key={p.name} href={L(p.href, locale)} onClick={onClose} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)}
-              className="group flex gap-3.5 rounded-sm p-3 transition-colors hover:bg-sand-100">
+              className="group flex gap-3.5 rounded-sm p-3 transition-colors hover:bg-surface-2">
               <Image src={p.logo} alt="" width={40} height={40} className="size-10 shrink-0 rounded-sm" />
               <span className="flex flex-col gap-1">
                 <span className="font-display text-base font-semibold text-fg transition-colors group-hover:text-accent">{tr(p.name, locale)}</span>
@@ -133,12 +133,19 @@ export function Nav() {
   const t = ui[locale];
   const [open, setOpen] = useState<MenuKey | null>(null);
   const [mobile, setMobile] = useState(false);
-  // At the top the header floats as a rounded bar; once the page scrolls it expands to full width.
+  // Round 2 brief: a solid full width bar. It gains a thin shadow after the top of the page,
+  // hides while scrolling down and returns as soon as the visitor scrolls up.
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
 
   useEffect(() => { setOpen(null); setMobile(false); }, [pathname]);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      if (Math.abs(y - last) > 6) { setHidden(y > last && y > 240); last = y; }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -173,15 +180,13 @@ export function Nav() {
   );
 
   return (
-    <header className={clsx("fixed inset-x-0 top-0 z-50 transition-[padding] duration-500 ease-[cubic-bezier(.16,1,.3,1)]", scrolled || mobile ? "px-0 pt-0" : "px-3 pt-3 md:px-6 md:pt-5")}>
+    <header className={clsx("fixed inset-x-0 top-0 z-50 transition-transform duration-300 ease-out", hidden && !mobile && open === null ? "-translate-y-full" : "translate-y-0")}>
       <div className={clsx(
-        "mx-auto border bg-[var(--glass)] backdrop-blur-xl backdrop-saturate-150 transition-[max-width,border-radius,box-shadow,border-color] duration-500 ease-[cubic-bezier(.16,1,.3,1)]",
-        scrolled || mobile
-          ? "max-w-full rounded-none border-x-transparent border-t-transparent border-b-line shadow-[0_6px_24px_rgba(11,31,58,0.06)]"
-          : "max-w-[1320px] rounded-sm border-line shadow-[0_12px_40px_rgba(11,31,58,0.10)]",
+        "border-b border-line bg-surface transition-shadow duration-300",
+        scrolled || mobile ? "shadow-[0_4px_16px_rgba(11,31,58,0.06)]" : "shadow-none",
       )}>
       {/* Three zones on one grid: brand | navigation | utilities. */}
-      <nav aria-label={ar ? "القائمة الرئيسية" : "Main"} className={clsx("relative mx-auto grid max-w-[1440px] grid-cols-[1fr_auto] items-center gap-6 px-5 transition-[height] duration-500 xl:grid-cols-[1fr_auto_1fr] lg:px-8", scrolled ? "h-[72px] xl:px-[76px]" : "h-16")}>
+      <nav aria-label={ar ? "القائمة الرئيسية" : "Main"} className={clsx("relative mx-auto grid max-w-[1440px] grid-cols-[1fr_auto] items-center gap-6 px-5 transition-[height] duration-500 xl:grid-cols-[1fr_auto_1fr] lg:px-8", "h-[72px] xl:px-[76px]")}>
         <Link href={L("/", locale)} aria-label={ar ? "الصفحة الرئيسية لجلف نكست ديجيتال" : "GulfNext Digital home"} className="justify-self-start"><Logo /></Link>
 
         <ul className="hidden h-full items-center gap-1 xl:flex">

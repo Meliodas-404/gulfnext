@@ -10,21 +10,21 @@ const path = "/platforms/beto";
 const arUrl = `${site.url}/ar${path}`;
 export const metadata = pageMeta({
   title: "بيتو، سحابة ذكاء اصطناعي خاصة لمؤسسات الخليج",
-  description: "بيتو سحابة ذكاء اصطناعي خاصة مستضافة في الخليج على وحدات QSor، أو في سحابتك في الإمارات أو السعودية، أو على خوادمك. بياناتك ونماذجك ومفاتيحك تبقى لك.",
+  description: "بيتو سحابة ذكاء اصطناعي خاصة مستضافة في الخليج، أو في سحابتك في الإمارات أو السعودية، أو على خوادمك. بياناتك ونماذجك ومفاتيحك تبقى لك.",
   path,
   locale: "ar",
   enTitle: "Beto Private AI Cloud for GCC Enterprises",
 });
 
 const runs = [
-  { img: "beto-run-hosted", tag: "A · مستضافة", title: "على وحدات QSor", desc: "نستضيفها ونشغلها نيابة عنك. أسرع طريقة للبدء." },
+  { img: "beto-run-hosted", tag: "A · مستضافة", title: "نستضيفها لك", desc: "نستضيفها ونشغلها نيابة عنك. أسرع طريقة للبدء." },
   { img: "beto-run-cloud", tag: "B · سحابتك", title: "سحابة داخل المنطقة", desc: "تُنشر في بيئتك السحابية الخاصة في الإمارات أو السعودية." },
-  { img: "beto-run-dc", tag: "C · في مقرك", title: "مركز بياناتك", desc: "معزولة تمامًا عن الشبكات الخارجية للفرق الخاضعة للتنظيم." },
+  { img: "beto-run-dc", tag: "C · في مقرك", title: "مركز بياناتك", desc: "تعمل على خوادمك الخاصة للفرق الخاضعة للتنظيم." },
 ];
 
 const industries = [
   { img: "beto-ind-bank", title: "البنوك", desc: "أسئلة وأجوبة الامتثال ومراجعة اعرف عميلك" },
-  { img: "beto-ind-gov", title: "الحكومة", desc: "ذكاء اصطناعي سيادي ومعزول" },
+  { img: "beto-ind-gov", title: "الحكومة", desc: "ذكاء اصطناعي سيادي على خوادمك" },
   { img: "beto-ind-health", title: "الرعاية الصحية", desc: "بيانات المرضى تبقى على خوادمك" },
 ];
 
@@ -32,7 +32,7 @@ const jsonLd = [
   {
     "@context": "https://schema.org", "@type": "SoftwareApplication", name: "بيتو", alternateName: "Beto",
     applicationCategory: "BusinessApplication", operatingSystem: "Linux, Cloud, On premise",
-    description: "سحابة ذكاء اصطناعي خاصة للمؤسسات على وحدات QSor أو في سحابة داخل المنطقة أو في مقر المؤسسة.",
+    description: "سحابة ذكاء اصطناعي خاصة للمؤسسات باستضافتنا أو في سحابة داخل المنطقة أو في مقر المؤسسة.",
     url: arUrl, image: `${site.url}/img/logo-beto.webp`, inLanguage: "ar",
     publisher: { "@type": "Organization", name: site.name, url: site.url },
   },
@@ -82,7 +82,7 @@ export default function BetoPageAr() {
               <div className="flex flex-wrap items-center gap-3" aria-label="ملفاتك تبقى على بيتو الخاص بك">
                 <span className={`${box} border-line-strong text-fg`}>ملفاتك</span>
                 <span aria-hidden className="font-mono text-sm text-accent">←</span>
-                <span className={`${box} border-primary bg-primary font-semibold text-on-primary`}>بيتو الخاص بك · وحدات QSor أو خوادمك</span>
+                <span className={`${box} border-primary bg-primary font-semibold text-on-primary`}>بيتو الخاص بك · استضافتنا أو خوادمك</span>
               </div>
               <ul className="flex flex-col gap-3 text-[15px] text-fg">
                 <li>✓ البيانات تبقى على البنية التحتية التي تختارها</li>
@@ -142,7 +142,6 @@ export default function BetoPageAr() {
             </div>
             <div className="flex justify-between border-t border-line pt-3 font-mono text-[11px] text-subtle">
               <span>● في مقرك · البيانات بقيت داخل الموقع</span>
-              <span dir="ltr">0.8s</span>
             </div>
           </div>
         </div>

@@ -8,19 +8,19 @@ import { BetoHero } from "./_components/BetoHero";
 const path = "/platforms/beto";
 export const metadata = pageMeta({
   title: "Beto Private AI Cloud for GCC Enterprises",
-  description: "Beto is a private AI cloud hosted in the Gulf on QSor GPUs, in your UAE or KSA cloud, or on your own servers. Your data, your models and your keys stay yours.",
+  description: "Beto is a private AI cloud hosted in the Gulf, in your UAE or KSA cloud, or on your own servers. Your data, your models and your keys stay yours.",
   path,
 });
 
 const runs = [
-  { img: "beto-run-hosted", tag: "A · HOSTED", title: "On QSor GPUs", desc: "We host and run it for you. Fastest way to start." },
+  { img: "beto-run-hosted", tag: "A · HOSTED", title: "Hosted by us", desc: "We host and run it for you. Fastest way to start." },
   { img: "beto-run-cloud", tag: "B · YOUR CLOUD", title: "In region cloud", desc: "Deployed in your own UAE or KSA cloud tenancy." },
-  { img: "beto-run-dc", tag: "C · ON PREMISE", title: "Your data centre", desc: "Fully air gapped for regulated teams." },
+  { img: "beto-run-dc", tag: "C · ON PREMISE", title: "Your data centre", desc: "Runs on your own servers, for regulated teams." },
 ];
 
 const industries = [
   { img: "beto-ind-bank", title: "Banking", desc: "Compliance Q&A, KYC review" },
-  { img: "beto-ind-gov", title: "Government", desc: "Sovereign, air gapped AI" },
+  { img: "beto-ind-gov", title: "Government", desc: "Sovereign AI on your own servers" },
   { img: "beto-ind-health", title: "Healthcare", desc: "Patient data kept on your servers" },
 ];
 
@@ -28,7 +28,7 @@ const jsonLd = [
   {
     "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Beto",
     applicationCategory: "BusinessApplication", operatingSystem: "Linux, Cloud, On premise",
-    description: "Private AI cloud for enterprises on QSor GPUs, in region cloud or on premise.",
+    description: "Private AI cloud for enterprises, hosted by us, in region cloud or on premise.",
     url: `${site.url}${path}`, image: `${site.url}/img/logo-beto.webp`, inLanguage: ["ar", "en"],
     publisher: { "@type": "Organization", name: site.name, url: site.url },
   },
@@ -78,7 +78,7 @@ export default function BetoPage() {
               <div className="flex flex-wrap items-center gap-3" aria-label="Your files stay on your Beto">
                 <span className={`${box} border-line-strong text-fg`}>Your files</span>
                 <span aria-hidden className="font-mono text-sm text-accent">→</span>
-                <span className={`${box} border-primary bg-primary font-semibold text-on-primary`}>Your Beto · QSor GPUs or your servers</span>
+                <span className={`${box} border-primary bg-primary font-semibold text-on-primary`}>Your Beto · our hosting or your servers</span>
               </div>
               <ul className="flex flex-col gap-3 text-[15px] text-fg">
                 <li>✓ Data stays on the infrastructure you choose</li>
@@ -138,7 +138,6 @@ export default function BetoPage() {
             </div>
             <div className="flex justify-between border-t border-line pt-3 font-mono text-[11px] text-subtle">
               <span>● ON PREMISE · DATA STAYED ON SITE</span>
-              <span>0.8s</span>
             </div>
           </div>
         </div>

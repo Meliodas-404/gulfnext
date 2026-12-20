@@ -6,7 +6,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
-import { caseFilters, cases, clientLabel, matchesCase, type CaseFilter } from "@/content/cases";
+import { caseFilters, publishedCases, clientLabel, matchesCase, type CaseFilter } from "@/content/cases";
 import { caseAr, caseFilterAr } from "@/content/cases.ar";
 import { L, localeFromPath } from "@/lib/i18n";
 
@@ -25,7 +25,7 @@ export function CaseLedger() {
   const ar = locale === "ar";
   const s = t[locale];
   const [filter, setFilter] = useState<CaseFilter>("All");
-  const visible = cases.filter((c) => matchesCase(c, filter));
+  const visible = publishedCases.filter((c) => c.href && matchesCase(c, filter));
 
   return (
     <>

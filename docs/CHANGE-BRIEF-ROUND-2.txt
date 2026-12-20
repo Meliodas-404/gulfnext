@@ -1,0 +1,256 @@
+GulfNext Digital – Website Change Details
+Round 2: review of https://gulfnext.vercel.app/ after the first set of changes. Review date: 20 December 2026.
+1. Summary
+The first round was applied well. The contact details, social links, fifth service (Dedicated remote teams), Leadership page, and the navy and teal palette are all in place, and the email and phone are consistent on every page. The site still does not feel like a finished company website. Three things cause that:
+It looks like a template. The same small techy labels, glossy 3D artwork, animated intros and stock-style pictures are used everywhere.
+Much of the content is invented. Offices, job openings, customer results, partner margins and a survey were added that we never supplied and that we may not be able to prove.
+A few earlier decisions were not fully applied ("Global line"). The Riyadh office and Qatar stay for now until we confirm them.
+Priority order: (A) remove invented or unconfirmed claims, (B) fix the look, (C) fix the leftover decisions, (D) technical checks.
+2. Why it looks "AI-generated" and what to change
+These are the specific things a visitor reads as a template. Each has a replacement.
+What we see now
+Why it feels generic
+Change to
+Small monospace labels in square brackets above every heading: [ WHAT WE DO ], [ HOW WE DELIVER ], [ SELECTED WORK ], [ FAQ ], [ Careers ] and so on (about 30 across the site).
+This is the most recognisable AI-site habit. It adds no information.
+Delete them. Use normal headings only. If a small label is needed, use plain sentence-case text in the body font, not a bracketed monospace one.
+Fake map coordinates on the home page hero: "DUBAI · 25.20°N" and "RIYADH · 24.71°N".
+Decoration that means nothing to a client, and it claims a Riyadh presence.
+Remove both tags.
+Hero image: a glossy glass-and-teal 3D chevron over a night skyline. The same chevron is repeated in "Design. Build. Run." and a cloud of floating triangles.
+Looks like an AI image generator output, and it is not related to what we sell.
+Replace with a real photograph (Dubai or Riyadh business district, our team, or a real product screen) with a plain navy overlay. Remove the floating triangles and the repeated chevrons.
+Service icons are glossy 3D "glass" illustrations (chip, cloud, shield, team).
+Different style from the rest of the site, and clearly generated.
+Use one consistent set of simple line icons in navy or teal.
+A full-screen navy splash with the logo and "ENGINEERING WHAT'S NEXT" plays on every page load, followed by coloured bars.
+Slows every page, feels like a demo, and hides content from search tools and slow phones.
+Remove it completely. At most, show it once per visit, for under one second, on the home page only.
+Content fades or slides in as you scroll. Some sections appear blank until they animate, for example the Joya "Built for reception" section.
+Looks broken when it is slow and adds nothing.
+Remove scroll-reveal effects, or reduce them to a very light fade that never leaves a blank area.
+Big numbers that count up (5, 3, 38%, 64%) and a row of four stat tiles in the hero.
+Typical template pattern, and several numbers are not true (see section 4).
+Keep only numbers we can prove. Otherwise replace with a short sentence.
+Everything is cards: five service cards, three platform cards, seven sector chips, three "why" cards, all with the same border, the same shadow and the same spacing.
+No visual hierarchy. Every section looks identical.
+Vary the layout. Use large photographs for industries, a simple list for services, and a full-width band for the main message.
+Cream page background (#FAF7F0) on almost every section, with a frosted-glass header bar floating on top.
+The beige is what you called the "Claude" background colour. It makes the whole site feel soft and unfinished next to the dark hero.
+Use white (#FFFFFF) as the main background, a very light grey (#F4F6F9) for alternate sections, and navy (#0B1F3A) for the dark bands. Use sand only as a small accent. Make the header a solid white or navy bar.
+Headlines are very large, tightly packed, and often in two colours ("Design. Build. Run.").
+Reads like a landing-page template.
+Smaller, calmer headings, one colour. Longer, clearer sentences instead of three-word slogans.
+Fonts: Inter for text, IBM Plex Mono for labels. These are the default pair in most AI-built sites.
+Generic.
+Pick a distinctive heading font (for example a clean geometric or humanist sans) and keep one body font. Drop the monospace font entirely.
+Joya page: a computer-generated woman in a black abaya with a chat bubble. Case-study and industry pictures look like stock or generated images.
+Fine for a product demo, but it must be labelled as our own product's avatar. Generated "client" pictures damage trust.
+Use the real Joya avatar and real screenshots only. Use licensed photographs for industries and case studies, or none.
+
+Colour proposal (needs your approval)
+The developer used the palette we proposed. The problem is how it is applied: too much beige, with teal and gold barely used. Suggested use:
+Role
+Colour
+Where
+Main background
+White #FFFFFF
+Most sections
+Alternate section
+Light grey #F4F6F9
+Every second section
+Dark bands, header, footer
+Navy #0B1F3A
+Hero, footer, call-to-action band
+Buttons and links
+Teal #0B7A75
+Primary buttons, links
+Small accent
+Gold #C8963E
+Underlines, key numbers, one highlight per page
+Text
+Ink #111827
+Body text
+Sand #FAF7F0
+Accent only
+A single card or quote block, not a page background
+
+We are not asking for more colour. We are asking for more white and more contrast.
+3. Motion and animation – reference sites
+The current site has almost no purposeful motion. The only movement is a logo splash and a basic fade-in, which sometimes leaves blank areas. A modern company site uses smooth, restrained motion to guide the eye. Three reference sites were reviewed. They are for style and feel only. Do not copy their text, images, logos or layouts.
+Reference site
+What to look at
+How it is built (as detected)
+https://www.astudio.agency/digital-marketing-agency/ (ASTUDIO, Dubai)
+Full-width video hero behind the headline. Wide, letter-spaced uppercase headings. Client logos scrolling in a continuous strip. A sticky "scroll down" button. Smooth, inertial page scrolling.
+GSAP with ScrollTrigger, smooth scrolling (Lenis), Swiper sliders.
+https://www.neue.world/ (Neue World, Dubai)
+Dark hero with the key words of the headline highlighted as you read. A header that turns into a floating, frosted pill when you scroll. Large case-study images that fill the screen, with phone mock-ups. Small floating cards ("Book a call", "New case study"). Client logo row. Clear social proof next to the first button (rating and project count).
+Built in Webflow with its interactions and scroll animations.
+https://videinfra.com/ (Vide Infra)
+Very large logo-type headline that fills the width of the page. Full-width video showreel ("Watch Showreel"). Minimal black and white design, so the work and the motion carry the page. A short loading intro that reveals the page cleanly.
+Custom build with several background videos and canvas elements.
+
+Motion to build on the GulfNext site
+Keep it calm and professional. Motion must help the visitor, never hide content, and must stay fast on a phone.
+Where
+Animation
+Detail
+Home hero
+Looping background video
+Short, muted, 10 to 15 second video of the Dubai and Riyadh skyline and our platforms in use, with a dark navy overlay so the text stays readable. Replace the glass chevron. Use a still image on slow connections and phones.
+Home hero
+Headline reveal
+Headline lines slide up one by one in about 0.6 seconds, then the buttons fade in. Played once, no splash screen.
+Whole site
+Smooth scrolling
+Lenis-style inertial scroll so the page glides instead of jumping. Must be turned off for visitors who set "reduce motion".
+Header
+Sticky header that changes on scroll
+Transparent over the hero, then a solid white or navy bar with a thin shadow after the first screen. Hides when scrolling down, returns when scrolling up.
+Services
+Hover and scroll effects
+Each service block lifts slightly on hover and its line icon animates once. On scroll, blocks fade up in sequence (0.1 second apart).
+Platforms
+Product screens in motion
+Short screen recordings or looped clips of Joya, Business Brain and Beto in a device frame. Parallax: the device moves slightly slower than the page.
+Industries
+Image reveal
+Large photograph per sector. On hover the image zooms slowly and the text slides in.
+Numbers
+Count-up
+Only for figures we can prove. Counts once when it enters the screen.
+Client and partner logos
+Continuous logo strip
+Slow horizontal marquee. Only real clients and partners, with permission.
+Page changes
+Quick transitions
+A soft fade between pages (under 0.3 seconds), not a full-screen splash.
+Buttons and links
+Micro-interactions
+Buttons fill with teal on hover and the arrow nudges forward. Links get an animated underline.
+Case studies
+Full-width image sections
+Big images with a short caption that fades in, as on Neue World.
+
+Rules for all motion
+No animation may leave a blank area. If a section is not ready, show it, do not hide it.
+Total motion must keep the page fast: aim for a mobile PageSpeed score of 90 or higher, and a main image or video that loads in under 2.5 seconds.
+Respect the "reduce motion" setting on phones and computers: show the page without movement.
+Compress videos (WebM and MP4, under about 3 MB for the hero) and never autoplay audio.
+Test in Chrome, Safari (including iPhone) and Edge before launch.
+Developer to send a short working prototype of the home page (hero, header, one service block) for approval before the whole site is changed.
+4. Invented or unconfirmed content – remove or replace before launch
+These items were not supplied by us. Please treat each as removed unless we confirm it in writing. A real company site should not publish numbers, customers or offices it cannot back up.
+Page
+What is on the site
+Action
+Case studies, home page
+Six case studies with results: 38% faster dispatch, 90 days PDPL compliance across 40 branches, 64% more online sales (Qatar), 70% questions handled by Joya, 0 documents sent abroad, 12 days faster cash collection. Five are marked "Coming soon". One full case study exists (UAE logistics).
+Remove all of them unless we confirm the client and the figure. Do not show "Coming soon" items. Show the section only when there is at least one real case study.
+Careers
+12 open roles in Dubai and Riyadh, "tax free salaries", "visa and relocation", "family health cover", "learning budget".
+Remove the roles and benefits. Replace with a short page: "We are always interested in strong engineers. Send your CV to info@gulfnextdigital.com." Add roles only when we publish them.
+Partners
+"Up to 30% margin on platform resale", "10% referral fee", "24 h partner manager response", a three-tier table with Joint P&L.
+Remove all percentages and the tier table. Keep a simple page describing the types of partner we want and an enquiry form. Commercial terms are discussed privately.
+Insights
+Six articles dated November and December 2026 (five "Coming soon"), a 14-minute "Arabic AI in 2027" guide, and an "Annual report 2027: survey of 300 leaders across the UAE, KSA and Qatar".
+Remove the survey and the report (it does not exist). Remove every "Coming soon" article. Publish only articles we have actually written.
+Business Brain
+"31% fewer stockouts", "12 days cash collected", "Day 1 books close themselves", "1 tap approvals".
+Remove the percentages and day counts unless these are real, measured customer results. Describe features only.
+Joya
+Claims such as "24/7" and the list of technologies (computer vision, speech and so on).
+Confirm the technical claims with the Joya product team before they stay.
+Beto
+"QSor, our GPU hosting partner in the Gulf", "0.8 s" response, "fully air gapped".
+Confirm the partner name may be published, and confirm the speed and air-gapped claims.
+Home, Contact, About, footer (every page)
+Riyadh office at "King Fahd Road, Riyadh", Sunday to Thursday hours, "We work from Dubai and Riyadh", a Riyadh business listing in the page code, "Dubai and Riyadh" in page titles (About, Contact, Careers).
+KEEP FOR NOW (decision of 20 December). Do not remove the Riyadh office or its address until we confirm. We will confirm before launch; if it is not real, it will be removed everywhere in one go.
+Case studies, Contact, Insights, Industries
+Qatar appears as a market (a Qatar retail case study, a Qatar filter, a Qatar survey, and "Qatar" in the page description).
+Keep Qatar as a market for now. Remove only the invented Qatar case study result and the survey (see above).
+Home page stats and FAQ
+"5 practices", "3 AI platforms", "AR / EN", "Gulf". The site also promises data is "hosted in the UAE or KSA".
+The counts are correct. Check the hosting claim is true for every client before keeping it as a promise.
+
+5. Decisions from round 1 that are not fully applied
+Item
+Problem
+Fix
+Phone label
+The phone number is labelled "Global line" in the footer, the Contact page and the header phone button. In Arabic: "الخط الدولي". We decided the business is GCC only.
+Rename to "Phone" (or "Call us"). Do the same in the Arabic text and in the button's accessible label.
+Phone formats
+Two formats are used: +1 (646) 255-3729 on screen and +1-646-255-3729 in the page data.
+Fine for machines, but confirm the same number everywhere. No other numbers were found.
+Email
+Only info@gulfnextdigital.com is used. No hello@, sales@, privacy@ or dpo@ found.
+Correct. Nothing to change.
+Social links
+All five links are present and correct.
+Correct. Nothing to change.
+Services
+All five services are present. The service page still lists "Ecommerce and portals" under software.
+Keep only if we confirm e-commerce is still sold.
+Legal entity
+"GulfNext Digital LLC FZ" is used in About and Legal.
+Confirm the exact registered name, then keep or correct.
+Leadership page
+Page exists with CEO (Gourab Krishna Gupta), CTO (Mustafa Imran), Milon (Dubai) and Abu Sadek Jabed (Head of Partnerships & Alliances, International Sales). Two photos are present. Milon and Jabed show grey placeholder silhouettes. No bios. The words "International Sales" conflict with the GCC-only decision.
+Add the two missing photos. Confirm each name and title spelling with the people. Change Jabed's title to remove "International". Add a short two-line bio on click. Remove the placeholder silhouettes if no photo is ready; do not publish them.
+
+6. Page-by-page notes
+Home
+Remove the splash intro, the coordinate tags, the floating triangles and the repeated chevron graphic.
+Replace the hero image. Keep the headline, but make it smaller.
+Remove the four stat tiles under the hero or reduce to two true ones.
+The "Selected work" section must go until real case studies exist.
+The contact form appears on the home page and on /contact. Keep a short call-to-action band on the home page and the full form on /contact only.
+The cookie banner is acceptable.
+Services, Industries, Platforms
+Services: remove the numbered "01 / 02" step styling and the glass icons. Make each service one clear block with a real picture or line icon.
+Industries: use real photographs for the seven sectors. Remove the regulator tags (CBUAE, SAMA, TDRA, DGA, RERA, REGA, DHA, MOH, NPHIES, ZATCA) unless we confirm we have worked under each; they imply compliance experience we may not have.
+Joya, Business Brain and Beto: keep, but remove invented statistics and check that every claim is true (section 4). Remove the scrolling ticker of technologies on Joya.
+The Joya page has blank areas while sections load. Fix or remove the reveal animation.
+About and Leadership
+About: the story is generic ("most technology arrives in the Gulf built for somewhere else"). Replace with who we really are, when we started, and what we have delivered.
+Remove "Vision / Mission / Values" boilerplate or shorten to one paragraph.
+Leadership: see section 5.
+Contact, Thank you, Legal, 404
+Contact: the budget field lists three currency sets (AED, SAR, USD) which is confusing. Use one range list in AED, or remove the field.
+Contact: Riyadh office stays for now, pending our confirmation.
+Legal: pages are templated. Have the text checked by a lawyer before launch. The text claims alignment with UAE and KSA PDPL.
+404 page: fine. It lists the site pages as intended.
+Arabic version (/ar)
+Only the Arabic home page (/ar) was found. Check whether inner pages exist; if not, either translate every page or remove the language switch until it is ready.
+Update "الخط الدولي" to match the English change.
+Have a native Arabic speaker review the text before launch.
+7. Technical and SEO checks
+Remove the splash intro and scroll animations to improve load speed. Re-test with Google PageSpeed (target 90+ on mobile).
+Page titles and descriptions mention "AI jobs" and the Riyadh and Qatar wording. Rewrite after the content changes.
+The page data (schema) includes a separate "GulfNext Digital Riyadh" business listing. Keep for now; remove it if the Riyadh office is not confirmed.
+Check that the contact form really sends to info@gulfnextdigital.com and that the thank-you page appears after submission.
+Move the site from the vercel.app address to gulfnextdigital.com only after the points above are done, with redirects from the old page addresses.
+8. Questions we still need to answer
+These are open on our side. The developer should not guess; we will confirm before the final content is set.
+Is there a Riyadh office (and the King Fahd Road address)? Is there any Qatar activity? (Both stay on the site for now.)
+Which real customers and results can we publish as case studies?
+Is e-commerce still a service? Are HR and AR/VR services kept?
+Does the +1 (646) 255-3729 number have WhatsApp?
+Exact registered company name.
+Names, titles, photos and short bios for the four leaders.
+Can "QSor" be named as our GPU hosting partner?
+Can we publish the product claims for Joya, Business Brain and Beto?
+9. Checklist for the final review
+No splash screen, no scroll-reveal blanks.
+No bracketed monospace labels.
+No 3D glass or chevron graphics. Real or licensed photographs only.
+White, light grey and navy backgrounds. No beige page backgrounds.
+No invented numbers, roles, partners, surveys or offices.
+"Global line" renamed to "Phone" in English and Arabic.
+Leadership page complete with photos.
+Arabic site complete or the switch removed.
+Mobile check at 375 px and tablet at 768 px.

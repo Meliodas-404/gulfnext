@@ -8,13 +8,12 @@ import { usePathname } from "next/navigation";
 import { L, localeFromPath } from "@/lib/i18n";
 import { featuredInsightAr as fa, insightCategoryAr, insightFilterAr, insightsAr } from "@/content/insights.ar";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight } from "lucide-react";
 import { featuredInsight as f, insightFilters, insights, matchesInsight, type InsightFilter } from "@/content/insights";
 
 /** Insights heading, filter chips, featured guide and the filterable editorial index. */
 const t = {
-  en: { eyebrow: "[ Insights ]", h1: "Gulf tech, explained.", filter: "Filter insights", featured: "FEATURED GUIDE", min: "MIN READ", pgAlt: "A desk with a tablet showing a data chart, a notebook and Arabic coffee", latest: "Latest articles", soon: "Coming soon", minShort: "MIN", empty: "No articles in this topic yet.", report: "[ ANNUAL REPORT ]", reportT: "State of AI adoption in GCC enterprises", reportD: "Survey of 300 leaders across the UAE, KSA and Qatar.", reportCta: "Request the report" },
-  ar: { eyebrow: "[ رؤى ]", h1: "التقنية في الخليج، بوضوح.", filter: "تصفية الرؤى", featured: "دليل مميز", min: "دقيقة قراءة", pgAlt: "مكتب عليه جهاز لوحي يعرض رسمًا بيانيًا ودفتر ملاحظات وقهوة عربية", latest: "أحدث المقالات", soon: "قريبًا", minShort: "دقيقة", empty: "لا توجد مقالات في هذا الموضوع بعد.", report: "[ التقرير السنوي ]", reportT: "واقع تبني الذكاء الاصطناعي في مؤسسات الخليج", reportD: "استطلاع شمل 300 من القادة في الإمارات والسعودية وقطر.", reportCta: "اطلب التقرير" },
+  en: { eyebrow: "[ Insights ]", h1: "Gulf tech, explained.", filter: "Filter insights", featured: "FEATURED GUIDE", min: "MIN READ", pgAlt: "A desk with a tablet showing a data chart, a notebook and Arabic coffee", latest: "Latest articles", soon: "Coming soon", minShort: "MIN", empty: "No articles in this topic yet." },
+  ar: { eyebrow: "[ رؤى ]", h1: "التقنية في الخليج، بوضوح.", filter: "تصفية الرؤى", featured: "دليل مميز", min: "دقيقة قراءة", pgAlt: "مكتب عليه جهاز لوحي يعرض رسمًا بيانيًا ودفتر ملاحظات وقهوة عربية", latest: "أحدث المقالات", soon: "قريبًا", minShort: "دقيقة", empty: "لا توجد مقالات في هذا الموضوع بعد." },
 };
 
 export function InsightsIndex() {
@@ -22,7 +21,7 @@ export function InsightsIndex() {
   const ar = locale === "ar";
   const s = t[locale];
   const [filter, setFilter] = useState<InsightFilter>("All");
-  const list = insights.filter((i) => matchesInsight(i, filter));
+  const list = insights.filter((i) => i.href && matchesInsight(i, filter));
   const showFeatured = filter === "All" || filter === f.category;
 
   return (
@@ -33,7 +32,7 @@ export function InsightsIndex() {
             <span data-reveal className="eyebrow">{s.eyebrow}</span>
             <h1 id="insights-title" data-reveal className="h1 text-fg">{s.h1}</h1>
           </div>
-          <div data-reveal role="group" aria-label={s.filter} className="flex shrink-0 flex-wrap gap-2">
+          {insights.length > 0 && <div data-reveal role="group" aria-label={s.filter} className="flex shrink-0 flex-wrap gap-2">
             {insightFilters.map((c) => (
               <button
                 key={c.id}
@@ -48,7 +47,7 @@ export function InsightsIndex() {
                 {ar ? insightFilterAr[c.id] : c.label}
               </button>
             ))}
-          </div>
+          </div>}
         </div>
       </section>
 
@@ -93,8 +92,8 @@ export function InsightsIndex() {
         )}
       </AnimatePresence>
 
-      <div className="container-x pt-12"><Figure src="/img/pg-insights.webp" alt={s.pgAlt} ratio="aspect-[16/5]" /></div>
-      <section aria-label={s.latest} className="container-x flex flex-col gap-16 pt-12 pb-24 lg:flex-row lg:pb-40">
+      <div className={clsx("container-x pt-12", list.length === 0 && "pb-24 lg:pb-40")}><Figure src="/img/pg-insights.webp" alt={s.pgAlt} ratio="aspect-[16/5]" /></div>
+      {list.length > 0 && <section aria-label={s.latest} className="container-x flex flex-col gap-16 pt-12 pb-24 lg:flex-row lg:pb-40">
         <div className="flex-1 border-t border-line-strong">
           <motion.ul layout>
             <AnimatePresence mode="popLayout" initial={false}>
@@ -130,27 +129,7 @@ export function InsightsIndex() {
           </motion.ul>
           {list.length === 0 && <p className="py-10 text-muted">{s.empty}</p>}
         </div>
-
-        <aside
-          data-reveal
-          aria-labelledby="report-title"
-          className="flex min-h-[420px] w-full shrink-0 flex-col justify-between gap-10 rounded-sm bg-[linear-gradient(160deg,#0B7A75_0%,var(--navy-900)_100%)] p-9 lg:w-[360px]"
-        >
-          <span className="font-mono text-[11px] tracking-[0.14em] text-[#F1EBDD]">{s.report}</span>
-          <div className="flex flex-col gap-4">
-            <span aria-hidden className="font-display text-[96px] leading-[90px] font-extrabold tracking-[-0.05em] text-white">2027</span>
-            <h2 id="report-title" className="font-display text-2xl leading-[30px] font-medium text-white">{s.reportT}</h2>
-            <p className="text-sm leading-[22px] text-[#F1EBDD]">{s.reportD}</p>
-            <Link
-              href={L("/contact?intent=demo", locale)}
-              className="group inline-flex min-h-[44px] w-fit items-center gap-2 rounded-sm bg-white px-5 py-3.5 text-sm font-semibold text-[#0B1F3A] transition-colors hover:bg-[#e6f4fc]"
-            >
-              {s.reportCta}
-              <ArrowRight aria-hidden className={ar ? "size-4 transition-transform duration-300 rtl:-scale-x-100 group-hover:-translate-x-0.5" : "size-4 transition-transform duration-300 group-hover:translate-x-0.5"} />
-            </Link>
-          </div>
-        </aside>
-      </section>
+      </section>}
     </>
   );
 }

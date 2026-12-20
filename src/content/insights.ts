@@ -23,13 +23,8 @@ export const featuredInsight = {
   image: "/img/insights-book.webp",
 };
 
-export const insights: Insight[] = [
-  { slug: "uae-pdpl-vs-ksa-pdpl", date: "8 December 2026", category: "Compliance", title: "UAE PDPL vs KSA PDPL: the checklist", minutes: 9 },
-  { slug: "in-region-cloud-regulated-data", date: "1 December 2026", category: "Cloud", title: "Choosing in region cloud for regulated data", minutes: 11 },
-  { slug: "digital-humans-front-desk", date: "24 November 2026", category: "AI", title: "Digital humans at the front desk: 6 months of data", minutes: 7 },
-  { slug: "nca-ecc-controls", date: "17 November 2026", category: "Security", title: "NCA ECC controls, explained for IT managers", minutes: 12 },
-  { slug: "zatca-e-invoicing-phase-2", date: "10 November 2026", category: "Software", title: "ZATCA e invoicing phase 2, explained", minutes: 10 },
-];
+/** Only fully written articles with their own page. The featured guide is listed separately. */
+export const insights: Insight[] = [];
 
 export const insightFilters = [
   { id: "All", label: "All" },

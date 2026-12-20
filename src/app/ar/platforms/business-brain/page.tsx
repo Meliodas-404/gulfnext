@@ -18,10 +18,10 @@ export const metadata = pageMeta({
 });
 
 const outcomes = [
-  { count: "31", suffix: "%", prefix: "", text: "31%", title: "نقص أقل في المخزون", desc: "يكتشف بزنس برين انخفاض المخزون في الفروع قبل أن تفرغ الرفوف." },
-  { count: "12", suffix: " يومًا", prefix: "", text: "12 يومًا", title: "تحصيل النقد دون ملاحقة", desc: "تحصيل أسرع بفضل تذكيرات تلقائية ولبقة." },
-  { count: "1", suffix: "", prefix: "اليوم ", text: "اليوم 1", title: "دفاتر تُقفل نفسها", desc: "دفاتر جاهزة لضريبة القيمة المضافة تتم مطابقتها أثناء عملك." },
-  { count: "1", suffix: " لمسة", prefix: "", text: "1 لمسة", title: "موافقات بلمسة واحدة", desc: "أوامر الشراء والخصومات والإجازات، تعتمدها من هاتفك." },
+  { title: "تنبيهات انخفاض المخزون", desc: "يكتشف بزنس برين انخفاض المخزون في الفروع قبل أن تفرغ الرفوف." },
+  { title: "تحصيل النقد دون ملاحقة", desc: "تذكيرات دفع تلقائية ولبقة." },
+  { title: "دفاتر جاهزة لضريبة القيمة المضافة", desc: "دفاتر جاهزة لضريبة القيمة المضافة تتم مطابقتها أثناء عملك." },
+  { title: "موافقات من هاتفك", desc: "أوامر الشراء والخصومات والإجازات، تعتمدها من هاتفك." },
 ];
 
 const steps = [
@@ -91,7 +91,6 @@ export default function BusinessBrainPageAr() {
         <ul className="grid sm:grid-cols-2 lg:grid-cols-4">
           {outcomes.map((o, i) => (
             <li key={o.title} data-reveal className={clsx("flex flex-col gap-3.5 border-line px-6 py-10 transition-colors hover:bg-surface md:px-10 md:py-11", i < 3 && "lg:border-e", i % 2 === 0 && "sm:border-e", i < 2 && "border-b lg:border-b-0", i === 2 && "max-sm:border-b")}>
-              <span data-count={o.count} data-suffix={o.suffix} data-prefix={o.prefix} className="font-display text-[44px] leading-[54px] font-bold text-accent">{o.text}</span>
               <h3 className="font-display text-xl leading-7 font-bold text-fg">{o.title}</h3>
               <p className="text-sm leading-[22px] text-muted">{o.desc}</p>
             </li>

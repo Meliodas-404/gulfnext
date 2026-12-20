@@ -10,19 +10,17 @@ import { Eyebrow, SectionHead } from "@/components/ui";
 import { JoyaHero } from "@/app/(site)/platforms/joya/_components/JoyaHero";
 import { KioskUseCases } from "@/app/(site)/platforms/joya/_components/KioskUseCases";
 import { ConversationChat, Faq, DemoForm } from "@/app/(site)/platforms/joya/_components/JoyaInteractive";
-import { TechMarquee } from "@/app/(site)/platforms/joya/_components/TechMarquee";
 
 const path = "/platforms/joya";
 const arUrl = `${site.url}/ar${path}`;
 export const metadata = pageMeta({
   title: "جويا، موظفة استقبال بالذكاء الاصطناعي تتحدث العربية لدول الخليج",
-  description: "جويا موظفة استقبال بالذكاء الاصطناعي تتحدث العربية والإنجليزية، ترحب بالزوار وتجيب من معرفتك الخاصة وتدير طابور الانتظار على مدار الساعة في دول الخليج.",
+  description: "جويا موظفة استقبال بالذكاء الاصطناعي تتحدث العربية والإنجليزية، ترحب بالزوار وتجيب من معرفتك الخاصة وتدير طابور الانتظار في دول الخليج.",
   path,
   locale: "ar",
   enTitle: "Joya, Arabic AI Receptionist for the GCC",
 });
 
-const tech = ["الذكاء الاصطناعي التحادثي", "التعرف على الكلام العربي", "توليد الصوت", "الرؤية الحاسوبية", "معرفة المؤسسة", "بحث مباشر اختياري على الويب"];
 
 const features: { icon: LucideIcon; title: string; desc: string; hl?: boolean }[] = [
   { icon: Languages, title: "تواصل بلغتين", desc: "تتحدث العربية والإنجليزية بطلاقة، وترد على كل زائر باللغة التي يستخدمها." },
@@ -39,7 +37,7 @@ const features: { icon: LucideIcon; title: string; desc: string; hl?: boolean }[
 const deploy = [
   { n: "01", img: "/img/joya-deploy-kiosk.webp", title: "كشك أرضي", desc: "كاميرا وميكروفون وشاشة لمس وطابعة أرقام", alt: "جويا على كشك أرضي" },
   { n: "02", img: "/img/joya-deploy-screen.webp", title: "شاشة الاستقبال", desc: "تعمل مع الشاشات الموجودة لديك", alt: "جويا على شاشة الاستقبال" },
-  { n: "03", img: "/img/joya-deploy-phone.webp", title: "الموقع الإلكتروني وواتساب", desc: "جويا نفسها، متاحة على الإنترنت على مدار الساعة", alt: "جويا على الموقع الإلكتروني وواتساب" },
+  { n: "03", img: "/img/joya-deploy-phone.webp", title: "الموقع الإلكتروني وواتساب", desc: "جويا نفسها، على موقعك الإلكتروني وواتساب", alt: "جويا على الموقع الإلكتروني وواتساب" },
 ];
 
 const faqs = [
@@ -85,8 +83,6 @@ export default function JoyaPageAr() {
     <>
       <JsonLd data={jsonLd} />
       <JoyaHero />
-
-      <TechMarquee items={tech} label="تقنيات جويا" sep="‹" />
 
       {/* Features */}
       <section aria-labelledby="joya-features" className="section-y">

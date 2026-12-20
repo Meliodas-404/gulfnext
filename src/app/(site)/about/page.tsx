@@ -16,14 +16,6 @@ export const metadata = pageMeta({
   path: "/about",
 });
 
-const values = [
-  { t: "Arabic first", d: "Every screen, document and model works in Arabic before it ships, not as an afterthought." },
-  { t: "Data stays in the Gulf", d: "We host in UAE or KSA regions or on your servers by default, aligned with local PDPL rules." },
-  { t: "We run what we build", d: "We operate our own platforms, so we design for the years after launch, not just the launch." },
-  { t: "Measured results", d: "We agree the numbers that matter at the start and report against them, plainly." },
-  { t: "Your IP stays yours", d: "NDAs and clear IP ownership are standard. What we build for you belongs to you." },
-];
-
 const agendas = [
   { t: "UAE National AI Strategy 2031", d: "Arabic first AI for public and private services." },
   { t: "Saudi Vision 2030", d: "Digital transformation with data kept inside the Kingdom." },
@@ -43,15 +35,14 @@ export default function AboutPage() {
           <div className="absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_oklab,var(--navy-900)_40%,transparent)_0%,color-mix(in_oklab,var(--navy-900)_80%,transparent)_55%,var(--navy-900)_100%)]" />
         </div>
         <div className="container-x relative flex flex-col gap-8">
-          <span data-reveal className="font-mono text-xs tracking-[0.16em] text-[#2FB7AE] uppercase">About GulfNext Digital</span>
-          <h1 id="about-title" data-reveal className="h1 max-w-[1100px] text-white">From the Gulf.<br />For the Gulf.</h1>
+          <h1 id="about-title" data-reveal className="h1 max-w-[1100px] text-white">A technology company from the Gulf, building for Gulf organisations.</h1>
           <p data-reveal className="max-w-[620px] border-t border-white/15 pt-8 text-lg leading-[30px] text-white/85">
             A GCC technology company. We design, build and run AI, software, cloud and security for enterprises and government, in Arabic and English.
           </p>
         </div>
       </section>
 
-      {/* Story, vision, mission */}
+      {/* Story */}
       <section aria-labelledby="story-title" className="container-x section-y grid gap-14 lg:grid-cols-[1fr_1fr]">
         <div data-reveal className="flex flex-col gap-5">
           <Eyebrow>OUR STORY</Eyebrow>
@@ -68,40 +59,18 @@ export default function AboutPage() {
             <div><dt className="text-muted">Head office</dt><dd className="font-semibold text-fg">{site.offices[0].line}</dd></div>
           </dl>
         </div>
-        <div className="flex flex-col gap-4">
-          <div data-reveal className="rounded-sm bg-navy-900 p-8 text-white">
-            <span className="font-mono text-xs tracking-[0.16em] text-[#2FB7AE] uppercase">Vision</span>
-            <p className="mt-3 font-display text-2xl leading-8 font-semibold">A Gulf where the best technology is built here, in Arabic, for the people who use it.</p>
-          </div>
-          <div data-reveal className="rounded-sm border border-line bg-surface p-8">
-            <span className="font-mono text-xs tracking-[0.16em] text-accent uppercase">Mission</span>
-            <p className="mt-3 font-display text-2xl leading-8 font-semibold text-fg">Design, build and run reliable AI, software, cloud and security for GCC organisations, and stay accountable for how it performs.</p>
-          </div>
+        <div data-reveal className="flex flex-col gap-6 lg:pt-14">
+          <Figure src="/img/pg-about-values.webp" alt="Colleagues in a kandura and an abaya placing notes on a whiteboard in a Gulf office" ratio="aspect-[4/3]" sizes="(min-width:1024px) 620px, 100vw" />
+          <h3 className="font-display text-xl font-semibold text-fg">What we stand for</h3>
+          <p className="text-[17px] leading-7 text-body">We design and build in Arabic first, keep your data in the Gulf by default, stay on to run what we deliver after launch, and treat what we build for you as yours, under NDA from the first conversation.</p>
         </div>
       </section>
 
-      {/* Values */}
-      <section aria-labelledby="values-title" className="bg-sand-100">
-        <div className="container-x section-y flex flex-col gap-10">
-          <SectionHead eyebrow="OUR VALUES" title={<span id="values-title">What we hold ourselves to.</span>} />
-          <Figure src="/img/pg-about-values.webp" alt="Colleagues in a kandura and an abaya placing notes on a whiteboard in a Gulf office" ratio="aspect-[16/6]" />
-          <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-            {values.map((v, i) => (
-              <li key={v.t} data-reveal className="flex flex-col gap-3 rounded-sm border border-line bg-surface p-6">
-                <span className="font-mono text-xs text-accent">0{i + 1}</span>
-                <h3 className="font-display text-xl font-semibold text-fg">{v.t}</h3>
-                <p className="text-[15px] leading-6 text-muted">{v.d}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
 
       {/* Why GulfNext (old /why-us redirects here) */}
       <section id="why-gulfnext" aria-labelledby="why-title" className="scroll-mt-28 bg-navy-900 text-white">
         <div className="container-x section-y grid gap-12 lg:grid-cols-[1fr_1.2fr]">
           <div className="flex flex-col gap-5">
-            <span className="font-mono text-xs tracking-[0.16em] text-[#2FB7AE] uppercase">Why GulfNext</span>
             <h2 id="why-title" className="h2 text-white">Why teams choose us.</h2>
           </div>
           <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
@@ -151,7 +120,7 @@ export default function AboutPage() {
             ))}
             <li data-reveal className="col-span-2 lg:col-span-1">
               <Link href="/careers" className="group flex h-full min-h-[300px] flex-col justify-between rounded-sm bg-navy-900 p-7 text-white transition-colors hover:bg-navy-700">
-                <span className="font-mono text-[11px] tracking-[0.16em] text-[#2FB7AE] uppercase">Careers</span>
+                <span className="text-sm font-semibold text-[#2FB7AE]">Careers</span>
                 <span className="flex flex-col gap-4">
                   <span className="font-display text-[26px] leading-[34px] font-semibold">Build the Gulf&apos;s next platforms with us.</span>
                   <span className="inline-flex items-center gap-2 text-[15px] font-semibold">See open roles <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-1" /></span>
