@@ -57,7 +57,7 @@ export function Footer() {
         </aside>
       )}
 
-      <footer className="relative bg-navy-900 text-white dark:border-t dark:border-line dark:bg-[#050505]">
+      <footer className="relative bg-navy-900 text-white dark:bg-[#050505]">
         <div className="container-x flex flex-col">
           {/* Top: who replies, and where we sit. Facts only, no slogan. */}
           <div className="grid gap-10 border-b border-white/12 py-12 md:py-16 lg:grid-cols-[1.2fr_1fr_1fr] lg:gap-12">

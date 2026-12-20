@@ -10,21 +10,44 @@ import { FaqList } from "@/components/FaqList";
 
 /* ───────── Proof strip: facts we can stand behind (client logos go here once we have permission) ───────── */
 export function Stats() {
-  // Round 2: only figures we can prove. No tiles, no count up.
-  const stats = [
-    { v: "5", label: "practices: software, AI, cloud, security and dedicated teams" },
-    { v: "3", label: "AI platforms of our own: Joya, Business Brain and Beto" },
-  ];
+  // Two facts we can prove, each with the things it counts as links: practices with their icons, platforms with their logos.
   return (
-    <section aria-label="GulfNext Digital at a glance" className="border-b border-line">
-      <ul className="container-x grid gap-6 py-10 md:grid-cols-2 md:gap-12">
-        {stats.map((s) => (
-          <li key={s.label} className="flex items-baseline gap-4">
-            <span className="font-display text-[40px] leading-none font-semibold text-fg">{s.v}</span>
-            <span className="text-[16px] leading-6 text-muted">{s.label}</span>
-          </li>
-        ))}
-      </ul>
+    <section aria-label={"GulfNext Digital at a glance"} className="border-b border-line bg-surface">
+      <div className="container-x grid md:grid-cols-2">
+        <div className="flex flex-col gap-5 py-10 md:py-12 md:pe-12">
+          <div className="flex items-end gap-4">
+            <span className="font-display text-[64px] leading-[0.85] font-semibold text-accent">5</span>
+            <span className="pb-1 font-display text-[20px] leading-7 font-semibold text-fg">practices, one partner</span>
+          </div>
+          <ul className="flex flex-wrap gap-2">
+            {practices.map((p) => {
+              const Icon = practiceDesc[p.id].Icon;
+              return (
+                <li key={p.id}>
+                  <Link href={`/services#${p.id}`} className="group inline-flex items-center gap-2 rounded-sm border border-line bg-surface-2 px-3 py-2 text-[14px] font-medium text-body transition-colors hover:border-accent hover:text-accent">
+                    <Icon aria-hidden strokeWidth={1.6} className="icon-draw size-4 text-accent" />{p.short}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+        <div className="flex flex-col gap-5 border-t border-line py-10 md:border-t-0 md:border-l md:py-12 md:ps-12">
+          <div className="flex items-end gap-4">
+            <span className="font-display text-[64px] leading-[0.85] font-semibold text-accent">3</span>
+            <span className="pb-1 font-display text-[20px] leading-7 font-semibold text-fg">AI platforms of our own</span>
+          </div>
+          <ul className="flex flex-wrap gap-2">
+            {platforms.map((p) => (
+              <li key={p.name}>
+                <Link href={p.href} className="group inline-flex items-center gap-2.5 rounded-sm border border-line bg-surface-2 py-1.5 ps-1.5 pe-3.5 text-[14px] font-medium text-body transition-colors hover:border-accent hover:text-accent">
+                  <Image src={p.logo} alt="" width={28} height={28} className="size-7 rounded-sm transition-transform duration-300 group-hover:scale-110" />{p.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </section>
   );
 }
