@@ -1,11 +1,11 @@
 import type React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Activity, ArrowUpRight, Clock, Cloud, Code2, FileCheck, FileLock2, Handshake, KeyRound, Languages, Rocket, Server, ShieldCheck, Sparkles, Users, Wrench } from "lucide-react";
+import { Activity, ArrowUpRight, Clock, Cloud, Code2, FileCheck, FileLock2, Handshake, KeyRound, Languages, Mail, MapPin, Phone, Rocket, Server, ShieldCheck, Sparkles, Users, Wrench } from "lucide-react";
 import { Eyebrow, SectionHead, TextLink } from "@/components/ui";
 import { Portrait } from "@/components/LeaderCard";
 import { leaders, leaderHeading, leaderSub } from "@/content/leaders";
-import { platforms, practices, sectors } from "@/lib/site";
+import { platforms, practices, sectors, site } from "@/lib/site";
 import { FaqList } from "@/components/FaqList";
 
 /* ───────── Proof strip: facts we can stand behind (client logos go here once we have permission) ───────── */
@@ -235,17 +235,40 @@ export function Faq() {
 
 /* ───────── Closing call to action band (the full form lives on /contact only) ───────── */
 export function FinalCta() {
+  // A light closing section with real ways to reach us, so it reads apart from the dark partner band below it.
   return (
-    <section aria-labelledby="cta-title" className="bg-navy-900 text-white">
-      <div className="container-x flex flex-col items-start justify-between gap-8 py-20 md:flex-row md:items-center lg:py-24">
-        <div className="flex max-w-[640px] flex-col gap-4">
-          <h2 id="cta-title" className="h2 text-white">Tell us what you want to build.</h2>
-          <p className="text-[17px] leading-7 text-white/80">A senior person replies within one working day.</p>
+    <section aria-labelledby="cta-title" className="border-t border-line bg-surface">
+      <div className="container-x grid items-center gap-10 py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:gap-16 lg:py-24">
+        <div className="flex flex-col gap-4">
+          <h2 id="cta-title" className="h2 text-fg">Tell us what you want to build.</h2>
+          <p className="text-[17px] leading-7 text-muted">A senior person replies within one working day.</p>
+          <Link href={"/contact"} className="group mt-3 inline-flex w-fit items-center gap-2 rounded-sm bg-teal-600 px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-navy-900">
+            Start a project
+            <ArrowUpRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
         </div>
-        <Link href="/contact" className="group inline-flex shrink-0 items-center gap-2 rounded-sm bg-teal-600 px-6 py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-teal-400 hover:text-navy-900">
-          Start a project
-          <ArrowUpRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </Link>
+        <ul className="grid gap-3 sm:grid-cols-2">
+          <li>
+            <a href={`mailto:${site.email}`} className="group flex h-full flex-col gap-3 rounded-sm border border-line bg-surface-2 p-6 transition-colors hover:border-accent">
+              <span className="flex size-10 items-center justify-center rounded-sm bg-teal-600/10 text-accent"><Mail aria-hidden strokeWidth={1.6} className="icon-draw size-5" /></span>
+              <span className="text-sm text-muted">Email us</span>
+              <span dir="ltr" className="font-display text-[17px] font-semibold break-all text-fg">{site.email}</span>
+            </a>
+          </li>
+          <li>
+            <a href={site.phoneHref} className="group flex h-full flex-col gap-3 rounded-sm border border-line bg-surface-2 p-6 transition-colors hover:border-accent">
+              <span className="flex size-10 items-center justify-center rounded-sm bg-teal-600/10 text-accent"><Phone aria-hidden strokeWidth={1.6} className="icon-draw size-5" /></span>
+              <span className="text-sm text-muted">Call us</span>
+              <span dir="ltr" className="font-display text-[17px] font-semibold text-fg">{site.phone}</span>
+            </a>
+          </li>
+          <li className="sm:col-span-2">
+            <div className="flex flex-col gap-2 rounded-sm border border-line p-6 sm:flex-row sm:items-center sm:justify-between">
+              <span className="flex items-center gap-3 text-sm text-muted"><MapPin aria-hidden strokeWidth={1.6} className="size-5 text-accent" />Offices</span>
+              <span className="font-display text-[16px] font-semibold text-fg">Dubai · Riyadh</span>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
   );
