@@ -27,7 +27,6 @@ export default function CaseStudiesPageAr() {
       <JsonLd data={arCrumbs([["دراسات الحالة", "/ar/case-studies"]])} />
       {hasPublishedCases ? <CaseLedger /> : (
         <section aria-labelledby="cases-title" className="container-x pb-24 pt-[140px] lg:pb-40 lg:pt-[170px]">
-          <span data-reveal className="eyebrow block">[ دراسات الحالة ]</span>
           <h1 id="cases-title" data-reveal className="h1 mt-10 max-w-[860px] text-fg">دراسات الحالة</h1>
           <p data-reveal className="mt-6 max-w-[640px] text-lg leading-7 text-muted">ننشر دراسات الحالة بعد موافقة عملائنا عليها. اطلب منا المراجع.</p>
           <div data-reveal className="mt-10"><Button href={L("/contact", "ar")}>تواصل معنا</Button></div>

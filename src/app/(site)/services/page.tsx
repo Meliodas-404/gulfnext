@@ -123,7 +123,7 @@ export default function ServicesPage() {
 
       {/* Hero */}
       <section aria-labelledby="services-title" className="p-2 md:p-3">
-        <div className="relative flex min-h-[640px] flex-col justify-end overflow-hidden rounded-sm px-5 pt-32 pb-16 md:px-10 lg:h-[680px] lg:px-16">
+        <div className="relative flex min-h-[640px] flex-col justify-end overflow-hidden rounded-sm bg-navy-900 px-5 pt-32 pb-16 md:px-10 lg:h-[680px] lg:px-16">
           <div className="absolute inset-0 overflow-hidden" aria-hidden>
             <div data-drift className="absolute -inset-y-[10%] inset-x-0">
               <Image src="/img/services-hero-dubai.webp" alt="" fill priority fetchPriority="high" quality={85} sizes="100vw" className="object-cover object-[60%_45%]" />
