@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { HeroImage } from "@/components/HeroImage";
 import { Figure } from "@/components/Figure";
 import clsx from "clsx";
 import { FileCheck, Clock, Users, Wrench, ShieldCheck, Zap } from "lucide-react";
@@ -143,9 +143,9 @@ export default function ArServicesPage() {
         <div className="relative flex min-h-[640px] flex-col justify-end overflow-hidden rounded-sm bg-navy-900 px-5 pt-32 pb-16 md:px-10 lg:h-[680px] lg:px-16">
           <div className="absolute inset-0 overflow-hidden" aria-hidden>
             <div data-drift className="absolute -inset-y-[10%] inset-x-0">
-              <Image src="/img/services-hero-dubai.webp" alt="" fill priority fetchPriority="high" quality={85} sizes="100vw" className="object-cover object-[40%_45%]" />
+              <HeroImage name="services-hero-riyadh" position="30% 40%" />
             </div>
-            <div className="absolute inset-0 bg-[linear-gradient(270deg,color-mix(in_oklab,var(--navy-900)_95%,transparent)_0%,color-mix(in_oklab,var(--navy-900)_60%,transparent)_50%,color-mix(in_oklab,var(--navy-900)_10%,transparent)_85%)]" />
+            <div className="absolute inset-0 bg-[linear-gradient(270deg,color-mix(in_oklab,var(--navy-900)_95%,transparent)_0%,color-mix(in_oklab,var(--navy-900)_60%,transparent)_50%,color-mix(in_oklab,var(--navy-900)_10%,transparent)_85%)] max-md:bg-[linear-gradient(180deg,color-mix(in_oklab,var(--navy-900)_55%,transparent)_0%,color-mix(in_oklab,var(--navy-900)_75%,transparent)_55%,color-mix(in_oklab,var(--navy-900)_92%,transparent)_100%)]" />
           </div>
           <div className="relative flex max-w-[760px] flex-col gap-6">
             <h1 id="services-title" data-reveal className="h1 text-white">البرمجيات والذكاء الاصطناعي والسحابة والأمن والفرق المخصصة لمؤسسات الخليج</h1>
