@@ -1,7 +1,7 @@
 import type React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Check, Languages, Server, Activity, Code2, Sparkles, Cloud, ShieldCheck, Users } from "lucide-react";
+import { Activity, ArrowUpRight, Clock, Cloud, Code2, FileCheck, FileLock2, Handshake, KeyRound, Languages, Rocket, Server, ShieldCheck, Sparkles, Users, Wrench } from "lucide-react";
 import { Eyebrow, SectionHead, TextLink } from "@/components/ui";
 import { Portrait } from "@/components/LeaderCard";
 import { leaders, leaderHeading, leaderSub, leaderLocation } from "@/content/leaders";
@@ -129,8 +129,18 @@ const pillars = [
   { Icon: Activity, title: "نشغّل ما نبنيه", desc: "بعد الإطلاق نشغّل أنظمتك ونراقبها ونحسّنها، وفق اتفاقية خدمة واضحة." },
 ];
 const extras = [
-  { title: "كيف نتعاون", items: ["مشاريع بتكلفة ثابتة", "الوقت والمواد", "فرق مخصصة", "الصيانة والدعم (AMC)"] },
-  { title: "آمن افتراضيًا", items: ["استضافة داخل المنطقة أو في مقرك", "تشفير ودخول موحد وسجلات تدقيق", "اتفاقيات عدم الإفصاح وحماية الملكية الفكرية كمعيار", "إعداد سريع لفريقك"] },
+  { title: "كيف نتعاون", Icon: Handshake, href: "/ar/services#engagements", more: "نماذج التعاون", items: [
+    { Icon: FileCheck, title: "مشاريع بتكلفة ثابتة", body: "مرحلة استكشاف قصيرة، ثم نطاق وجدول زمني وعرض سعر ثابت متفق عليه." },
+    { Icon: Clock, title: "الوقت والمواد", body: "تدفع مقابل ساعات العمل الفعلية بفاتورة شهرية مع تطور النطاق." },
+    { Icon: Users, title: "فرق مخصصة", body: "مهندسون ومصممون ومحللون يعملون على منتجك وحده." },
+    { Icon: Wrench, title: "الصيانة والدعم (AMC)", body: "عقد سنوي للإصلاحات والتحديثات والمراقبة بعد الإطلاق." },
+  ] },
+  { title: "آمن افتراضيًا", Icon: ShieldCheck, href: "/ar/legal#privacy", more: "حماية البيانات", items: [
+    { Icon: Server, title: "استضافة داخل المنطقة أو في مقرك", body: "مناطق السحابة في الإمارات أو السعودية، أو على خوادمك." },
+    { Icon: KeyRound, title: "تشفير ودخول موحد وسجلات تدقيق", body: "بيانات مشفرة ودخول موحد وسجل لكل إجراء." },
+    { Icon: FileLock2, title: "عدم الإفصاح وحماية الملكية الفكرية", body: "اتفاقية عدم إفصاح قبل مشاركة التفاصيل، والملكية الفكرية لما نبنيه لك." },
+    { Icon: Rocket, title: "إعداد سريع لفريقك", body: "تسليم وتدريب حتى يتمكن فريقك من تشغيل ما نبنيه." },
+  ] },
 ];
 
 export function WhyGulfNext() {
@@ -150,13 +160,30 @@ export function WhyGulfNext() {
             </li>
           ))}
         </ul>
-        <div className="grid gap-4 md:grid-cols-2">
+        {/* How we engage and Secure by default: two structured panels, each a 2 x 2 grid of icon items. */}
+        <div className="grid gap-6 lg:grid-cols-2">
           {extras.map((e) => (
-            <div key={e.title} data-reveal className="flex flex-col gap-4 border-t border-white/15 pt-6">
-              <h3 className="font-display text-lg font-semibold text-white">{e.title}</h3>
-              <ul className="grid gap-3 sm:grid-cols-2">
-                {e.items.map((t) => (
-                  <li key={t} className="flex items-center gap-2.5 text-[15px] text-white/85"><Check aria-hidden className="size-4 shrink-0 text-[#2FB7AE]" />{t}</li>
+            <div key={e.title} data-reveal className="flex flex-col rounded-sm border border-white/12 bg-white/[0.03]">
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-white/12 px-6 py-5 md:px-8">
+                <h3 className="flex items-center gap-3 font-display text-xl font-semibold text-white">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-sm bg-[#2FB7AE]/15 text-[#2FB7AE]"><e.Icon aria-hidden strokeWidth={1.6} className="size-5" /></span>
+                  {e.title}
+                </h3>
+                <Link href={e.href} className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#2FB7AE] hover:text-white">
+                  {e.more}<ArrowUpRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 -scale-x-100" />
+                </Link>
+              </div>
+              <ul className="grid sm:grid-cols-2">
+                {e.items.map(({ Icon, title, body }, i) => (
+                  <li key={title} className={`group flex gap-4 px-6 py-6 transition-colors duration-300 hover:bg-white/[0.04] md:px-8 ${i % 2 === 1 ? "sm:border-s sm:border-white/12" : ""} ${i > 0 ? "border-t border-white/12" : ""} ${i === 1 ? "sm:border-t-0" : ""}`}>
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-sm border border-white/15 text-[#2FB7AE] transition-colors duration-300 group-hover:border-[#2FB7AE] group-hover:bg-[#2FB7AE] group-hover:text-navy-900">
+                      <Icon aria-hidden strokeWidth={1.5} className="icon-draw size-5" />
+                    </span>
+                    <span className="flex flex-col gap-1.5">
+                      <span className="font-display text-[17px] leading-6 font-semibold text-white">{title}</span>
+                      <span className="text-[15px] leading-6 text-white/70">{body}</span>
+                    </span>
+                  </li>
                 ))}
               </ul>
             </div>

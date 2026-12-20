@@ -1,7 +1,7 @@
 import type React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Check, Languages, Server, Activity, Code2, Sparkles, Cloud, ShieldCheck, Users } from "lucide-react";
+import { Activity, ArrowUpRight, Clock, Cloud, Code2, FileCheck, FileLock2, Handshake, KeyRound, Languages, Rocket, Server, ShieldCheck, Sparkles, Users, Wrench } from "lucide-react";
 import { Eyebrow, SectionHead, TextLink } from "@/components/ui";
 import { Portrait } from "@/components/LeaderCard";
 import { leaders, leaderHeading, leaderSub } from "@/content/leaders";
@@ -124,8 +124,18 @@ const pillars = [
   { Icon: Activity, title: "We run what we build", desc: "After launch we operate, monitor and improve your systems, under a clear service agreement." },
 ];
 const extras = [
-  { title: "How we engage", items: ["Fixed cost projects", "Time and material", "Dedicated teams", "Maintenance and support (AMC)"] },
-  { title: "Secure by default", items: ["In region or on premise hosting", "Encryption, SSO and audit logs", "NDA and IP protection as standard", "Fast onboarding of your team"] },
+  { title: "How we engage", Icon: Handshake, href: "/services#engagements", more: "Engagement models", items: [
+    { Icon: FileCheck, title: "Fixed cost projects", body: "A short discovery, then an agreed scope, timeline and fixed quote." },
+    { Icon: Clock, title: "Time and material", body: "Pay for the hours worked, billed monthly, as the scope evolves." },
+    { Icon: Users, title: "Dedicated teams", body: "Engineers, designers and analysts who work only on your product." },
+    { Icon: Wrench, title: "Maintenance and support (AMC)", body: "An annual contract for fixes, updates and monitoring after launch." },
+  ] },
+  { title: "Secure by default", Icon: ShieldCheck, href: "/legal#privacy", more: "Data protection", items: [
+    { Icon: Server, title: "In region or on premise hosting", body: "UAE or KSA cloud regions, or your own servers." },
+    { Icon: KeyRound, title: "Encryption, SSO and audit logs", body: "Encrypted data, single sign on and a record of every action." },
+    { Icon: FileLock2, title: "NDA and IP protection", body: "An NDA before details are shared, and the IP for work we build is yours." },
+    { Icon: Rocket, title: "Fast onboarding of your team", body: "Handover and training so your people can run what we build." },
+  ] },
 ];
 
 export function WhyGulfNext() {
@@ -146,13 +156,30 @@ export function WhyGulfNext() {
             </li>
           ))}
         </ul>
-        <div className="grid gap-4 md:grid-cols-2">
+        {/* How we engage and Secure by default: two structured panels, each a 2 x 2 grid of icon items. */}
+        <div className="grid gap-6 lg:grid-cols-2">
           {extras.map((e) => (
-            <div key={e.title} data-reveal className="flex flex-col gap-4 border-t border-white/15 pt-6">
-              <h3 className="font-display text-lg font-semibold text-white">{e.title}</h3>
-              <ul className="grid gap-3 sm:grid-cols-2">
-                {e.items.map((t) => (
-                  <li key={t} className="flex items-center gap-2.5 text-[15px] text-white/85"><Check aria-hidden className="size-4 shrink-0 text-[#2FB7AE]" />{t}</li>
+            <div key={e.title} data-reveal className="flex flex-col rounded-sm border border-white/12 bg-white/[0.03]">
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-white/12 px-6 py-5 md:px-8">
+                <h3 className="flex items-center gap-3 font-display text-xl font-semibold text-white">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-sm bg-[#2FB7AE]/15 text-[#2FB7AE]"><e.Icon aria-hidden strokeWidth={1.6} className="size-5" /></span>
+                  {e.title}
+                </h3>
+                <Link href={e.href} className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#2FB7AE] hover:text-white">
+                  {e.more}<ArrowUpRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
+              </div>
+              <ul className="grid sm:grid-cols-2">
+                {e.items.map(({ Icon, title, body }, i) => (
+                  <li key={title} className={`group flex gap-4 px-6 py-6 transition-colors duration-300 hover:bg-white/[0.04] md:px-8 ${i % 2 === 1 ? "sm:border-l sm:border-white/12" : ""} ${i > 0 ? "border-t border-white/12" : ""} ${i === 1 ? "sm:border-t-0" : ""}`}>
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-sm border border-white/15 text-[#2FB7AE] transition-colors duration-300 group-hover:border-[#2FB7AE] group-hover:bg-[#2FB7AE] group-hover:text-navy-900">
+                      <Icon aria-hidden strokeWidth={1.5} className="icon-draw size-5" />
+                    </span>
+                    <span className="flex flex-col gap-1.5">
+                      <span className="font-display text-[17px] leading-6 font-semibold text-white">{title}</span>
+                      <span className="text-[15px] leading-6 text-white/70">{body}</span>
+                    </span>
+                  </li>
                 ))}
               </ul>
             </div>
