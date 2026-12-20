@@ -1,9 +1,6 @@
-"use client";
 import { HeroImage } from "@/components/HeroImage";
-import { motion, useReducedMotion } from "motion/react";
 import { Button } from "@/components/ui";
 
-const ease = [0.16, 1, 0.3, 1] as const;
 
 /**
  * Home hero (Round 2 brief): navy band, no generated artwork, no coordinate tags.
@@ -11,7 +8,6 @@ const ease = [0.16, 1, 0.3, 1] as const;
  * photograph or short muted video goes behind the navy overlay once the client supplies it.
  */
 export function Hero() {
-  const reduce = useReducedMotion();
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden bg-navy-900 text-white">
       {/* Dubai skyline. Priority load: it is the LCP image. */}
@@ -24,21 +20,20 @@ export function Hero() {
       <div className="container-x relative flex min-h-[100svh] flex-col justify-end gap-10 pt-40 pb-16 md:pb-24">
         <h1 id="hero-title" className="max-w-[920px] font-display text-[clamp(36px,4.8vw,64px)] leading-[1.08] font-semibold tracking-[-0.02em] text-white [text-shadow:0_2px_24px_rgb(11_31_58/0.45)]">
           <span className="block overflow-hidden pb-[0.06em]">
-            <motion.span className="block" initial={reduce ? false : { y: "100%" }} animate={{ y: 0 }} transition={{ duration: 0.6, ease }}>
+            <span className="hero-line block">
               AI, software, cloud and security for GCC enterprises.
-            </motion.span>
+            </span>
           </span>
         </h1>
-        <motion.div initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.4 }}
-          className="flex max-w-[560px] flex-col gap-7">
+        <div className="flex max-w-[560px] flex-col gap-7">
           <p className="text-[18px] leading-[30px] text-white/90 [text-shadow:0_1px_12px_rgb(11_31_58/0.6)]">
             Arabic first, with your data kept in the Gulf. We design it, build it and run it from Dubai and Riyadh.
           </p>
-          <div className="flex flex-wrap gap-3">
+          <div className="hero-rest flex flex-wrap gap-3">
             <Button href="/contact">Talk to us</Button>
             <Button href="/services" variant="ghost" icon="none">Our services</Button>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

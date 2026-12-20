@@ -9,8 +9,9 @@ import { indexable, orgJsonLd, websiteJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const heading = Instrument_Sans({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-heading", display: "swap" });
-const plexArabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "600", "700"], variable: "--font-plex-arabic", display: "swap" });
+// Arabic font: defined here so every element can use it; preloaded only by the Arabic layout.
+const plexArabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "600", "700"], variable: "--font-plex-arabic", display: "swap", preload: false });
+const heading = Instrument_Sans({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-heading", display: "swap", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

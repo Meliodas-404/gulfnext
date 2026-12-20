@@ -137,6 +137,9 @@ export function Nav() {
   // hides while scrolling down and returns as soon as the visitor scrolls up.
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
+  // On the home page the header is see-through over the full screen hero, then turns solid.
+  const isHome = /^\/(ar\/?)?$/.test(pathname);
+  const [overHero, setOverHero] = useState(isHome);
 
   useEffect(() => { setOpen(null); setMobile(false); }, [pathname]);
   useEffect(() => {
@@ -144,12 +147,13 @@ export function Nav() {
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 24);
+      setOverHero(isHome && y < window.innerHeight - 96);
       if (Math.abs(y - last) > 6) { setHidden(y > last && y > 240); last = y; }
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [isHome]);
   useEffect(() => { if (mobile) window.__lenis?.stop(); else window.__lenis?.start(); }, [mobile]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(null); };
@@ -182,12 +186,14 @@ export function Nav() {
   return (
     <header className={clsx("fixed inset-x-0 top-0 z-50 transition-transform duration-300 ease-out", hidden && !mobile && open === null ? "-translate-y-full" : "translate-y-0")}>
       <div className={clsx(
-        "border-b border-line bg-surface transition-shadow duration-300",
-        scrolled || mobile ? "shadow-[0_4px_16px_rgba(11,31,58,0.06)]" : "shadow-none",
+        "border-b transition-[background-color,border-color,box-shadow] duration-300",
+        overHero && !mobile && open === null
+          ? "header-clear border-transparent bg-transparent shadow-none"
+          : clsx("border-line bg-surface", scrolled || mobile ? "shadow-[0_4px_16px_rgba(11,31,58,0.06)]" : "shadow-none"),
       )}>
       {/* Three zones on one grid: brand | navigation | utilities. */}
       <nav aria-label={ar ? "القائمة الرئيسية" : "Main"} className={clsx("relative mx-auto grid max-w-[1440px] grid-cols-[1fr_auto] items-center gap-6 px-5 transition-[height] duration-500 xl:grid-cols-[1fr_auto_1fr] lg:px-8", "h-[72px] xl:px-[76px]")}>
-        <Link href={L("/", locale)} aria-label={ar ? "الصفحة الرئيسية لجلف نكست ديجيتال" : "GulfNext Digital home"} className="justify-self-start"><Logo /></Link>
+        <Link href={L("/", locale)} aria-label={ar ? "GulfNext Digital، الصفحة الرئيسية" : "GulfNext Digital home"} className="justify-self-start"><Logo /></Link>
 
         <ul className="hidden h-full items-center gap-1 xl:flex">
           {mainNav.map((item) => {

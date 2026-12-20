@@ -73,18 +73,16 @@ export function Platforms() {
           </div>
           <p className="max-w-[380px] text-[17px] leading-7 text-white/75">ثلاث منصات ذكاء اصطناعي، صُنعت في الخليج للأعمال التي تضع العربية أولًا.</p>
         </div>
-        <ul className="grid gap-4 lg:grid-cols-3">
+        <ul data-rise className="border-t border-white/15">
           {platforms.map((p, i) => {
             const name = arNames[p.name] ?? p.name;
             return (
-              <li key={p.name} data-reveal style={{ "--i": i } as React.CSSProperties}>
-                <Link href={L(p.href, "ar")} className="group flex h-full items-center gap-5 rounded-sm border border-white/15 bg-navy-700 p-6 transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-[#2FB7AE]">
-                  <Image src={p.logo} alt={`شعار ${name}`} width={56} height={56} className="size-14 shrink-0 rounded-sm" />
-                  <span className="flex flex-1 flex-col gap-1">
-                    <h3 className="font-display text-xl leading-7 font-semibold text-white">{name}</h3>
-                    <span className="text-sm leading-6 text-white/75">{arDesc[p.name] ?? p.desc}</span>
-                  </span>
-                  <ArrowUpRight aria-hidden className="size-5 shrink-0 text-[#2FB7AE] transition-transform duration-300 rtl:-scale-x-100 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5" />
+              <li key={p.name} style={{ "--i": i } as React.CSSProperties} className="border-b border-white/15">
+                <Link href={L(p.href, "ar")} className="group grid items-center gap-x-8 gap-y-3 py-8 md:grid-cols-[64px_minmax(0,1fr)_minmax(0,420px)_auto] md:py-10">
+                  <Image src={p.logo} alt="" width={64} height={64} className="size-14 rounded-sm transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:rotate-3 group-hover:scale-105 md:size-16" />
+                  <h3 className="font-display text-[clamp(28px,3.4vw,48px)] leading-tight font-semibold text-white transition-colors duration-300 group-hover:text-[#2FB7AE]">{name}</h3>
+                  <p className="text-[16px] leading-7 text-white/70">{arDesc[p.name] ?? p.desc}</p>
+                  <ArrowUpRight aria-hidden className="hidden size-7 -scale-x-100 text-white/50 transition-colors duration-300 group-hover:text-[#2FB7AE] md:block" />
                 </Link>
               </li>
             );
@@ -138,18 +136,17 @@ const extras = [
 export function WhyGulfNext() {
   return (
     <section id="why-gulfnext" aria-labelledby="why-title" className="relative scroll-mt-28 overflow-hidden bg-navy-900 text-white">
-      <Image src="/img/home-manifesto-dunes.webp" alt="" fill sizes="100vw" data-drift className="scale-110 object-cover opacity-60" />
       <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_oklab,var(--navy-900)_90%,transparent)_0%,color-mix(in_oklab,var(--navy-900)_60%,transparent)_45%,color-mix(in_oklab,var(--navy-900)_95%,transparent)_100%)]" />
       <div className="container-x section-y relative flex flex-col gap-14">
         <div className="flex flex-col gap-5">
           <h2 id="why-title" className="h2 max-w-[820px] text-white">شريك واحد، في المنطقة، وبلغتك.</h2>
         </div>
-        <ul className="grid gap-4 md:grid-cols-3">
+        <ul data-rise className="grid border-t border-white/20 md:grid-cols-3">
           {pillars.map(({ Icon, title, desc }, i) => (
-            <li key={title} data-reveal style={{ "--i": i } as React.CSSProperties} className="group flex flex-col gap-4 rounded-sm border border-white/15 bg-navy-700/80 p-7 transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-[#2FB7AE]/60">
-              <Icon aria-hidden strokeWidth={1.6} className="icon-draw size-7 text-[#2FB7AE]" />
-              <h3 className="font-display text-[22px] leading-8 font-semibold text-white">{title}</h3>
-              <p className="text-[15px] leading-6 text-white/75">{desc}</p>
+            <li key={title} style={{ "--i": i } as React.CSSProperties} className={`group flex flex-col gap-4 py-8 md:px-8 md:py-10 ${i > 0 ? "border-t border-white/20 md:border-t-0 md:border-s" : "md:ps-0"}`}>
+              <Icon aria-hidden strokeWidth={1.5} className="icon-draw size-9 text-[#2FB7AE]" />
+              <h3 className="font-display text-[26px] leading-9 font-semibold text-white">{title}</h3>
+              <p className="max-w-[340px] text-[16px] leading-7 text-white/75">{desc}</p>
             </li>
           ))}
         </ul>

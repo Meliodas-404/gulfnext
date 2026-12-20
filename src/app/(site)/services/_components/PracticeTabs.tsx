@@ -79,10 +79,10 @@ export function PracticeTabs() {
           {list.map((t, i) => (
             <li key={t.id} className={clsx("w-[78%] shrink-0 snap-start sm:w-[44%] lg:w-auto", i > 0 && (ar ? "border-s border-line" : "border-l border-line"))}>
               <a href={`#${t.id}`} onClick={(e) => go(e, t.id)}
-                className="group relative flex h-full items-center gap-4 px-5 py-6 transition-colors hover:bg-sand-100 lg:px-6">
+                className="group relative flex h-full items-center gap-4 px-5 py-6 transition-colors hover:bg-surface-2 lg:px-6">
                 <span aria-hidden className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-accent transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-x-100" />
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-sm border border-line text-accent">
-                  <t.Icon aria-hidden className="size-6" strokeWidth={1.5} />
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-sm border border-line text-accent transition-[transform,border-color] duration-300 group-hover:-translate-y-0.5 group-hover:border-accent">
+                  <t.Icon aria-hidden className="icon-draw size-6" strokeWidth={1.5} />
                 </span>
                 <span className="flex min-w-0 flex-col gap-0.5">
                   <span className="font-display text-[15px] leading-5 font-semibold text-fg">{t.name}</span>

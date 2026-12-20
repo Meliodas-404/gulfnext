@@ -143,11 +143,11 @@ export default function ServicesPage() {
         {practices.map((p, i) => {
           const Icon = practiceIcons[p.id];
           return (
-            <section key={p.id} id={p.id} aria-labelledby={`${p.id}-title`} className="scroll-mt-28">
-              <div className={clsx("container-x grid gap-8 py-16 md:py-20 lg:grid-cols-[260px_1fr] lg:gap-20", i > 0 && "border-t border-line")}>
+            <section key={p.id} id={p.id} aria-labelledby={`${p.id}-title`} className="group scroll-mt-28">
+              <div className={clsx("container-x grid gap-8 py-16 transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] md:py-20 lg:grid-cols-[260px_1fr] lg:gap-20 lg:group-hover:-translate-y-1", i > 0 && "border-t border-line")}>
                 <div data-reveal className="flex flex-col gap-5">
-                  <span className="flex size-16 items-center justify-center rounded-sm border border-line bg-surface text-accent">
-                    <Icon aria-hidden className="size-8" strokeWidth={1.5} />
+                  <span className="flex size-16 items-center justify-center rounded-sm border border-line bg-surface text-accent transition-colors duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-white">
+                    <Icon aria-hidden className="icon-draw size-8" strokeWidth={1.5} />
                   </span>
                   <p className="font-display text-lg font-semibold text-fg">{p.name}</p>
                 </div>
