@@ -2,7 +2,7 @@ import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
 import { HeroAr } from "./_home/Hero";
-import { Stats, Services, Platforms, Industries, WhyGulfNext, Faq, FinalCta, faqs } from "./_home/sections";
+import { Services, Platforms, Industries, WhyGulfNext, Faq, FinalCta, faqs } from "./_home/sections";
 
 export const metadata = pageMeta({
   title: "الذكاء الاصطناعي والبرمجيات والسحابة والأمن للخليج",
@@ -25,7 +25,6 @@ export default function HomeAr() {
     <>
       <JsonLd data={faqLd} />
       <HeroAr />
-      <Stats />
       <Services />
       <Platforms />
       <Industries />
