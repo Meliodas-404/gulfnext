@@ -10,10 +10,14 @@ export function HeroAr() {
   const reduce = useReducedMotion();
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden bg-navy-900 text-white">
-      {/* Dubai at night under a navy overlay, so the headline always reads. Priority load: it is the LCP image. */}
+      {/* Dubai skyline. Priority load: it is the LCP image. */}
       <HeroImage name="home-hero-skyline" position="52% 22%" />
-      <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_oklab,var(--navy-900)_55%,transparent)_0%,color-mix(in_oklab,var(--navy-900)_45%,transparent)_45%,color-mix(in_oklab,var(--navy-900)_92%,transparent)_100%)]" />
-      <div className="container-x relative flex min-h-[78svh] flex-col justify-end gap-10 pt-40 pb-16 md:pb-20">
+      {/* Glass blend instead of a flat tint: the photo stays crisp across the sky and tower, and turns into
+          frosted glass where the text sits. One masked backdrop blur layer, no extra images. */}
+      <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgb(11_31_58/0.28)_0%,rgb(11_31_58/0.05)_40%,rgb(11_31_58/0.35)_100%)]" />
+      <div aria-hidden className="hero-glass absolute inset-0 bg-[rgb(11_31_58/0.38)] backdrop-blur-[22px] backdrop-saturate-[1.4] [mask-image:linear-gradient(to_top_left,#000_30%,rgb(0_0_0/0.85)_45%,transparent_78%)] max-md:[mask-image:linear-gradient(to_top,#000_45%,transparent_85%)]" />
+      <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top_left,rgb(255_255_255/0.07)_0%,transparent_55%)] mix-blend-overlay" />
+      <div className="container-x relative flex min-h-[100svh] flex-col justify-end gap-10 pt-40 pb-16 md:pb-24">
         <h1 id="hero-title" className="max-w-[920px] font-display text-[clamp(34px,4.6vw,60px)] leading-[1.25] font-semibold text-white">
           <span className="block overflow-hidden pb-[0.1em]">
             <motion.span className="block" initial={reduce ? false : { y: "100%" }} animate={{ y: 0 }} transition={{ duration: 0.6, ease }}>
