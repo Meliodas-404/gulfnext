@@ -226,3 +226,37 @@ html.lenis, html.lenis body { height: auto; }
 }
 /* Latin fragments (phone numbers, emails, brand names) keep their own direction */
 [dir="rtl"] [dir="ltr"] { unicode-bidi: isolate; }
+
+/* ───────── Motion (Round 2 brief, section 3) ─────────
+   Rules: nothing ever starts invisible, everything runs on the compositor (transform and
+   opacity only), scroll effects use native scroll timelines (no JavaScript, no layout work),
+   and all of it switches off for "reduce motion". Browsers without scroll timelines simply
+   show the page as it is. */
+@keyframes page-fade { from { opacity: 0.4; } to { opacity: 1; } }
+@keyframes rise { from { opacity: 0.45; transform: translate3d(0, 22px, 0); } to { opacity: 1; transform: none; } }
+@keyframes drift { from { transform: translate3d(0, 28px, 0); } to { transform: translate3d(0, -28px, 0); } }
+@keyframes draw { from { stroke-dashoffset: 60; } to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-fade { animation: page-fade 0.25s ease-out both; }
+
+  @supports (animation-timeline: view()) {
+    /* Blocks rise gently as they enter; --i staggers items in a row by about 0.1 s of scroll. */
+    [data-reveal], [data-rise] > * {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 6%) entry calc(55% + var(--i, 0) * 6%);
+    }
+    /* Product screens and large photos move slightly slower than the page. */
+    [data-drift] {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+  }
+
+  /* Line icons redraw once when their block is hovered. */
+  .group:hover .icon-draw :is(path, circle, rect, line, polyline) {
+    stroke-dasharray: 60; animation: draw 0.7s cubic-bezier(.16,1,.3,1) both;
+  }
+}

@@ -14,7 +14,7 @@ declare global { interface Window { __lenis?: Lenis } }
  * Lenis smooth scrolling, driven by the GSAP ticker so ScrollTrigger stays in sync.
  * Also runs the site wide scroll animations on every route change:
  *  [data-reveal]          fade up when entering the viewport (batched, staggered)
- *  [data-parallax="0.2"]  vertical parallax, value = speed
+ *  [data-drift]           slow parallax, done in CSS with a native scroll timeline
  *  [data-count="38"]      count up numbers
  *  [data-words]           words light up as you scroll (manifesto)
  */
@@ -56,14 +56,6 @@ export function SmoothScroll() {
             loop.timeScale(1 + Math.min(Math.abs(v) / 300, 6) * (v < 0 ? -1 : 1));
             skew(gsap.utils.clamp(-12, 12, v / -200));
           },
-        });
-      });
-
-      gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
-        const speed = parseFloat(el.dataset.parallax || "0.2");
-        gsap.fromTo(el, { yPercent: -speed * 50 }, {
-          yPercent: speed * 50, ease: "none",
-          scrollTrigger: { trigger: el.parentElement || el, start: "top bottom", end: "bottom top", scrub: true },
         });
       });
 

@@ -41,7 +41,7 @@ export default function AboutPageAr() {
       {/* Hero */}
       <section aria-labelledby="about-title" className="relative flex min-h-[640px] items-end overflow-hidden bg-navy-900 pt-40 pb-20 lg:min-h-[760px] lg:pb-24">
         <div aria-hidden className="absolute inset-0 overflow-hidden">
-          <div data-parallax="0.15" className="absolute -inset-y-[10%] inset-x-0">
+          <div data-drift className="absolute -inset-y-[10%] inset-x-0">
             <Image src="/img/about-hero.webp" alt="" fill priority sizes="100vw" className="object-cover opacity-70" />
           </div>
           <div className="absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_oklab,var(--navy-900)_40%,transparent)_0%,color-mix(in_oklab,var(--navy-900)_80%,transparent)_55%,var(--navy-900)_100%)]" />

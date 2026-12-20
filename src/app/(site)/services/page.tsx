@@ -124,7 +124,7 @@ export default function ServicesPage() {
       <section aria-labelledby="services-title" className="p-2 md:p-3">
         <div className="relative flex min-h-[640px] flex-col justify-end overflow-hidden rounded-sm px-5 pt-32 pb-16 md:px-10 lg:h-[680px] lg:px-16">
           <div className="absolute inset-0 overflow-hidden" aria-hidden>
-            <div data-parallax="0.15" className="absolute -inset-y-[10%] inset-x-0">
+            <div data-drift className="absolute -inset-y-[10%] inset-x-0">
             </div>
             <div className="absolute inset-0 bg-[linear-gradient(90deg,color-mix(in_oklab,var(--navy-900)_95%,transparent)_0%,color-mix(in_oklab,var(--navy-900)_60%,transparent)_50%,color-mix(in_oklab,var(--navy-900)_10%,transparent)_85%)]" />
           </div>

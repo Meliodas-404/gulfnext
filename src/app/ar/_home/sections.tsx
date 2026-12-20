@@ -1,3 +1,4 @@
+import type React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Check, Languages, Server, Activity, Code2, Sparkles, Cloud, ShieldCheck, Users } from "lucide-react";
@@ -42,13 +43,13 @@ export function Services() {
     <section aria-labelledby="services-title" className="container-x section-y flex flex-col gap-12">
       <SectionHead eyebrow="" title={<span id="services-title">خمس ممارسات، وشريك واحد.</span>}
         aside={<p className="text-[17px] leading-7">نصمم نظامك ونبنيه ثم نشغّله لك. <TextLink href={L("/services", "ar")}>جميع الخدمات</TextLink></p>} />
-      <ul className="border-t border-line">
-        {practices.map((p) => {
+      <ul data-rise className="border-t border-line">
+        {practices.map((p, i) => {
           const { desc, Icon } = practiceDesc[p.id];
           return (
-            <li key={p.id} className="border-b border-line">
-              <Link href={L(`/services#${p.id}`, "ar")} className="group grid items-center gap-x-8 gap-y-2 py-7 md:grid-cols-[48px_minmax(0,320px)_1fr_auto]">
-                <Icon aria-hidden strokeWidth={1.5} className="size-8 text-accent transition-transform duration-300 group-hover:-translate-y-0.5" />
+            <li key={p.id} style={{ "--i": i } as React.CSSProperties} className="border-b border-line">
+              <Link href={L(`/services#${p.id}`, "ar")} className="group grid items-center gap-x-8 gap-y-2 py-7 transition-[padding] duration-300 hover:ps-2 md:grid-cols-[48px_minmax(0,320px)_1fr_auto]">
+                <Icon aria-hidden strokeWidth={1.5} className="icon-draw size-8 text-accent transition-transform duration-300 group-hover:-translate-y-0.5" />
                 <h3 className="font-display text-[22px] leading-8 font-semibold text-fg">{arNames[p.id] ?? p.name}</h3>
                 <p className="text-[16px] leading-7 text-muted">{desc}</p>
                 <ArrowUpRight aria-hidden className="hidden size-5 -scale-x-100 text-muted transition-colors duration-300 group-hover:text-accent md:block" />
@@ -68,17 +69,16 @@ export function Platforms() {
       <div className="container-x section-y flex flex-col gap-10">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="flex flex-col gap-5">
-            <span className="text-xs font-semibold text-[#2FB7AE]">منصاتنا</span>
             <h2 id="plat-title" className="h2 text-white">منتجات نبنيها ونشغّلها.</h2>
           </div>
           <p className="max-w-[380px] text-[17px] leading-7 text-white/75">ثلاث منصات ذكاء اصطناعي، صُنعت في الخليج للأعمال التي تضع العربية أولًا.</p>
         </div>
         <ul className="grid gap-4 lg:grid-cols-3">
-          {platforms.map((p) => {
+          {platforms.map((p, i) => {
             const name = arNames[p.name] ?? p.name;
             return (
-              <li key={p.name} data-reveal>
-                <Link href={L(p.href, "ar")} className="group flex h-full items-center gap-5 rounded-sm border border-white/15 bg-navy-700 p-6 transition-colors hover:border-[#2FB7AE]">
+              <li key={p.name} data-reveal style={{ "--i": i } as React.CSSProperties}>
+                <Link href={L(p.href, "ar")} className="group flex h-full items-center gap-5 rounded-sm border border-white/15 bg-navy-700 p-6 transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-[#2FB7AE]">
                   <Image src={p.logo} alt={`شعار ${name}`} width={56} height={56} className="size-14 shrink-0 rounded-sm" />
                   <span className="flex flex-1 flex-col gap-1">
                     <h3 className="font-display text-xl leading-7 font-semibold text-white">{name}</h3>
@@ -105,15 +105,15 @@ export function Industries() {
     <section aria-labelledby="ind-title" className="bg-surface-2">
       <div className="container-x section-y flex flex-col gap-12">
         <SectionHead eyebrow="القطاعات" title={<span id="ind-title">مصمم لقطاعك.</span>} aside={<TextLink href={L("/industries", "ar")}>جميع القطاعات</TextLink>} />
-        <ul className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-7">
-          {sectors.map((s) => {
+        <ul data-rise className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-7">
+          {sectors.map((s, i) => {
             const name = arNames[s.id] ?? s.name;
             return (
-              <li key={s.id} data-reveal>
+              <li key={s.id} style={{ "--i": i % 4 } as React.CSSProperties}>
                 <Link href={L(`/industries/${s.id}`, "ar")} className="group relative flex h-[220px] flex-col justify-end overflow-hidden rounded-sm p-4 lg:h-[300px]">
-                  <Image src={sectorImg[s.id]} alt={`${name} في الخليج`} fill sizes="(min-width:1024px) 14vw, (min-width:768px) 25vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <Image src={sectorImg[s.id]} alt={`${name} في الخليج`} fill sizes="(min-width:1024px) 14vw, (min-width:768px) 25vw, 50vw" className="object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-110" />
                   <div className="absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_oklab,var(--navy-900)_0%,transparent)_35%,color-mix(in_oklab,var(--navy-900)_90%,transparent)_100%)]" />
-                  <h3 className="relative font-display text-lg leading-7 font-semibold text-white">{name}</h3>
+                  <h3 className="relative font-display text-lg leading-7 font-semibold text-white transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-1.5">{name}</h3>
                 </Link>
               </li>
             );
@@ -138,16 +138,16 @@ const extras = [
 export function WhyGulfNext() {
   return (
     <section id="why-gulfnext" aria-labelledby="why-title" className="relative scroll-mt-28 overflow-hidden bg-navy-900 text-white">
-      <Image src="/img/home-manifesto-dunes.webp" alt="" fill sizes="100vw" data-parallax="0.1" className="scale-110 object-cover opacity-60" />
+      <Image src="/img/home-manifesto-dunes.webp" alt="" fill sizes="100vw" data-drift className="scale-110 object-cover opacity-60" />
       <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_oklab,var(--navy-900)_90%,transparent)_0%,color-mix(in_oklab,var(--navy-900)_60%,transparent)_45%,color-mix(in_oklab,var(--navy-900)_95%,transparent)_100%)]" />
       <div className="container-x section-y relative flex flex-col gap-14">
         <div className="flex flex-col gap-5">
           <h2 id="why-title" className="h2 max-w-[820px] text-white">شريك واحد، في المنطقة، وبلغتك.</h2>
         </div>
         <ul className="grid gap-4 md:grid-cols-3">
-          {pillars.map(({ Icon, title, desc }) => (
-            <li key={title} data-reveal className="flex flex-col gap-4 rounded-sm border border-white/15 bg-navy-700/80 p-7">
-              <Icon aria-hidden strokeWidth={1.6} className="size-7 text-[#2FB7AE]" />
+          {pillars.map(({ Icon, title, desc }, i) => (
+            <li key={title} data-reveal style={{ "--i": i } as React.CSSProperties} className="group flex flex-col gap-4 rounded-sm border border-white/15 bg-navy-700/80 p-7 transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-[#2FB7AE]/60">
+              <Icon aria-hidden strokeWidth={1.6} className="icon-draw size-7 text-[#2FB7AE]" />
               <h3 className="font-display text-[22px] leading-8 font-semibold text-white">{title}</h3>
               <p className="text-[15px] leading-6 text-white/75">{desc}</p>
             </li>

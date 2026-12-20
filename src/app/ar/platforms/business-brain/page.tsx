@@ -66,7 +66,7 @@ export default function BusinessBrainPageAr() {
       {/* Hero: photo backdrop, always dark, white text */}
       <section aria-labelledby="bb-hero" className="relative overflow-hidden bg-navy-900">
         <div aria-hidden className="absolute inset-0 overflow-hidden">
-          <div data-parallax="0.15" className="absolute -inset-y-[10%] inset-x-0">
+          <div data-drift className="absolute -inset-y-[10%] inset-x-0">
             <Image src="/img/bb-hero-ring.webp" alt="" fill priority sizes="100vw" className="object-cover object-top" />
           </div>
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,7,13,0.75)_0%,rgba(5,7,13,0.85)_60%,var(--navy-900)_100%)]" />
