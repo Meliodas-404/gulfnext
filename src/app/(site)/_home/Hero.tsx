@@ -15,7 +15,7 @@ export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden bg-navy-900 text-white">
       {/* Dubai at night under a navy overlay, so the headline always reads. Priority load: it is the LCP image. */}
-      <HeroImage name="home-hero-businessbay" position="55% 45%" />
+      <HeroImage name="home-hero-skyline" position="52% 22%" />
       <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_oklab,var(--navy-900)_55%,transparent)_0%,color-mix(in_oklab,var(--navy-900)_45%,transparent)_45%,color-mix(in_oklab,var(--navy-900)_92%,transparent)_100%)]" />
       <div className="container-x relative flex min-h-[78svh] flex-col justify-end gap-10 pt-40 pb-16 md:pb-20">
         <h1 id="hero-title" className="max-w-[920px] font-display text-[clamp(36px,4.8vw,64px)] leading-[1.08] font-semibold tracking-[-0.02em] text-white">
