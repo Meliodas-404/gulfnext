@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import { Button } from "@/components/ui";
 
@@ -8,8 +9,11 @@ const ease = [0.16, 1, 0.3, 1] as const;
 export function HeroAr() {
   const reduce = useReducedMotion();
   return (
-    <section aria-labelledby="hero-title" className="relative bg-navy-900 text-white">
-      <div className="container-x flex min-h-[78svh] flex-col justify-end gap-10 pt-40 pb-16 md:pb-20">
+    <section aria-labelledby="hero-title" className="relative overflow-hidden bg-navy-900 text-white">
+      {/* Dubai at night under a navy overlay, so the headline always reads. Priority load: it is the LCP image. */}
+      <Image src="/img/home-hero-dubai.webp" alt="" fill priority fetchPriority="high" quality={80} sizes="100vw" className="object-cover object-[50%_40%]" />
+      <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_oklab,var(--navy-900)_55%,transparent)_0%,color-mix(in_oklab,var(--navy-900)_45%,transparent)_45%,color-mix(in_oklab,var(--navy-900)_92%,transparent)_100%)]" />
+      <div className="container-x relative flex min-h-[78svh] flex-col justify-end gap-10 pt-40 pb-16 md:pb-20">
         <h1 id="hero-title" className="max-w-[920px] font-display text-[clamp(34px,4.6vw,60px)] leading-[1.25] font-semibold text-white">
           <span className="block overflow-hidden pb-[0.1em]">
             <motion.span className="block" initial={reduce ? false : { y: "100%" }} animate={{ y: 0 }} transition={{ duration: 0.6, ease }}>
