@@ -22,10 +22,36 @@ export function Footer() {
     <>
       {/* Slim partner banner above the footer (the full story lives on /partners) */}
       {!/^(\/ar)?\/partners$/.test(pathname) && (
-        <aside aria-label={tr("Partner programme", locale)} className="border-t border-line bg-sand-100">
-          <div className="container-x flex flex-col items-start justify-between gap-3 py-5 sm:flex-row sm:items-center">
-            <p className="text-[15px] text-body">{t.footer.partner} <span className="text-muted">{t.footer.partnerMuted}</span></p>
-            <Link href={L("/partners", locale)} className="text-sm font-semibold text-accent underline underline-offset-4 hover:text-primary-strong">{t.footer.partnerCta}</Link>
+        <aside aria-label={tr("Partner programme", locale)} className="partner-band relative isolate overflow-hidden bg-[#071629] text-white">
+          {/* Abstract brand light: coloured bands sweep in and converge into one beam behind the call to action. */}
+          <svg aria-hidden viewBox="0 0 1440 240" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 -z-10 size-full rtl:-scale-x-100">
+            <defs>
+              <linearGradient id="pb-teal" x1="0" x2="1"><stop offset="0" stopColor="#0B7A75" stopOpacity="0.95" /><stop offset="0.75" stopColor="#2FB7AE" stopOpacity="0.55" /><stop offset="1" stopColor="#2FB7AE" stopOpacity="0" /></linearGradient>
+              <linearGradient id="pb-gold" x1="0" x2="1"><stop offset="0" stopColor="#C8963E" stopOpacity="0.9" /><stop offset="0.7" stopColor="#E7B866" stopOpacity="0.5" /><stop offset="1" stopColor="#E7B866" stopOpacity="0" /></linearGradient>
+              <linearGradient id="pb-blue" x1="0" x2="1"><stop offset="0" stopColor="#1E4E8C" stopOpacity="0.95" /><stop offset="0.8" stopColor="#3B6FB6" stopOpacity="0.45" /><stop offset="1" stopColor="#3B6FB6" stopOpacity="0" /></linearGradient>
+              <linearGradient id="pb-mint" x1="0" x2="1"><stop offset="0" stopColor="#7FE0D6" stopOpacity="0.8" /><stop offset="1" stopColor="#7FE0D6" stopOpacity="0" /></linearGradient>
+              <linearGradient id="pb-beam" x1="0" x2="1"><stop offset="0" stopColor="#2FB7AE" stopOpacity="0" /><stop offset="0.45" stopColor="#2FB7AE" stopOpacity="0.55" /><stop offset="0.75" stopColor="#C8963E" stopOpacity="0.45" /><stop offset="1" stopColor="#3B6FB6" stopOpacity="0.5" /></linearGradient>
+              <filter id="pb-soft" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="4" /></filter>
+            </defs>
+            <g filter="url(#pb-soft)" className="partner-flow">
+              <path d="M-40 -30 C 380 -10, 640 70, 980 112 L 980 128 C 640 140, 380 130, -40 70 Z" fill="url(#pb-blue)" />
+              <path d="M-40 40 C 360 50, 640 92, 980 116 L 980 124 C 640 130, 360 120, -40 96 Z" fill="url(#pb-gold)" />
+              <path d="M-40 100 C 380 104, 660 114, 980 118 L 980 122 C 660 126, 380 136, -40 140 Z" fill="url(#pb-mint)" />
+              <path d="M-40 150 C 360 128, 640 126, 980 120 L 980 126 C 640 148, 360 190, -40 210 Z" fill="url(#pb-teal)" />
+              <path d="M-40 200 C 380 180, 640 150, 980 124 L 980 134 C 640 190, 380 250, -40 280 Z" fill="url(#pb-blue)" />
+            </g>
+            <rect x="760" y="108" width="720" height="24" fill="url(#pb-beam)" filter="url(#pb-soft)" />
+          </svg>
+          {/* Navy wash on the text side keeps the copy at full contrast over the colour. */}
+          <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(7_22_41/0)_0%,rgb(7_22_41/0.35)_40%,rgb(7_22_41/0.78)_100%)] rtl:bg-[linear-gradient(270deg,rgb(7_22_41/0)_0%,rgb(7_22_41/0.35)_40%,rgb(7_22_41/0.78)_100%)]" />
+          <div className="container-x flex min-h-[200px] flex-col items-start justify-center gap-6 py-12 md:flex-row md:items-center md:justify-end md:gap-12">
+            <p className="max-w-[520px] font-display text-[clamp(22px,2.2vw,30px)] leading-tight font-semibold text-white">
+              {t.footer.partner} <span className="font-normal text-white/75">{t.footer.partnerMuted}</span>
+            </p>
+            <Link href={L("/partners", locale)} className="group inline-flex shrink-0 items-center gap-2 rounded-sm bg-white px-6 py-3.5 text-[15px] font-semibold text-navy-900 transition-colors hover:bg-[#2FB7AE] hover:text-navy-900">
+              {t.footer.partnerCta.replace(/\s*[→←]\s*$/, "")}
+              <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1">→</span>
+            </Link>
           </div>
         </aside>
       )}
