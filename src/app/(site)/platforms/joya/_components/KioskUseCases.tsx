@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import clsx from "clsx";
 import { localeFromPath } from "@/lib/i18n";
 import { Building2, Landmark, HeartPulse, ShoppingBag, FileText, Briefcase, type LucideIcon } from "lucide-react";
+import { CHEVRON_PATH } from "@/components/brand";
 
 type UseCase = {
   title: string; desc: string; label: string; icon: LucideIcon;
@@ -58,7 +59,7 @@ export function KioskUseCases() {
       <div className="container-x flex flex-col items-center gap-16 lg:flex-row lg:gap-20">
         <div className="flex w-full flex-1 flex-col gap-10">
           <div data-reveal className="flex flex-col gap-5">
-            <span className="font-mono text-xs tracking-[0.16em] text-[#2FB7AE]">{t.eyebrow}</span>
+            <span className="font-mono text-xs tracking-[0.16em] text-[#43B2E5]">{t.eyebrow}</span>
             <h2 id="joya-kiosk" className="h2 text-white">{t.h2}</h2>
             <p className="max-w-[520px] text-[17px] leading-7 text-[#94a3b8]">
               {t.p}
@@ -78,15 +79,15 @@ export function KioskUseCases() {
                   onClick={() => setActive(i)}
                   className={clsx(
                     ar ? "flex items-center gap-4 border-b border-s-2 border-b-[var(--line)] px-4 py-5 text-start transition-colors duration-300" : "flex items-center gap-4 border-b border-l-2 border-b-[var(--line)] px-4 py-5 text-left transition-colors duration-300",
-                    on ? (ar ? "border-s-[#2FB7AE] bg-[#2FB7AE]/10" : "border-l-[#2FB7AE] bg-[#2FB7AE]/10") : (ar ? "border-s-transparent hover:bg-white/[0.03]" : "border-l-transparent hover:bg-white/[0.03]"),
+                    on ? (ar ? "border-s-[#43B2E5] bg-[#43B2E5]/10" : "border-l-[#43B2E5] bg-[#43B2E5]/10") : (ar ? "border-s-transparent hover:bg-white/[0.03]" : "border-l-transparent hover:bg-white/[0.03]"),
                   )}
                 >
-                  <Icon aria-hidden strokeWidth={1.7} className={clsx("size-[22px] shrink-0 transition-colors", on ? "text-[#2FB7AE]" : "text-[#64748b]")} />
+                  <Icon aria-hidden strokeWidth={1.7} className={clsx("size-[22px] shrink-0 transition-colors", on ? "text-[#43B2E5]" : "text-[#64748b]")} />
                   <span className="flex flex-1 flex-col gap-1">
                     <span className={clsx("font-display text-lg leading-[22px] font-bold", on ? "text-white" : "text-[#cbd5e1]")}>{u.title}</span>
                     <span className={clsx("text-sm leading-[18px]", on ? "text-[#94a3b8]" : "text-[#64748b]")}>{u.desc}</span>
                   </span>
-                  {on && <span className="font-mono text-[11px] text-[#2FB7AE]">{t.live}</span>}
+                  {on && <span className="font-mono text-[11px] text-[#43B2E5]">{t.live}</span>}
                 </button>
               );
             })}
@@ -97,7 +98,7 @@ export function KioskUseCases() {
         <div data-reveal className="flex w-full max-w-[440px] shrink-0 flex-col items-center">
           <div className="flex w-full max-w-[400px] flex-col rounded-sm border border-[var(--line-strong)] bg-[linear-gradient(180deg,#1a2233_0%,#0b0f18_100%)] p-4 shadow-[0_60px_120px_rgba(11,95,184,0.35)]">
             <div className="flex items-center justify-between px-1.5 pt-1 pb-3">
-              <svg aria-hidden width="12" height="17" viewBox="0 0 95 134"><path d="M0 0 L0 33 L53 67 L0 101 L0 134 L90 76 Q100 67 90 58 Z" fill="#2FB7AE" /></svg>
+              <svg aria-hidden width="12" height="17" viewBox="0 0 95 134"><path d={CHEVRON_PATH} fill="#43B2E5" /></svg>
               <span className="size-2 rounded-full bg-[#334155]" />
             </div>
             <div id="uc-panel" role="tabpanel" aria-labelledby={`uc-tab-${active}`} className="relative aspect-[368/600] w-full overflow-hidden rounded-sm">
@@ -130,7 +131,7 @@ export function KioskUseCases() {
                   {...(isArabic(a) ? { lang: "ar", dir: "rtl" } : {})}
                   className={clsx(
                     "flex flex-1 items-center justify-center rounded-sm p-3 text-center text-[13px] leading-4",
-                    i === 0 ? "bg-[#2FB7AE] font-semibold text-[var(--navy-900)]" : "border border-[var(--line-strong)] text-[#e2e8f0]",
+                    i === 0 ? "bg-[#43B2E5] font-semibold text-[var(--navy-900)]" : "border border-[var(--line-strong)] text-[#e2e8f0]",
                     isArabic(a) && "font-arabic",
                   )}>
                   {a}

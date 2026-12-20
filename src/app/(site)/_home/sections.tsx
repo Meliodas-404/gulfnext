@@ -102,9 +102,9 @@ export function Platforms() {
             <li key={p.name} style={{ "--i": i } as React.CSSProperties} className="border-b border-white/15">
               <Link href={p.href} className="group grid items-center gap-x-8 gap-y-3 py-8 md:grid-cols-[64px_minmax(0,1fr)_minmax(0,420px)_auto] md:py-10">
                 <Image src={p.logo} alt="" width={64} height={64} className="size-14 rounded-sm transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-rotate-3 group-hover:scale-105 md:size-16" />
-                <h3 className="font-display text-[clamp(28px,3.4vw,48px)] leading-none font-semibold text-white transition-colors duration-300 group-hover:text-[#2FB7AE]">{p.name}</h3>
+                <h3 className="font-display text-[clamp(28px,3.4vw,48px)] leading-none font-semibold text-white transition-colors duration-300 group-hover:text-[#43B2E5]">{p.name}</h3>
                 <p className="text-[16px] leading-6 text-white/70">{p.desc}</p>
-                <ArrowUpRight aria-hidden className="hidden size-7 text-white/50 transition-[transform,color] duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[#2FB7AE] md:block" />
+                <ArrowUpRight aria-hidden className="hidden size-7 text-white/50 transition-[transform,color] duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[#43B2E5] md:block" />
               </Link>
             </li>
           ))}
@@ -173,7 +173,7 @@ export function WhyGulfNext() {
         <ul data-rise className="grid border-t border-white/20 md:grid-cols-3">
           {pillars.map(({ Icon, title, desc }, i) => (
             <li key={title} style={{ "--i": i } as React.CSSProperties} className={`group flex flex-col gap-4 py-8 md:px-8 md:py-10 ${i > 0 ? "border-t border-white/20 md:border-t-0 md:border-l" : "md:pl-0"}`}>
-              <Icon aria-hidden strokeWidth={1.5} className="icon-draw size-9 text-[#2FB7AE]" />
+              <Icon aria-hidden strokeWidth={1.5} className="icon-draw size-9 text-[#43B2E5]" />
               <h3 className="font-display text-[26px] leading-8 font-semibold text-white">{title}</h3>
               <p className="max-w-[340px] text-[16px] leading-7 text-white/75">{desc}</p>
             </li>
@@ -185,17 +185,17 @@ export function WhyGulfNext() {
             <div key={e.title} data-reveal className="flex flex-col rounded-sm border border-white/12 bg-white/[0.03]">
               <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-white/12 px-6 py-5 md:px-8">
                 <h3 className="flex items-center gap-3 font-display text-xl font-semibold text-white">
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-sm bg-[#2FB7AE]/15 text-[#2FB7AE]"><e.Icon aria-hidden strokeWidth={1.6} className="size-5" /></span>
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-sm bg-[#43B2E5]/15 text-[#43B2E5]"><e.Icon aria-hidden strokeWidth={1.6} className="size-5" /></span>
                   {e.title}
                 </h3>
-                <Link href={e.href} className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#2FB7AE] hover:text-white">
+                <Link href={e.href} className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#43B2E5] hover:text-white">
                   {e.more}<ArrowUpRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
               </div>
               <ul className="grid sm:grid-cols-2">
                 {e.items.map(({ Icon, title, body }, i) => (
                   <li key={title} className={`group flex gap-4 px-6 py-6 transition-colors duration-300 hover:bg-white/[0.04] md:px-8 ${i % 2 === 1 ? "sm:border-l sm:border-white/12" : ""} ${i > 0 ? "border-t border-white/12" : ""} ${i === 1 ? "sm:border-t-0" : ""}`}>
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-sm border border-white/15 text-[#2FB7AE] transition-colors duration-300 group-hover:border-[#2FB7AE] group-hover:bg-[#2FB7AE] group-hover:text-navy-900">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-sm border border-white/15 text-[#43B2E5] transition-colors duration-300 group-hover:border-[#43B2E5] group-hover:bg-[#43B2E5] group-hover:text-navy-900">
                       <Icon aria-hidden strokeWidth={1.5} className="icon-draw size-5" />
                     </span>
                     <span className="flex flex-col gap-1.5">

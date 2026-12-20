@@ -41,7 +41,7 @@ export function BetoHero() {
               <Image src="/img/logo-beto.webp" alt="" width={36} height={36} className="size-9 rounded-sm" />
               <span className="font-mono text-xs tracking-[0.16em] text-primary">{t.tag}</span>
             </div>
-            <h1 id="beto-hero" className="h1 text-white">{t.h1a}<br /><span className="text-[#2FB7AE]">{t.h1b}</span></h1>
+            <h1 id="beto-hero" className="h1 text-white">{t.h1a}<br /><span className="text-[#43B2E5]">{t.h1b}</span></h1>
             <p className="lead max-w-[540px] text-[#F1EBDD]">{t.lead}</p>
             <ul className="flex flex-wrap gap-2.5">
               {t.chips.map((c) => (
@@ -65,10 +65,10 @@ export function BetoHero() {
           </motion.div>
           <motion.div
             aria-hidden
-            className="h-10 w-[300px] rounded-[50%] border-2 border-[#2FB7AE] md:w-[440px]"
-            animate={reduce ? undefined : { boxShadow: ["0 0 40px rgba(47,183,174,0.4)", "0 0 80px rgba(47,183,174,0.75)", "0 0 40px rgba(47,183,174,0.4)"] }}
+            className="h-10 w-[300px] rounded-[50%] border-2 border-[#43B2E5] md:w-[440px]"
+            animate={reduce ? undefined : { boxShadow: ["0 0 40px rgba(67,178,229,0.4)", "0 0 80px rgba(67,178,229,0.75)", "0 0 40px rgba(67,178,229,0.4)"] }}
             transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-            style={{ boxShadow: "0 0 60px rgba(47,183,174,0.6)" }}
+            style={{ boxShadow: "0 0 60px rgba(67,178,229,0.6)" }}
           />
         </div>
 

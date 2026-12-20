@@ -132,7 +132,7 @@ export default function AboutPageAr() {
             ))}
             <li data-reveal className="col-span-2 lg:col-span-1">
               <Link href="/ar/careers" className="group flex h-full min-h-[300px] flex-col justify-between rounded-sm bg-navy-900 p-7 text-white transition-colors hover:bg-navy-700">
-                <span className="text-sm font-semibold text-[#2FB7AE]">الوظائف</span>
+                <span className="text-sm font-semibold text-[#43B2E5]">الوظائف</span>
                 <span className="flex flex-col gap-4">
                   <span className="font-display text-[26px] leading-[34px] font-semibold">ابنِ معنا منصات الخليج القادمة.</span>
                   <span className="inline-flex items-center gap-2 text-[15px] font-semibold">اطّلع على الوظائف المتاحة <ArrowRight aria-hidden className="size-4 transition-transform duration-300 rtl:-scale-x-100 group-hover:-translate-x-1" /></span>

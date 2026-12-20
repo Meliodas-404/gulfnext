@@ -120,7 +120,7 @@ export default function AboutPage() {
             ))}
             <li data-reveal className="col-span-2 lg:col-span-1">
               <Link href="/careers" className="group flex h-full min-h-[300px] flex-col justify-between rounded-sm bg-navy-900 p-7 text-white transition-colors hover:bg-navy-700">
-                <span className="text-sm font-semibold text-[#2FB7AE]">Careers</span>
+                <span className="text-sm font-semibold text-[#43B2E5]">Careers</span>
                 <span className="flex flex-col gap-4">
                   <span className="font-display text-[26px] leading-[34px] font-semibold">Build the Gulf&apos;s next platforms with us.</span>
                   <span className="inline-flex items-center gap-2 text-[15px] font-semibold">See open roles <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-1" /></span>

@@ -64,7 +64,7 @@ export default async function ArIndustryPage({ params }: Params) {
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,color-mix(in_oklab,var(--navy-900)_92%,transparent)_0%,color-mix(in_oklab,var(--navy-900)_60%,transparent)_50%,color-mix(in_oklab,var(--navy-900)_15%,transparent)_100%)] max-md:bg-[color-mix(in_oklab,var(--navy-900)_75%,transparent)]" />
         <div className="container-x relative flex flex-col gap-6">
           <nav aria-label="مسار التنقل" className="flex items-center gap-2 text-sm text-white/70">
-            <Link href={L("/industries", "ar")} className="hover:text-white">القطاعات</Link><span aria-hidden>/</span><span className="text-[#2FB7AE]">{nm(s.id)}</span>
+            <Link href={L("/industries", "ar")} className="hover:text-white">القطاعات</Link><span aria-hidden>/</span><span className="text-[#43B2E5]">{nm(s.id)}</span>
           </nav>
           <h1 id="sector-title" data-reveal className="h1 max-w-[880px] text-white">{p.headline}</h1>
           <p data-reveal className="max-w-[600px] text-lg leading-[30px] text-white/85">{p.intro}</p>
@@ -99,7 +99,7 @@ export default async function ArIndustryPage({ params }: Params) {
           <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {p.solutions.map((x) => (
               <li key={x.t} data-reveal className="flex flex-col gap-3 rounded-sm border border-white/15 bg-navy-700 p-6">
-                <Check aria-hidden className="size-5 text-[#2FB7AE]" />
+                <Check aria-hidden className="size-5 text-[#43B2E5]" />
                 <h3 className="font-display text-xl font-semibold text-white">{x.t}</h3>
                 <p className="text-[15px] leading-6 text-white/75">{x.d}</p>
               </li>

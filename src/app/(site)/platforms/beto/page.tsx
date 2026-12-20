@@ -155,7 +155,7 @@ export default function BetoPage() {
             </li>
           ))}
         </ul>
-        <div data-reveal className="flex flex-col items-start gap-8 rounded-sm bg-[linear-gradient(120deg,#0B7A75_0%,var(--navy-900)_100%)] p-8 md:flex-row md:items-center md:justify-between md:p-16">
+        <div data-reveal className="flex flex-col items-start gap-8 rounded-sm bg-[linear-gradient(120deg,#0F6FA6_0%,var(--navy-900)_100%)] p-8 md:flex-row md:items-center md:justify-between md:p-16">
           <h2 id="beto-cta" className="h2 max-w-[640px] text-white">Own your AI, from day one.</h2>
           <Button href="/contact" variant="light" size="lg">Book a briefing</Button>
         </div>

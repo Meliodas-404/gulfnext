@@ -159,7 +159,7 @@ export default function BetoPageAr() {
             </li>
           ))}
         </ul>
-        <div data-reveal className="flex flex-col items-start gap-8 rounded-sm bg-[linear-gradient(240deg,#0B7A75_0%,var(--navy-900)_100%)] p-8 md:flex-row md:items-center md:justify-between md:p-16">
+        <div data-reveal className="flex flex-col items-start gap-8 rounded-sm bg-[linear-gradient(240deg,#0F6FA6_0%,var(--navy-900)_100%)] p-8 md:flex-row md:items-center md:justify-between md:p-16">
           <h2 id="beto-cta" className="h2 max-w-[640px] text-white">امتلك ذكاءك الاصطناعي، من اليوم الأول.</h2>
           <Button href={L("/contact", "ar")} variant="light" size="lg">احجز جلسة تعريفية</Button>
         </div>

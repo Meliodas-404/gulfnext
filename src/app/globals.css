@@ -5,8 +5,8 @@
   /* Brand palette (Dec 17 change brief). One theme only. */
   --navy-900: #0b1f3a;  /* header, hero and footer backgrounds, headings on light */
   --navy-700: #163559;  /* cards on dark sections, hover states */
-  --teal-600: #0b7a75;  /* primary buttons, links, active nav, icons */
-  --teal-400: #2fb7ae;  /* accents on dark backgrounds only */
+  --teal-600: #0f6fa6;  /* brand blue for buttons, links, icons on light (5.5:1 on white). Token name kept for compatibility. */
+  --teal-400: #43b2e5;  /* the logo blue: accents on dark backgrounds only (6.9:1 on navy) */
   --gold-500: #c8963e;  /* one highlight per section at most, never as text on light */
   --sand-50: #ffffff;   /* Round 2: page backgrounds are white; sand is accent only */
   --sand-100: #f4f6f9;  /* alternate sections: light grey */
@@ -28,7 +28,7 @@
   --accent: var(--teal-600);       /* 5.1:1 on sand-50 */
   --primary: var(--teal-600);
   --on-primary: #ffffff;
-  --primary-strong: #095f5b;       /* teal hover */
+  --primary-strong: #095c92;       /* blue hover */
   --highlight: var(--teal-600);    /* stat numbers on light (gold text fails contrast here) */
   --navy: #f4f6f9;                 /* legacy alias: soft alternate panel */
   --success: #15803d;
@@ -57,11 +57,11 @@
   --text-muted: #b8b1a3;      /* warm grey: 9.1:1 */
   --text-subtle: #b8b1a3;
   --ink: #faf7f0;
-  --accent: #2fb7ae;          /* teal 400: 8.4:1 */
+  --accent: #43b2e5;          /* logo blue on dark */
   --highlight: #c8963e;       /* gold 500: 7.2:1 */
-  --primary: #0b7a75;
+  --primary: #0F6FA6;
   --on-primary: #ffffff;
-  --primary-strong: #2fb7ae;
+  --primary-strong: #43B2E5;
   --navy: #121212;
   --glass: rgba(10, 10, 10, 0.82);
   color-scheme: dark;
@@ -182,7 +182,7 @@ html.lenis, html.lenis body { height: auto; }
 /* Glow wordmark (footer) follows the pointer via --mx / --my */
 .glow-word {
   color: transparent;
-  background-image: radial-gradient(circle at var(--mx, 38%) var(--my, 55%), #e6c07a 0%, #c8963e 6%, rgba(47,183,174,0.45) 16%, rgba(255,255,255,0.16) 30%, rgba(255,255,255,0.08) 100%);
+  background-image: radial-gradient(circle at var(--mx, 38%) var(--my, 55%), #e6c07a 0%, #c8963e 6%, rgba(67,178,229,0.45) 16%, rgba(255,255,255,0.16) 30%, rgba(255,255,255,0.08) 100%);
   -webkit-background-clip: text;
   background-clip: text;
 }
@@ -283,3 +283,8 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: no-preference) {
   .partner-flow { animation: partner-flow 14s ease-in-out infinite; transform-origin: 70% 50%; transform-box: fill-box; }
 }
+
+/* Official logo: dark artwork on light grounds, white artwork on dark grounds. */
+.brand-logo .logo-light { opacity: 0; }
+.brand-logo.is-light .logo-dark, :root[data-theme="dark"] .brand-logo .logo-dark, .header-clear .brand-logo .logo-dark { opacity: 0; }
+.brand-logo.is-light .logo-light, :root[data-theme="dark"] .brand-logo .logo-light, .header-clear .brand-logo .logo-light { opacity: 1; }

@@ -164,7 +164,7 @@ export default function JoyaPage() {
       </section>
 
       {/* Demo form CTA (brand gradient, white text in both themes) */}
-      <section aria-labelledby="joya-cta" className="bg-[linear-gradient(160deg,#0B7A75_0%,var(--navy-900)_70%)] pt-24 pb-16 lg:pt-40">
+      <section aria-labelledby="joya-cta" className="bg-[linear-gradient(160deg,#0F6FA6_0%,var(--navy-900)_70%)] pt-24 pb-16 lg:pt-40">
         <div className="container-x flex flex-col gap-12 lg:flex-row lg:gap-20">
           <div data-reveal className="flex flex-1 flex-col gap-7">
             <span className="font-mono text-xs tracking-[0.16em] text-[#F1EBDD]">[ SEE JOYA LIVE ]</span>
@@ -172,7 +172,7 @@ export default function JoyaPage() {
             <ol className="flex flex-col gap-4">
               {["Leave your details", "We call you within one working day", "Ask her anything, out loud or with a tap"].map((s, i) => (
                 <li key={s} className="flex items-center gap-3.5">
-                  <span className="font-mono text-[13px] text-[#2FB7AE]">0{i + 1}</span>
+                  <span className="font-mono text-[13px] text-[#43B2E5]">0{i + 1}</span>
                   <span className="text-base text-[#F1EBDD]">{s}</span>
                 </li>
               ))}

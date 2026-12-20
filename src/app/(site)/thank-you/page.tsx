@@ -39,7 +39,7 @@ export default function ThankYouPage() {
           <Button href="/case-studies" variant="secondary" icon="none">Read case studies</Button>
           {site.whatsapp && (
             <a href={site.whatsapp} target="_blank" rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-sm border border-[#0B7A75] bg-[#0E3B2E] px-[26px] py-4 text-[15px] font-semibold text-[#4ADE80] transition-colors hover:border-[#4ADE80]">
+              className="group inline-flex items-center gap-2 rounded-sm border border-[#0F6FA6] bg-[#0E3B2E] px-[26px] py-4 text-[15px] font-semibold text-[#4ADE80] transition-colors hover:border-[#4ADE80]">
               Chat on WhatsApp <ArrowUpRight aria-hidden className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
           )}

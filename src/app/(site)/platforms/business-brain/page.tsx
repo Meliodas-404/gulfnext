@@ -77,7 +77,7 @@ export default function BusinessBrainPage() {
             <Button href="/contact?intent=demo" variant="ghost" icon="none">Request pricing</Button>
           </div>
           <div data-reveal className="relative mt-6 aspect-[380/600] w-[300px] md:w-[380px]">
-            <Image src="/img/bb-shot-home.webp" alt="Business Brain home screen showing sales, cash and stock" fill sizes="380px" className="object-contain object-top drop-shadow-[0_30px_60px_rgba(47,183,174,0.25)]" />
+            <Image src="/img/bb-shot-home.webp" alt="Business Brain home screen showing sales, cash and stock" fill sizes="380px" className="object-contain object-top drop-shadow-[0_30px_60px_rgba(67,178,229,0.25)]" />
           </div>
         </div>
       </section>
@@ -171,7 +171,7 @@ export default function BusinessBrainPage() {
             </div>
             <IndustryModes />
           </div>
-          <div data-reveal className="flex flex-col justify-between gap-12 rounded-sm bg-[linear-gradient(160deg,#0B7A75_0%,var(--navy-900)_100%)] p-6 md:p-14 lg:flex-1">
+          <div data-reveal className="flex flex-col justify-between gap-12 rounded-sm bg-[linear-gradient(160deg,#0F6FA6_0%,var(--navy-900)_100%)] p-6 md:p-14 lg:flex-1">
             <Image src="/img/bb-orb-256.webp" alt="" width={72} height={72} className="size-[72px]" />
             <div className="flex flex-col gap-6">
               <p className="h2 text-white">See your company in one brain.</p>

@@ -31,5 +31,5 @@ export function TechIcon({ name }: { name: string }) {
   const b = brands[name];
   if (b) return <svg viewBox="0 0 24 24" className="size-[18px] shrink-0" aria-hidden fill={colourOnNavy(b.hex)}><path d={b.path} /></svg>;
   const G = generic[name];
-  return G ? <G aria-hidden className="size-[18px] shrink-0 text-[#2FB7AE]" strokeWidth={1.7} /> : null;
+  return G ? <G aria-hidden className="size-[18px] shrink-0 text-[#43B2E5]" strokeWidth={1.7} /> : null;
 }

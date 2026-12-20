@@ -258,7 +258,7 @@ export default function ServicesPage() {
             <ol className="flex flex-col gap-4">
               {["Tell us what you need", "A senior person replies within one working day", "Get a clear scope, timeline and quote"].map((t) => (
                 <li key={t} data-reveal className="flex items-center gap-4 text-base text-white/90">
-                  <span aria-hidden className="size-1.5 shrink-0 translate-y-[-2px] rounded-full bg-[#2FB7AE]" />{t}
+                  <span aria-hidden className="size-1.5 shrink-0 translate-y-[-2px] rounded-full bg-[#43B2E5]" />{t}
                 </li>
               ))}
             </ol>

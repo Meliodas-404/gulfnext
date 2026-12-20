@@ -275,7 +275,7 @@ export default function ArServicesPage() {
             <ol className="flex flex-col gap-4">
               {["أخبرنا بما تحتاجه", "يرد عليك مختص أول خلال يوم عمل واحد", "احصل على نطاق وجدول زمني وعرض سعر واضح"].map((t) => (
                 <li key={t} data-reveal className="flex items-center gap-4 text-base text-white/90">
-                  <span aria-hidden className="size-1.5 shrink-0 translate-y-[-2px] rounded-full bg-[#2FB7AE]" />{t}
+                  <span aria-hidden className="size-1.5 shrink-0 translate-y-[-2px] rounded-full bg-[#43B2E5]" />{t}
                 </li>
               ))}
             </ol>
