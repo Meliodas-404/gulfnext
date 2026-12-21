@@ -147,6 +147,11 @@ export default function ArticlePage() {
 
               <section aria-labelledby="models" className="flex scroll-mt-32 flex-col gap-6 border-t border-line pt-9">
                 <SectionTitle n="03" id="models">Private vs public models</SectionTitle>
+                <figure data-reveal className="flex flex-col gap-3">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-sand-100">
+                    <Image src="/img/article-models.webp" alt="A private AI server cabinet beside a window onto the public cloud" fill sizes="(min-width:1280px) 720px, 100vw" className="object-cover" />
+                  </div>
+                </figure>
                 <div data-reveal className="relative overflow-x-auto rounded-sm border border-line-strong">
                   <table className="w-full min-w-[480px] border-collapse text-left text-[15px] leading-[18px]">
                     <caption className="sr-only">Public vs private AI models compared</caption>

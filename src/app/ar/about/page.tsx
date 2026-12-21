@@ -33,6 +33,8 @@ const crumbLd = {
   ],
 };
 
+const whyImg = ["/img/eng-team.webp", "/img/why-arabic.webp", "/img/why-data.webp", "/img/sec-nda.webp", "/img/sec-onboard.webp", "/img/eng-fixed.webp"];
+
 export default function AboutPageAr() {
   return (
     <>
@@ -81,11 +83,11 @@ export default function AboutPageAr() {
 
       {/* Why GulfNext (old /why-us redirects here) */}
       <section id="why-gulfnext" aria-labelledby="why-title" className="scroll-mt-28 bg-navy-900 text-white">
-        <div className="container-x section-y grid gap-12 lg:grid-cols-[1fr_1.2fr]">
+        <div className="container-x section-y flex flex-col gap-12">
           <div className="flex flex-col gap-5">
             <h2 id="why-title" className="h2 text-white">لماذا تختارنا الفرق.</h2>
           </div>
-          <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
               ["شريك واحد", "التصميم والبناء والتشغيل بعقد واحد وفريق واحد."],
               ["العربية أولًا", "فرق ثنائية اللغة وذكاء اصطناعي مضبوط على اللهجة الخليجية."],
@@ -93,10 +95,13 @@ export default function AboutPageAr() {
               ["عدم الإفصاح وحماية الملكية الفكرية", "معيار ثابت في كل تعاون."],
               ["إعداد سريع", "فريق محدد يبدأ بسرعة ويتعلم طبيعة عملك."],
               ["تعاون مرن", "تكلفة ثابتة، أو الوقت والمواد، أو فرق مخصصة، أو الدعم."],
-            ].map(([t, d]) => (
-              <li key={t} data-reveal className="flex flex-col gap-1.5 border-t border-white/15 pt-5">
+            ].map(([t, d], i) => (
+              <li key={t} data-reveal className="group flex flex-col overflow-hidden rounded-sm border border-white/12 bg-white/[0.03] transition-[transform,border-color] duration-500 hover:-translate-y-1 hover:border-[#43B2E5]/50">
+                <div className="relative aspect-[16/10] overflow-hidden"><Image src={whyImg[i]} alt="" fill sizes="(min-width:1024px) 22vw, (min-width:640px) 45vw, 100vw" className="object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-110" /></div>
+                <div className="flex flex-col gap-1.5 p-5">
                 <h3 className="font-display text-lg font-semibold text-white">{t}</h3>
                 <p className="text-[15px] leading-6 text-white/75">{d}</p>
+              </div>
               </li>
             ))}
           </ul>

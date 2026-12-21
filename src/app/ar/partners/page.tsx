@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Figure } from "@/components/Figure";
 import { pageMeta } from "@/lib/seo";
 import { Button, Eyebrow } from "@/components/ui";
@@ -12,6 +13,8 @@ export const metadata = pageMeta({
 });
 
 const types = ["مكاملو الأنظمة", "موزعو تقنية المعلومات", "شركات الاستشارات الإدارية", "موردو السحابة والأجهزة", "مشغلو الاتصالات", "مكاملو الأكشاك والأنظمة السمعية والبصرية"];
+
+const typeImg = ["/img/partner-si.webp", "/img/partner-dist.webp", "/img/partner-consult.webp", "/img/partner-cloud.webp", "/img/partner-telecom.webp", "/img/partner-kiosk.webp"];
 
 const steps = [
   ["قدّم طلبك", "أرسل لنا استفسارًا قصيرًا."],
@@ -44,9 +47,13 @@ export default function PartnersPageAr() {
           <div className="flex flex-1 flex-col gap-7">
             <div data-reveal><Eyebrow>من نتشارك معهم</Eyebrow></div>
             <h2 id="who-title" data-reveal className="h2 text-fg">مصمم لهؤلاء الشركاء.</h2>
-            <ul data-reveal className="flex flex-wrap gap-2.5">
-              {types.map((t) => (
-                <li key={t} className="rounded-sm border border-line-strong px-[18px] py-3 text-[15px] leading-[18px] text-fg transition-colors hover:border-primary hover:text-accent">{t}</li>
+            <ul className="grid grid-cols-2 gap-3 md:grid-cols-3">
+              {types.map((t, i) => (
+                <li key={t} data-reveal className="group relative aspect-[4/3] overflow-hidden rounded-sm">
+                  <Image src={typeImg[i]} alt="" fill sizes="(min-width:768px) 20vw, 50vw" className="object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-110" />
+                  <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_35%,rgba(11,31,58,0.9)_100%)]" />
+                  <span className="absolute inset-x-3 bottom-3 text-[15px] leading-5 font-semibold text-white transition-transform duration-500 group-hover:-translate-y-1">{t}</span>
+                </li>
               ))}
             </ul>
           </div>

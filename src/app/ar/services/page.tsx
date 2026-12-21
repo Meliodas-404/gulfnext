@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { HeroImage } from "@/components/HeroImage";
 import { Figure } from "@/components/Figure";
 import clsx from "clsx";
@@ -86,6 +87,8 @@ const models = [
   { icon: Wrench, title: "الصيانة والدعم (AMC)", body: "عقد سنوي للإصلاحات والتحديثات والمراقبة والتحسينات الصغيرة بعد الإطلاق." },
 ];
 
+const stepImg = ["/img/step-discover.webp", "/img/step-pilot.webp", "/img/step-deploy.webp", "/img/step-scale.webp"];
+
 const steps = [
   { n: "01", t: "الاستكشاف", d: "مكالمة قصيرة لتحديد أهدافك وقيودك." },
   { n: "02", t: "التجربة", d: "نسخة تجريبية عاملة على محتواك، بالعربية والإنجليزية." },
@@ -161,12 +164,15 @@ export default function ArServicesPage() {
           const Icon = practiceIcons[p.id];
           return (
             <section key={p.id} id={p.id} aria-labelledby={`${p.id}-title`} className="group scroll-mt-28">
-              <div className={clsx("container-x grid gap-8 py-16 transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] md:py-20 lg:grid-cols-[260px_1fr] lg:gap-20 lg:group-hover:-translate-y-1", i > 0 && "border-t border-line")}>
+              <div className={clsx("container-x grid gap-8 py-16 transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] md:py-20 lg:grid-cols-[380px_1fr] lg:gap-16 lg:group-hover:-translate-y-1", i > 0 && "border-t border-line")}>
                 <div data-reveal className="flex flex-col gap-5">
                   <span className="flex size-16 items-center justify-center rounded-sm border border-line bg-surface text-accent transition-colors duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-white">
                     <Icon aria-hidden className="icon-draw size-8" strokeWidth={1.5} />
                   </span>
                   <p className="font-display text-lg font-semibold text-fg">{p.name}</p>
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-sm shadow-[0_24px_60px_rgba(11,31,58,0.15)]">
+                    <Image src={`/img/home-practice-${p.id}.webp`} alt="" fill sizes="(min-width:1024px) 380px, 100vw" className="object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-105" />
+                  </div>
                 </div>
                 <div className="flex min-w-0 flex-col gap-7">
                   <h2 id={`${p.id}-title`} data-reveal className="h2 text-fg">{p.title}</h2>
@@ -246,10 +252,16 @@ export default function ArServicesPage() {
             <h2 id="steps-title" className="h2 text-fg">كيف ينتقل المشروع من أول مكالمة إلى التشغيل</h2>
           </div>
           <ol className="grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-            {steps.map((s) => (
-              <li key={s.n} data-reveal className="group flex flex-col gap-3 border-t border-line pt-8 transition-colors hover:border-primary">
-                <h3 className=" font-display text-xl font-bold text-fg">{s.t}</h3>
-                <p className="text-base leading-6 text-muted">{s.d}</p>
+            {steps.map((s, i) => (
+              <li key={s.n} data-reveal className="group flex flex-col gap-4">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-sm">
+                  <Image src={stepImg[i]} alt="" fill sizes="(min-width:1024px) 25vw, (min-width:768px) 50vw, 100vw" className="object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-110" />
+                  <span className="absolute start-4 top-4 rounded-sm bg-navy-900/80 px-2.5 py-1 font-display text-sm font-semibold text-white backdrop-blur">{s.n}</span>
+                </div>
+                <div className="flex flex-col gap-2 border-t-2 border-line pt-4 transition-colors duration-300 group-hover:border-primary">
+                  <h3 className="font-display text-xl font-bold text-fg">{s.t}</h3>
+                  <p className="text-base leading-6 text-muted">{s.d}</p>
+                </div>
               </li>
             ))}
           </ol>

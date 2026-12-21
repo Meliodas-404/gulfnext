@@ -159,6 +159,11 @@ export default function ArticlePageAr() {
 
               <section aria-labelledby="models" className="flex scroll-mt-32 flex-col gap-6 border-t border-line pt-9">
                 <SectionTitle n="03" id="models">النماذج الخاصة مقابل العامة</SectionTitle>
+                <figure data-reveal className="flex flex-col gap-3">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm bg-sand-100">
+                    <Image src="/img/article-models.webp" alt="خزانة خوادم ذكاء اصطناعي خاصة بجوار نافذة تطل على السحابة العامة" fill sizes="(min-width:1280px) 720px, 100vw" className="object-cover" />
+                  </div>
+                </figure>
                 <div data-reveal className="relative overflow-x-auto rounded-sm border border-line-strong">
                   <table className="w-full min-w-[480px] border-collapse text-start text-[15px] leading-[18px]">
                     <caption className="sr-only">مقارنة بين نماذج الذكاء الاصطناعي العامة والخاصة</caption>

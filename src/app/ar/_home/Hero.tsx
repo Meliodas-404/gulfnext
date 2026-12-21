@@ -1,3 +1,4 @@
+import { HeroVideo } from "@/components/HeroVideo";
 import { HeroImage } from "@/components/HeroImage";
 import { Button } from "@/components/ui";
 
@@ -8,6 +9,7 @@ export function HeroAr() {
     <section aria-labelledby="hero-title" className="relative overflow-hidden bg-navy-900 text-white">
       {/* Dubai skyline. Priority load: it is the LCP image. */}
       <HeroImage name="home-hero-skyline" position="52% 22%" />
+      <HeroVideo name="home-hero" position="52% 22%" />
       {/* Glass blend instead of a flat tint: the photo stays crisp across the sky and tower, and turns into
           frosted glass where the text sits. One masked backdrop blur layer, no extra images. */}
       <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgb(11_31_58/0.18)_0%,transparent_35%,rgb(11_31_58/0.22)_100%)]" />
