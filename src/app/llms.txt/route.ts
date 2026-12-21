@@ -20,11 +20,11 @@ export function GET() {
 - Social: ${socials.map((s) => s.href).join(" · ")}
 
 ## Services
-- [Software development](${u}/services#software): web, mobile and enterprise apps; ERP and CRM; integrations with UAE Pass, Nafath and ZATCA e invoicing
-- [AI and automation](${u}/services#ai): Arabic NLP, OCR and speech, AI agents and copilots, digital humans, private LLM deployment
-- [Cloud solutions](${u}/services#cloud): migration to UAE and KSA regions, DevOps, Kubernetes, private GPU infrastructure, FinOps
-- [Cybersecurity](${u}/services#security): assessments, penetration testing, monitoring, PDPL and NCA compliance
-- [Dedicated remote teams](${u}/services#teams): engineers, project managers, UI/UX, data and BI specialists
+- [Software development](${u}/services/software): web, mobile and enterprise apps; ERP and CRM; integrations with UAE Pass, Nafath and ZATCA e invoicing
+- [AI and automation](${u}/services/ai): Arabic NLP, OCR and speech, AI agents and copilots, digital humans, private LLM deployment
+- [Cloud solutions](${u}/services/cloud): migration to UAE and KSA regions, DevOps, Kubernetes, private GPU infrastructure, FinOps
+- [Cybersecurity](${u}/services/security): assessments, penetration testing, monitoring, PDPL and NCA compliance
+- [Dedicated remote teams](${u}/services/teams): engineers, project managers, UI/UX, data and BI specialists
 
 ## Platforms
 ${platforms.map((p) => `- [${p.name}](${u}${p.href}): ${p.desc}`).join("\n")}

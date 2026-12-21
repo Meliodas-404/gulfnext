@@ -4,11 +4,11 @@ export type SectorId = (typeof sectors)[number]["id"];
 export type Fit = { label: string; href: string };
 
 export const S = {
-  software: { label: "Software development", href: "/services#software" },
-  ai: { label: "AI & automation", href: "/services#ai" },
-  cloud: { label: "Cloud solutions", href: "/services#cloud" },
-  security: { label: "Cybersecurity", href: "/services#security" },
-  teams: { label: "Dedicated remote teams", href: "/services#teams" },
+  software: { label: "Software development", href: "/services/software" },
+  ai: { label: "AI & automation", href: "/services/ai" },
+  cloud: { label: "Cloud solutions", href: "/services/cloud" },
+  security: { label: "Cybersecurity", href: "/services/security" },
+  teams: { label: "Dedicated remote teams", href: "/services/teams" },
   joya: { label: "Joya", href: "/platforms/joya" },
   bb: { label: "Business Brain", href: "/platforms/business-brain" },
   beto: { label: "Beto", href: "/platforms/beto" },

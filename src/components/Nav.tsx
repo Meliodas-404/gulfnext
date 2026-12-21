@@ -162,7 +162,7 @@ export function Nav() {
   }, []);
 
   const menus = useMemo(() => {
-    const serviceItems: Item[] = practices.map((p, i) => ({ name: tr(p.id, locale) === p.id ? p.name : tr(p.id, locale), href: L(`/services#${p.id}`, locale), desc: ar ? arDesc[p.id] : practiceDescEn[i], Icon: practiceIcons[i] }));
+    const serviceItems: Item[] = practices.map((p, i) => ({ name: tr(p.id, locale) === p.id ? p.name : tr(p.id, locale), href: L(`/services/${p.id}`, locale), desc: ar ? arDesc[p.id] : practiceDescEn[i], Icon: practiceIcons[i] }));
     const industryItems: Item[] = sectors.map((x) => ({ name: ar ? tr(x.id, locale) : x.name, href: L(`/industries/${x.id}`, locale), desc: "", Icon: sectorIcons[x.id] }));
     const companyItems: Item[] = companyLinks.map(([name, href]) => ({ name: tr(name, locale), href: L(href, locale), desc: ar ? arDesc[name] : companyEn[name][0], Icon: companyEn[name][1] }));
     return {

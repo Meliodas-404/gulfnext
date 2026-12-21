@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { site, sectors } from "@/lib/site";
+import { site, sectors, practices } from "@/lib/site";
 
 export const routes = [
-  "/", "/services", "/industries", ...sectors.map((x) => `/industries/${x.id}`), "/about", "/about/leadership", "/contact", "/partners",
+  "/", "/services", ...practices.map((x) => `/services/${x.id}`), "/industries", ...sectors.map((x) => `/industries/${x.id}`), "/about", "/about/leadership", "/contact", "/partners",
   "/platforms/joya", "/platforms/business-brain", "/platforms/beto",
   "/case-studies",
   "/insights", "/insights/arabic-ai-2027",

@@ -168,6 +168,7 @@ export default function ServicesPage() {
                     ))}
                   </ul>
                   <div data-reveal className="flex flex-wrap items-center gap-8">
+                    <TextLink href={`/services/${p.id}`}>{`Explore ${p.name.toLowerCase()}`}</TextLink>
                     <TextLink href="#scope">Scope a {p.id === "teams" ? "team" : "project"}</TextLink>
                     <TextLink href="#engagements" className="text-body!">See engagement models</TextLink>
                   </div>

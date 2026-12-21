@@ -185,6 +185,7 @@ export default function ArServicesPage() {
                     ))}
                   </ul>
                   <div data-reveal className="flex flex-wrap items-center gap-8">
+                    <TextLink href={`/ar/services/${p.id}`}>{`اكتشف ${p.name}`}</TextLink>
                     <TextLink href="#scope">{p.id === "teams" ? "حدد فريقك" : "حدد مشروعك"}</TextLink>
                     <TextLink href="#engagements" className="text-body!">نماذج التعاقد</TextLink>
                   </div>

@@ -4,11 +4,11 @@ import { profiles as en, type Fit, type Profile, type SectorId } from "@/content
 /** Arabic labels for the shared services and platforms links; hrefs point at the /ar pages. */
 const f = (label: string, href: string): Fit => ({ label, href: L(href, "ar") });
 export const SA = {
-  software: f("تطوير البرمجيات", "/services#software"),
-  ai: f("الذكاء الاصطناعي والأتمتة", "/services#ai"),
-  cloud: f("الحلول السحابية", "/services#cloud"),
-  security: f("الأمن السيبراني", "/services#security"),
-  teams: f("فرق عمل مخصصة عن بُعد", "/services#teams"),
+  software: f("تطوير البرمجيات", "/services/software"),
+  ai: f("الذكاء الاصطناعي والأتمتة", "/services/ai"),
+  cloud: f("الحلول السحابية", "/services/cloud"),
+  security: f("الأمن السيبراني", "/services/security"),
+  teams: f("فرق عمل مخصصة عن بُعد", "/services/teams"),
   joya: f("جويا", "/platforms/joya"),
   bb: f("بزنس برين", "/platforms/business-brain"),
   beto: f("بيتو", "/platforms/beto"),

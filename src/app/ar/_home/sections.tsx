@@ -28,7 +28,7 @@ export function Stats() {
               const Icon = practiceDesc[p.id].Icon;
               return (
                 <li key={p.id}>
-                  <Link href={L(`/services#${p.id}`, "ar")} className="group inline-flex items-center gap-2 rounded-sm border border-line bg-surface-2 px-3 py-2 text-[14px] font-medium text-body transition-colors hover:border-accent hover:text-accent">
+                  <Link href={L(`/services/${p.id}`, "ar")} className="group inline-flex items-center gap-2 rounded-sm border border-line bg-surface-2 px-3 py-2 text-[14px] font-medium text-body transition-colors hover:border-accent hover:text-accent">
                     <Icon aria-hidden strokeWidth={1.6} className="icon-draw size-4 text-accent" />{arNames[p.id] ?? p.short}
                   </Link>
                 </li>
@@ -76,7 +76,7 @@ export function Services() {
           const { desc, Icon } = practiceDesc[p.id];
           return (
             <li key={p.id} data-idx={i} style={{ "--i": i } as React.CSSProperties} className="border-b border-line">
-              <Link href={L(`/services#${p.id}`, "ar")} className="group grid items-center gap-x-8 gap-y-2 py-7 transition-[padding] duration-300 hover:ps-2 md:grid-cols-[48px_minmax(0,220px)_1fr_auto]">
+              <Link href={L(`/services/${p.id}`, "ar")} className="group grid items-center gap-x-8 gap-y-2 py-7 transition-[padding] duration-300 hover:ps-2 md:grid-cols-[48px_minmax(0,220px)_1fr_auto]">
                 <Icon aria-hidden strokeWidth={1.5} className="icon-draw size-8 text-accent transition-transform duration-300 group-hover:-translate-y-0.5" />
                 <h3 className="font-display text-[22px] leading-8 font-semibold text-fg">{arNames[p.id] ?? p.name}</h3>
                 <p className="text-[16px] leading-7 text-muted">{desc}</p>
