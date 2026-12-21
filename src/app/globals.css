@@ -300,3 +300,6 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes wt-progress { from { width: 0; } to { width: 100%; } }
 .wt-progress { animation: wt-progress 4.2s linear both; }
 @media (prefers-reduced-motion: reduce) { .wt-progress { animation: none; width: 100%; } }
+@keyframes fx-progress { from { width: 0; } to { width: 100%; } }
+.fx-progress { animation: fx-progress linear both; }
+@media (prefers-reduced-motion: reduce) { .fx-progress { animation: none; width: 100%; } }

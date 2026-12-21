@@ -7,7 +7,7 @@ const ctx = await b.newContext({ viewport: { width: W, height: 1024 }, reducedMo
 await ctx.addInitScript(() => { localStorage.setItem("gn-consent", "{}"); sessionStorage.setItem("gn-loaded", "1"); });
 const p = await ctx.newPage();
 for (const r of routes) {
-  await p.goto("http://localhost:3000" + r, { waitUntil: "networkidle" });
+  await p.goto("http://localhost:3000" + r, { waitUntil: "load" }); await p.waitForTimeout(800);
   const res = await p.evaluate(() => {
     const W = document.documentElement.clientWidth;
     const over = [...document.querySelectorAll("body *")].filter((e) => { const rc = e.getBoundingClientRect(); return rc.width > 0 && (rc.right > W + 1 || rc.left < -1) && getComputedStyle(e).position !== "fixed"; })

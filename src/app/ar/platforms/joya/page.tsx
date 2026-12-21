@@ -1,3 +1,6 @@
+import { FeatureCycler } from "@/components/FeatureCycler";
+import { JoyaLive } from "@/components/JoyaLive";
+import { FlowSteps } from "@/components/FlowSteps";
 import { IndustryBands } from "@/components/IndustryBands";
 import { IndustryFeatures } from "@/components/IndustryFeatures";
 import { piCopy, joyaIndustries } from "@/content/productIndustries";
@@ -6,12 +9,11 @@ import { joyaCopy, joyaScenarios, playerLabels, joyaDevices } from "@/content/sc
 import Image from "next/image";
 import Link from "next/link";
 import { Languages, Globe, Mic, Eye, ListOrdered, ShoppingBag, BookOpen, RefreshCw, Settings, type LucideIcon } from "lucide-react";
-import clsx from "clsx";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { L } from "@/lib/i18n";
 import { JsonLd } from "@/components/JsonLd";
-import { Eyebrow, SectionHead } from "@/components/ui";
+import { Eyebrow } from "@/components/ui";
 import { JoyaHero } from "@/app/(site)/platforms/joya/_components/JoyaHero";
 import { ConversationChat, Faq, DemoForm } from "@/app/(site)/platforms/joya/_components/JoyaInteractive";
 
@@ -37,6 +39,8 @@ const features: { icon: LucideIcon; title: string; desc: string; hl?: boolean }[
   { icon: RefreshCw, title: "تعلم متكيف", desc: "يمكن حفظ الإجابات المفيدة التي تجدها، ليحصل عليها الزائر التالي فورًا." },
   { icon: Settings, title: "قابلة للتخصيص بالكامل", desc: "اختر صوتها ولغاتها وزيها وإعدادات الكاميرا ومعرفتها بما يناسب علامتك التجارية." },
 ];
+
+const says = ["مرحباً! Hello! أساعدك بالعربية أو الإنجليزية، كما تفضل.", "رحلات اليوم إلى الرياض في موعدها. هل أعرض لك لوحة المغادرة؟", "يسعدني ذلك. تحدث بشكل طبيعي وسأجيبك بصوت مسموع.", "صباح الخير! لاحظت قدومك. كيف أقدر أساعدك اليوم؟", "رقمك A 027 للشباك 3. الانتظار نحو 6 دقائق.", "للسفر، تشمل بطاقتنا البلاتينية دخول الصالات. هل تريد التفاصيل؟", "ساعات العمل من 9 صباحاً حتى 6 مساءً، من الأحد إلى الخميس.", "سؤال جيد. حفظت هذه الإجابة للزائر التالي.", "أتحدث بهذا الصوت، وأرتدي زيكم، وأتبع هوية علامتكم."];
 
 const deploy = [
   { n: "01", img: "/img/joya-deploy-kiosk.webp", title: "كشك أرضي", desc: "كاميرا وميكروفون وشاشة لمس وطابعة أرقام", alt: "جويا على كشك أرضي" },
@@ -89,20 +93,9 @@ export default function JoyaPageAr() {
       <JoyaHero />
 
       {/* Features */}
-      <section aria-labelledby="joya-features" className="section-y">
-        <div className="container-x flex flex-col gap-16">
-          <SectionHead eyebrow="ميزات ذكية" title={<span id="joya-features">مصممة للاستقبال.</span>} aside="تفهم كل زائر وتقدم له الإجابة الصحيحة." />
-          <ul className="grid border-t border-s border-line sm:grid-cols-2 lg:grid-cols-3">
-            {features.map((f) => (
-              <li key={f.title} data-reveal className={clsx("group flex flex-col gap-4 border-e border-b border-line p-7 transition-colors md:p-9", f.hl ? "bg-primary-strong" : "hover:bg-surface")}>
-                <f.icon aria-hidden strokeWidth={1.6} className={clsx("size-[26px] transition-transform duration-300 group-hover:-translate-y-0.5", f.hl ? "text-white" : "text-primary")} />
-                <h3 className={clsx("font-display text-xl leading-7 font-bold", f.hl ? "text-white" : "text-fg")}>{f.title}</h3>
-                <p className={clsx("text-[15px] leading-6", f.hl ? "text-[#F1EBDD]" : "text-muted")}>{f.desc}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <FeatureCycler id="joya-features" title="مصممة لاستقبال أذكى." lead="تفهم جويا ما يحتاجه كل زائر، وتتحدث معه بشكل طبيعي، وتوصله إلى الإجابة الصحيحة." img="/img/joya-kiosk-bd.webp" tag="جويا في مكتب الاستقبال" items={features.map((f, i) => ({ title: f.title, desc: f.desc, say: says[i] }))} />
+      <JoyaLive c={{"pill": "مباشر الآن", "title": "شاهد جويا مباشرة.", "lead": "تعمل جويا بالفعل في مكتب استقبال حقيقي. احجز عرضاً وسيعرضها فريقنا عليك على كشك أو على شاشتك، وهي تجيب عن منتجاتك وخدماتك ومكاتبك.", "steps": [["احجز عرضاً", "اترك بياناتك في صفحة التواصل."], ["نتصل بك", "يتصل بك فريقنا خلال يوم عمل واحد لتحديد موعد."], ["تحدث معها", "شاهد جويا تجيب عن أسئلة حول عملك."]], "cta": "احجز عرضاً", "href": "/ar/contact", "capAr": "أهلاً بك! كيف أقدر أساعدك اليوم؟", "capEn": "Welcome! How can I help you today?", "label": "جويا تتحدث مع زائر"}} />
+      <FlowSteps id="joya-how" title="من التحية إلى الإجابة الصحيحة." lead="كل زيارة تتبع المسار السهل نفسه، من لحظة الدخول حتى آخر سؤال." steps={[{"t": "يقترب الزائر", "d": "تلاحظ الكاميرا الاختيارية اقتراب شخص ما."}, {"t": "ترحيب دافئ", "d": "تلقي جويا التحية وتسأل كيف تساعد."}, {"t": "طرح سؤال", "d": "يتحدث الزائر بالعربية أو الإنجليزية، أو يلمس الشاشة."}, {"t": "جويا تفهم", "d": "تحدد ما يحتاجه وتجده."}, {"t": "إجابة واضحة", "d": "من معرفتك، مع رقم انتظار أو اتجاهات عند الحاجة."}]} />
 
       <ScenarioPlayer id="joya-scenarios" title={joyaCopy.ar.title} intro={joyaCopy.ar.intro} scenarios={joyaScenarios.ar} devices={joyaDevices.ar} labels={playerLabels.ar} />
       <IndustryBands id="joya-band" rtl title="أين تعمل جويا." more="اعرف المزيد" items={joyaIndustries.ar.map((x) => ({ id: x.id, name: x.label, desc: x.lead, href: `#joya-industries-${x.id}`, img: x.features[0].img }))} />
