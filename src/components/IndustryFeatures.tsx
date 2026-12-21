@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
 import {
   Landmark, GraduationCap, Building2, FileText, ShoppingBag, Truck, Factory, HardHat, HeartPulse, RadioTower, type LucideIcon,
@@ -18,11 +18,23 @@ export type IndustryTab = { id: string; label: string; icon: string; lead: strin
 export function IndustryFeatures({ id, title, intro, industries, tabsLabel, tall = false }: { id: string; title: string; intro: string; industries: IndustryTab[]; tabsLabel: string; tall?: boolean }) {
   const [ind, setInd] = useState(0);
   const [feat, setFeat] = useState(0);
+  const root = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const pick = (e: Event) => {
+      const key = (e as CustomEvent<string>).detail;
+      const i = industries.findIndex((x) => `${id}-${x.id}` === key);
+      if (i < 0) return;
+      setInd(i); setFeat(0);
+      root.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    window.addEventListener("industry-pick", pick);
+    return () => window.removeEventListener("industry-pick", pick);
+  }, [id, industries]);
   const cur = industries[ind];
   const f = cur.features[feat] ?? cur.features[0];
 
   return (
-    <section aria-labelledby={id} className="section-y bg-surface-2">
+    <section ref={root} id={`${id}-section`} aria-labelledby={id} className="section-y scroll-mt-20 bg-surface-2">
       <div className="container-x flex flex-col gap-10">
         <div data-reveal className="flex max-w-[720px] flex-col gap-4">
           <h2 id={id} className="h2 text-fg">{title}</h2>

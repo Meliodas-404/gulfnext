@@ -1,3 +1,4 @@
+import { IndustryBands } from "@/components/IndustryBands";
 import { IndustryFeatures } from "@/components/IndustryFeatures";
 import { piCopy, joyaIndustries } from "@/content/productIndustries";
 import { ScenarioPlayer } from "@/components/ScenarioPlayer";
@@ -104,6 +105,7 @@ export default function JoyaPageAr() {
       </section>
 
       <ScenarioPlayer id="joya-scenarios" title={joyaCopy.ar.title} intro={joyaCopy.ar.intro} scenarios={joyaScenarios.ar} devices={joyaDevices.ar} labels={playerLabels.ar} />
+      <IndustryBands id="joya-band" rtl title="أين تعمل جويا." more="اعرف المزيد" items={joyaIndustries.ar.map((x) => ({ id: x.id, name: x.label, desc: x.lead, href: `#joya-industries-${x.id}`, img: x.features[0].img }))} />
       <IndustryFeatures id="joya-industries" title={piCopy.joya.ar.title} intro={piCopy.joya.ar.intro} tabsLabel={piCopy.joya.ar.tabs} industries={joyaIndustries.ar} tall />
 
       {/* Conversation */}

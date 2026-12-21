@@ -11,7 +11,7 @@ type Item = { id: string; name: string; desc: string; href: string; img: string 
  * Full bleed industry band: the active sector's photo fills the section, sectors sit in
  * columns split by thin lines, and the active column opens to show its line and link.
  */
-export function IndustryBands({ title, items, more, all, allHref, rtl = false }: { title: string; items: Item[]; more: string; all: string; allHref: string; rtl?: boolean }) {
+export function IndustryBands({ id = "ind-title", title, items, more, all, allHref, rtl = false }: { id?: string; title: string; items: Item[]; more: string; all?: string; allHref?: string; rtl?: boolean }) {
   const [active, setActive] = useState(0);
   const row = useRef<HTMLUListElement>(null);
   const [edge, setEdge] = useState({ start: true, end: false });
@@ -35,17 +35,17 @@ export function IndustryBands({ title, items, more, all, allHref, rtl = false }:
   const Next = rtl ? ChevronLeft : ChevronRight;
 
   return (
-    <section aria-labelledby="ind-title" className="relative isolate overflow-hidden bg-navy-900 text-white">
+    <section aria-labelledby={id} className="relative isolate overflow-hidden bg-navy-900 text-white">
       {items.map((it, i) => (
         <Image key={it.id} src={it.img} alt="" aria-hidden fill sizes="100vw"
-          className={clsx("-z-10 object-cover transition-[opacity,transform] duration-[900ms] ease-[cubic-bezier(.16,1,.3,1)]", i === active ? "scale-100 opacity-100" : "scale-[1.04] opacity-0")} />
+          className={clsx("-z-10 object-cover object-[50%_35%] transition-[opacity,transform] duration-[900ms] ease-[cubic-bezier(.16,1,.3,1)]", i === active ? "scale-100 opacity-100" : "scale-[1.04] opacity-0")} />
       ))}
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(11,31,58,0.55)_0%,rgba(11,31,58,0.25)_40%,rgba(11,31,58,0.85)_100%)]" />
 
       <div className="container-x flex items-start justify-between gap-6 pt-16 lg:pt-20">
-        <h2 id="ind-title" className="font-display text-[clamp(48px,8vw,120px)] leading-[0.95] font-semibold tracking-[-0.03em] text-white/90">{title}</h2>
+        <h2 id={id} className="font-display text-[clamp(48px,8vw,120px)] leading-[0.95] font-semibold tracking-[-0.03em] text-white/90">{title}</h2>
         <div className="hidden items-center gap-2 pt-4 md:flex">
-          <Link href={allHref} className="me-3 text-sm font-medium text-white/85 underline-offset-4 hover:underline">{all}</Link>
+          {all && allHref && <Link href={allHref} className="me-3 text-sm font-medium text-white/85 underline-offset-4 hover:underline">{all}</Link>}
           <button type="button" aria-label="Previous" onClick={() => step(-1)} disabled={edge.start}
             className="grid size-11 place-items-center rounded-full border border-white/40 transition-colors hover:bg-white hover:text-navy-900 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-white"><Prev className="size-5" /></button>
           <button type="button" aria-label="Next" onClick={() => step(1)} disabled={edge.end}
@@ -66,10 +66,10 @@ export function IndustryBands({ title, items, more, all, allHref, rtl = false }:
                     {it.name}
                   </button>
                 </h3>
-                <div className={clsx("grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(.16,1,.3,1)]", on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
+                <div inert={!on} className={clsx("grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(.16,1,.3,1)]", on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
                   <div className="flex flex-col gap-5 overflow-hidden">
                     <p className="max-w-[360px] text-[16px] leading-7 text-white/90">{it.desc}</p>
-                    <Link href={it.href} tabIndex={on ? 0 : -1} className="group flex w-fit items-center gap-2 text-[18px] font-semibold text-[#43B2E5]">
+                    <Link href={it.href} scroll={!it.href.startsWith("#")} onClick={() => { if (it.href.startsWith("#")) window.dispatchEvent(new CustomEvent("industry-pick", { detail: it.href.slice(1) })); }} className="group flex w-fit items-center gap-2 text-[18px] font-semibold text-[#43B2E5]">
                       {more}<ArrowRight aria-hidden className="size-5 transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1" />
                     </Link>
                   </div>

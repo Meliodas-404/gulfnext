@@ -7,8 +7,8 @@ import { Portrait } from "@/components/LeaderCard";
 import { leaders, leaderHeading, leaderSub } from "@/content/leaders";
 import { platforms, practices, sectors, site } from "@/lib/site";
 import { HoverStage } from "@/components/HoverStage";
-import { IndustryBands } from "@/components/IndustryBands";
-import { profiles } from "@/content/industries";
+import { ProductExplorer } from "@/components/ProductExplorer";
+import { joyaIndustries, bbIndustries, betoIndustries } from "@/content/productIndustries";
 import { FaqList } from "@/components/FaqList";
 
 /* ───────── Proof strip: facts we can stand behind (client logos go here once we have permission) ───────── */
@@ -92,39 +92,38 @@ export function Services() {
 
 /* ───────── Our platforms ───────── */
 export function Platforms() {
+  const byId: Record<string, { ind: typeof joyaIndustries.en; tall?: boolean }> = {
+    joya: { ind: joyaIndustries.en, tall: true }, "business-brain": { ind: bbIndustries.en }, beto: { ind: betoIndustries.en },
+  };
   return (
-    <section id="platforms" aria-labelledby="plat-title" className="scroll-mt-28 bg-navy-900 text-white">
-      <div className="container-x section-y flex flex-col gap-10">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div className="flex flex-col gap-5">
-            <h2 id="plat-title" className="h2 text-white">Products we build and run.</h2>
-          </div>
-          <p className="max-w-[380px] text-[17px] leading-7 text-white/75">Three AI platforms, made in the Gulf for Arabic first businesses.</p>
-        </div>
-        {/* An editorial list, not cards: big names, one line each, the row lights up on hover. */}
-        <HoverStage dark images={platforms.map((p) => ({ src: `/img/home-platform-${p.href.split("/").pop()}.webp`, alt: "", caption: p.name }))}>
-        <ul data-rise className="border-t border-white/15">
-          {platforms.map((p, i) => (
-            <li key={p.name} data-idx={i} style={{ "--i": i } as React.CSSProperties} className="border-b border-white/15">
-              <Link href={p.href} className="group grid items-center gap-x-8 gap-y-3 py-8 md:grid-cols-[64px_minmax(0,1fr)_minmax(0,300px)_auto] md:py-10">
-                <Image src={p.logo} alt="" width={64} height={64} className="size-14 rounded-sm transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-rotate-3 group-hover:scale-105 md:size-16" />
-                <h3 className="font-display text-[clamp(28px,3.4vw,48px)] leading-none font-semibold text-white transition-colors duration-300 group-hover:text-[#43B2E5]">{p.name}</h3>
-                <p className="text-[16px] leading-6 text-white/70">{p.desc}</p>
-                <ArrowUpRight aria-hidden className="hidden size-7 text-white/50 transition-[transform,color] duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[#43B2E5] md:block" />
+    <ProductExplorer title={"Products we build and run."} intro={"Three AI platforms, made in the Gulf. Pick a product, then an industry, to see what it does there."} labels={{ products: "Products", industries: "Industries", step1: "Pick a product", step2: "Pick an industry", step3: "See what it does" }}
+      products={platforms.map((p) => { const k = p.href.split("/").pop()!; return { id: k, name: p.name, logo: p.logo, tagline: p.desc, href: p.href, cta: `Explore ${p.name}`, tall: byId[k].tall, industries: byId[k].ind }; })} />
+  );
+}
+
+const sectorImg: Record<string, string> = {
+  banking: "/img/case-bank.webp", government: "/img/ind-government.webp", "real-estate": "/img/ind-real-estate.webp",
+  healthcare: "/img/ind-healthcare.webp", retail: "/img/ind-retail.webp", hospitality: "/img/ind-hospitality.webp", logistics: "/img/case-port.webp",
+};
+
+export function Industries() {
+  return (
+    <section aria-labelledby="ind-title" className="bg-surface-2">
+      <div className="container-x section-y flex flex-col gap-12">
+        <SectionHead eyebrow="INDUSTRIES" title={<span id="ind-title">Built for your sector.</span>} aside={<TextLink href="/industries">All industries</TextLink>} />
+        <ul data-rise className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-7">
+          {sectors.map((s, i) => (
+            <li key={s.id} style={{ "--i": i % 4 } as React.CSSProperties}>
+              <Link href={`/industries/${s.id}`} className="group relative flex h-[220px] flex-col justify-end overflow-hidden rounded-sm p-4 lg:h-[300px]">
+                <Image src={sectorImg[s.id]} alt={`${s.name} in the GCC`} fill sizes="(min-width:1024px) 14vw, (min-width:768px) 25vw, 50vw" className="object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-110" />
+                <div className="absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_oklab,var(--navy-900)_0%,transparent)_35%,color-mix(in_oklab,var(--navy-900)_90%,transparent)_100%)]" />
+                <h3 className="relative font-display text-lg leading-6 font-semibold text-white transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-1.5">{s.name}</h3>
               </Link>
             </li>
           ))}
         </ul>
-        </HoverStage>
       </div>
     </section>
-  );
-}
-
-export function Industries() {
-  return (
-    <IndustryBands title="Industries" more="Learn more" all="All industries" allHref="/industries"
-      items={sectors.map((s) => ({ id: s.id, name: s.name, desc: profiles[s.id].intro, href: `/industries/${s.id}`, img: profiles[s.id].scene.src }))} />
   );
 }
 
@@ -149,6 +148,8 @@ const extras = [
   ] },
 ];
 
+const pillarImg = ["/img/why-arabic.webp", "/img/why-data.webp", "/img/why-run.webp"];
+
 export function WhyGulfNext() {
   return (
     <section id="why-gulfnext" aria-labelledby="why-title" className="relative scroll-mt-28 overflow-hidden bg-navy-900 text-white">
@@ -158,12 +159,20 @@ export function WhyGulfNext() {
           <h2 id="why-title" className="h2 max-w-[820px] text-white">One partner, in the region, in your language.</h2>
         </div>
         {/* Three open columns divided by rules instead of three identical boxes. */}
-        <ul data-rise className="grid border-t border-white/20 md:grid-cols-3">
+        <ul data-rise className="grid gap-5 md:grid-cols-3">
           {pillars.map(({ Icon, title, desc }, i) => (
-            <li key={title} style={{ "--i": i } as React.CSSProperties} className={`group flex flex-col gap-4 py-8 md:px-8 md:py-10 ${i > 0 ? "border-t border-white/20 md:border-t-0 md:border-l" : "md:pl-0"}`}>
-              <Icon aria-hidden strokeWidth={1.5} className="icon-draw size-9 text-[#43B2E5]" />
-              <h3 className="font-display text-[26px] leading-8 font-semibold text-white">{title}</h3>
-              <p className="max-w-[340px] text-[16px] leading-7 text-white/75">{desc}</p>
+            <li key={title} style={{ "--i": i } as React.CSSProperties} className="group flex flex-col overflow-hidden rounded-sm border border-white/12 bg-white/[0.03] transition-[transform,border-color] duration-500 hover:-translate-y-1.5 hover:border-[#43B2E5]/50">
+              <div className="relative aspect-[4/3] overflow-hidden">
+                <Image src={pillarImg[i]} alt="" fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-110" />
+                <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_70%,rgba(11,31,58,0.55)_100%)]" />
+                <span className="absolute start-6 bottom-0 flex size-12 translate-y-1/2 items-center justify-center rounded-sm bg-[#43B2E5] text-navy-900 shadow-[0_10px_30px_rgba(67,178,229,0.4)]">
+                  <Icon aria-hidden strokeWidth={1.7} className="icon-draw size-6" />
+                </span>
+              </div>
+              <div className="flex flex-col gap-3 px-6 pt-10 pb-8">
+                <h3 className="font-display text-[24px] leading-8 font-semibold text-white">{title}</h3>
+                <p className="text-[16px] leading-7 text-white/75">{desc}</p>
+              </div>
             </li>
           ))}
         </ul>
