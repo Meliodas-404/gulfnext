@@ -1,3 +1,5 @@
+import { ScenarioPlayer } from "@/components/ScenarioPlayer";
+import { bbCopy, bbScenarios, playerLabels } from "@/content/scenarios";
 import Image from "next/image";
 import clsx from "clsx";
 import { pageMeta } from "@/lib/seo";
@@ -166,6 +168,7 @@ export default function BusinessBrainPageAr() {
       </section>
 
       {/* Industry modes + CTA */}
+      <ScenarioPlayer id="bb-scenarios" title={bbCopy.ar.title} intro={bbCopy.ar.intro} scenarios={bbScenarios.ar} labels={playerLabels.ar} />
       <section aria-labelledby="bb-industry" className="p-3">
         <div className="flex flex-col gap-4 lg:flex-row">
           <div className="flex flex-col gap-8 rounded-sm border border-line p-6 md:p-14 lg:flex-[1.2]">

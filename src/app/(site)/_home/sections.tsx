@@ -6,6 +6,7 @@ import { Eyebrow, SectionHead, TextLink } from "@/components/ui";
 import { Portrait } from "@/components/LeaderCard";
 import { leaders, leaderHeading, leaderSub } from "@/content/leaders";
 import { platforms, practices, sectors, site } from "@/lib/site";
+import { HoverStage } from "@/components/HoverStage";
 import { FaqList } from "@/components/FaqList";
 
 /* ───────── Proof strip: facts we can stand behind (client logos go here once we have permission) ───────── */
@@ -66,12 +67,13 @@ export function Services() {
     <section aria-labelledby="services-title" className="container-x section-y flex flex-col gap-12">
       <SectionHead eyebrow="" title={<span id="services-title">Five practices, one partner.</span>}
         aside={<p className="text-[17px] leading-7">We design your system, build it, then run it for you. <TextLink href="/services">All services</TextLink></p>} />
+      <HoverStage images={practices.map((p) => ({ src: `/img/home-practice-${p.id}.webp`, alt: "", caption: p.name }))}>
       <ul data-rise className="border-t border-line">
         {practices.map((p, i) => {
           const { desc, Icon } = practiceDesc[p.id];
           return (
-            <li key={p.id} style={{ "--i": i } as React.CSSProperties} className="border-b border-line">
-              <Link href={`/services#${p.id}`} className="group grid items-center gap-x-8 gap-y-2 py-7 transition-[padding] duration-300 hover:ps-2 md:grid-cols-[48px_minmax(0,320px)_1fr_auto]">
+            <li key={p.id} data-idx={i} style={{ "--i": i } as React.CSSProperties} className="border-b border-line">
+              <Link href={`/services#${p.id}`} className="group grid items-center gap-x-8 gap-y-2 py-7 transition-[padding] duration-300 hover:ps-2 md:grid-cols-[48px_minmax(0,220px)_1fr_auto]">
                 <Icon aria-hidden strokeWidth={1.5} className="icon-draw size-8 text-accent transition-transform duration-300 group-hover:-translate-y-0.5" />
                 <h3 className="font-display text-[22px] leading-7 font-semibold text-fg">{p.name}</h3>
                 <p className="text-[16px] leading-6 text-muted">{desc}</p>
@@ -81,6 +83,7 @@ export function Services() {
           );
         })}
       </ul>
+      </HoverStage>
     </section>
   );
 }
@@ -97,10 +100,11 @@ export function Platforms() {
           <p className="max-w-[380px] text-[17px] leading-7 text-white/75">Three AI platforms, made in the Gulf for Arabic first businesses.</p>
         </div>
         {/* An editorial list, not cards: big names, one line each, the row lights up on hover. */}
+        <HoverStage dark images={platforms.map((p) => ({ src: `/img/home-platform-${p.href.split("/").pop()}.webp`, alt: "", caption: p.name }))}>
         <ul data-rise className="border-t border-white/15">
           {platforms.map((p, i) => (
-            <li key={p.name} style={{ "--i": i } as React.CSSProperties} className="border-b border-white/15">
-              <Link href={p.href} className="group grid items-center gap-x-8 gap-y-3 py-8 md:grid-cols-[64px_minmax(0,1fr)_minmax(0,420px)_auto] md:py-10">
+            <li key={p.name} data-idx={i} style={{ "--i": i } as React.CSSProperties} className="border-b border-white/15">
+              <Link href={p.href} className="group grid items-center gap-x-8 gap-y-3 py-8 md:grid-cols-[64px_minmax(0,1fr)_minmax(0,300px)_auto] md:py-10">
                 <Image src={p.logo} alt="" width={64} height={64} className="size-14 rounded-sm transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-rotate-3 group-hover:scale-105 md:size-16" />
                 <h3 className="font-display text-[clamp(28px,3.4vw,48px)] leading-none font-semibold text-white transition-colors duration-300 group-hover:text-[#43B2E5]">{p.name}</h3>
                 <p className="text-[16px] leading-6 text-white/70">{p.desc}</p>
@@ -109,6 +113,7 @@ export function Platforms() {
             </li>
           ))}
         </ul>
+        </HoverStage>
       </div>
     </section>
   );

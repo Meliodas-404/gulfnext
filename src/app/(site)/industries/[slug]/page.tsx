@@ -88,9 +88,13 @@ export default async function IndustryPage({ params }: Params) {
           <div className="flex flex-col gap-5">
             <h2 id="solutions-title" className="h2 max-w-[760px] text-white">How GulfNext helps {s.name.toLowerCase()}.</h2>
           </div>
+          <div data-reveal className="group relative aspect-[16/9] overflow-hidden rounded-sm md:aspect-[21/8]">
+            <div data-drift className="absolute -inset-y-[10%] inset-x-0"><Image src={`/img/solve-${s.id}.webp`} alt="" fill sizes="100vw" className="object-cover transition-transform duration-[2400ms] ease-out group-hover:scale-[1.04]" /></div>
+            <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgba(11,31,58,0.55)_0%,transparent_60%)] rtl:bg-[linear-gradient(270deg,rgba(11,31,58,0.55)_0%,transparent_60%)]" />
+          </div>
           <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {p.solutions.map((x) => (
-              <li key={x.t} data-reveal className="flex flex-col gap-3 rounded-sm border border-white/15 bg-navy-700 p-6">
+              <li key={x.t} data-reveal className="group flex flex-col gap-3 rounded-sm border border-white/15 bg-navy-700 p-6 transition-[transform,border-color,background-color] duration-300 hover:-translate-y-1 hover:border-[#43B2E5]/60 hover:bg-navy-700/70">
                 <Check aria-hidden className="size-5 text-[#43B2E5]" />
                 <h3 className="font-display text-xl font-semibold text-white">{x.t}</h3>
                 <p className="text-[15px] leading-6 text-white/75">{x.d}</p>

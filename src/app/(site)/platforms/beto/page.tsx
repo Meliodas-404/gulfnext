@@ -1,3 +1,5 @@
+import { ScenarioPlayer } from "@/components/ScenarioPlayer";
+import { betoCopy, betoScenarios, playerLabels } from "@/content/scenarios";
 import Image from "next/image";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -109,6 +111,7 @@ export default function BetoPage() {
         </div>
       </section>
 
+      <ScenarioPlayer id="beto-scenarios" title={betoCopy.en.title} intro={betoCopy.en.intro} scenarios={betoScenarios.en} labels={playerLabels.en} />
       {/* Knowledge hub demo */}
       <section id="knowledge" aria-labelledby="beto-kh" className="section-y">
         <div className="container-x flex flex-col items-center gap-12 lg:flex-row lg:gap-[72px]">

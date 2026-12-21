@@ -1,3 +1,5 @@
+import { ScenarioPlayer } from "@/components/ScenarioPlayer";
+import { bbCopy, bbScenarios, playerLabels } from "@/content/scenarios";
 import Image from "next/image";
 import clsx from "clsx";
 import { pageMeta } from "@/lib/seo";
@@ -161,6 +163,7 @@ export default function BusinessBrainPage() {
         </div>
       </section>
 
+      <ScenarioPlayer id="bb-scenarios" title={bbCopy.en.title} intro={bbCopy.en.intro} scenarios={bbScenarios.en} labels={playerLabels.en} />
       {/* Industry modes + CTA */}
       <section aria-labelledby="bb-industry" className="p-3">
         <div className="flex flex-col gap-4 lg:flex-row">

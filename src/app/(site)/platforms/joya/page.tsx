@@ -1,3 +1,5 @@
+import { ScenarioPlayer } from "@/components/ScenarioPlayer";
+import { joyaCopy, joyaScenarios, playerLabels, joyaDevices } from "@/content/scenarios";
 import Image from "next/image";
 import { Languages, Globe, Mic, Eye, ListOrdered, ShoppingBag, BookOpen, RefreshCw, Settings, type LucideIcon } from "lucide-react";
 import clsx from "clsx";
@@ -6,7 +8,6 @@ import { site } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
 import { Eyebrow, SectionHead } from "@/components/ui";
 import { JoyaHero } from "./_components/JoyaHero";
-import { KioskUseCases } from "./_components/KioskUseCases";
 import { ConversationChat, Faq, DemoForm } from "./_components/JoyaInteractive";
 import Link from "next/link";
 
@@ -96,7 +97,7 @@ export default function JoyaPage() {
         </div>
       </section>
 
-      <KioskUseCases />
+      <ScenarioPlayer id="joya-scenarios" title={joyaCopy.en.title} intro={joyaCopy.en.intro} scenarios={joyaScenarios.en} devices={joyaDevices.en} labels={playerLabels.en} />
 
       {/* Conversation */}
       <section id="conversation" aria-labelledby="joya-conv" className="section-y border-y border-line bg-surface">

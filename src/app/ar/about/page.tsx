@@ -19,8 +19,8 @@ export const metadata = pageMeta({
 });
 
 const agendas = [
-  { t: "استراتيجية الإمارات الوطنية للذكاء الاصطناعي 2031", d: "ذكاء اصطناعي بالعربية أولًا للخدمات الحكومية والخاصة." },
-  { t: "رؤية السعودية 2030", d: "تحول رقمي مع إبقاء البيانات داخل المملكة." },
+  { img: "/img/agenda-uae.webp", t: "استراتيجية الإمارات الوطنية للذكاء الاصطناعي 2031", d: "ذكاء اصطناعي بالعربية أولًا للخدمات الحكومية والخاصة." },
+  { img: "/img/agenda-ksa.webp", t: "رؤية السعودية 2030", d: "تحول رقمي مع إبقاء البيانات داخل المملكة." },
 ];
 
 const crumbLd = {
@@ -108,7 +108,8 @@ export default function AboutPageAr() {
         <SectionHead eyebrow="متوافقون مع الأجندات الوطنية" title={<span id="agendas-title">نبني نحو أهداف المنطقة.</span>} />
         <ul className="grid gap-4 md:grid-cols-2">
           {agendas.map((a) => (
-            <li key={a.t} data-reveal className="flex flex-col gap-2 border-t border-line pt-6">
+            <li key={a.t} data-reveal className="group flex flex-col gap-4">
+              <div className="relative aspect-[16/9] overflow-hidden rounded-sm"><Image src={a.img} alt="" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-105" /></div>
               <h3 className="font-display text-xl font-semibold text-fg">{a.t}</h3>
               <p className="text-[15px] leading-6 text-muted">{a.d}</p>
             </li>
