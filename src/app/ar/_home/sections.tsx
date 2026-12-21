@@ -8,6 +8,8 @@ import { leaders, leaderHeading, leaderSub, leaderLocation } from "@/content/lea
 import { platforms, practices, sectors, site } from "@/lib/site";
 import { arDesc, arNames, L } from "@/lib/i18n";
 import { HoverStage } from "@/components/HoverStage";
+import { IndustryBands } from "@/components/IndustryBands";
+import { profilesAr } from "@/content/industries.ar";
 import { FaqList } from "@/components/FaqList";
 
 /* ───────── Proof strip ───────── */
@@ -122,32 +124,10 @@ export function Platforms() {
   );
 }
 
-const sectorImg: Record<string, string> = {
-  banking: "/img/case-bank.webp", government: "/img/ind-government.webp", "real-estate": "/img/ind-real-estate.webp",
-  healthcare: "/img/ind-healthcare.webp", retail: "/img/ind-retail.webp", hospitality: "/img/ind-hospitality.webp", logistics: "/img/case-port.webp",
-};
-
 export function Industries() {
   return (
-    <section aria-labelledby="ind-title" className="bg-surface-2">
-      <div className="container-x section-y flex flex-col gap-12">
-        <SectionHead eyebrow="القطاعات" title={<span id="ind-title">مصمم لقطاعك.</span>} aside={<TextLink href={L("/industries", "ar")}>جميع القطاعات</TextLink>} />
-        <ul data-rise className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-7">
-          {sectors.map((s, i) => {
-            const name = arNames[s.id] ?? s.name;
-            return (
-              <li key={s.id} style={{ "--i": i % 4 } as React.CSSProperties}>
-                <Link href={L(`/industries/${s.id}`, "ar")} className="group relative flex h-[220px] flex-col justify-end overflow-hidden rounded-sm p-4 lg:h-[300px]">
-                  <Image src={sectorImg[s.id]} alt={`${name} في الخليج`} fill sizes="(min-width:1024px) 14vw, (min-width:768px) 25vw, 50vw" className="object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-110" />
-                  <div className="absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_oklab,var(--navy-900)_0%,transparent)_35%,color-mix(in_oklab,var(--navy-900)_90%,transparent)_100%)]" />
-                  <h3 className="relative font-display text-lg leading-7 font-semibold text-white transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-1.5">{name}</h3>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </section>
+    <IndustryBands rtl title="القطاعات" more="اعرف المزيد" all="جميع القطاعات" allHref={L("/industries", "ar")}
+      items={sectors.map((s) => ({ id: s.id, name: arNames[s.id] ?? s.name, desc: profilesAr[s.id].intro, href: L(`/industries/${s.id}`, "ar"), img: profilesAr[s.id].scene.src }))} />
   );
 }
 

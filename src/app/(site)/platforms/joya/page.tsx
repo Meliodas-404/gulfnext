@@ -1,3 +1,5 @@
+import { IndustryFeatures } from "@/components/IndustryFeatures";
+import { piCopy, joyaIndustries } from "@/content/productIndustries";
 import { ScenarioPlayer } from "@/components/ScenarioPlayer";
 import { joyaCopy, joyaScenarios, playerLabels, joyaDevices } from "@/content/scenarios";
 import Image from "next/image";
@@ -98,6 +100,7 @@ export default function JoyaPage() {
       </section>
 
       <ScenarioPlayer id="joya-scenarios" title={joyaCopy.en.title} intro={joyaCopy.en.intro} scenarios={joyaScenarios.en} devices={joyaDevices.en} labels={playerLabels.en} />
+      <IndustryFeatures id="joya-industries" title={piCopy.joya.en.title} intro={piCopy.joya.en.intro} tabsLabel={piCopy.joya.en.tabs} industries={joyaIndustries.en} tall />
 
       {/* Conversation */}
       <section id="conversation" aria-labelledby="joya-conv" className="section-y border-y border-line bg-surface">

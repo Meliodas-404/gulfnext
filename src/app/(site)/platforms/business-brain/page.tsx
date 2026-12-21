@@ -1,3 +1,7 @@
+import { WatchtowerDemo } from "@/components/WatchtowerDemo";
+import { watchtower } from "@/content/scenarios";
+import { IndustryFeatures } from "@/components/IndustryFeatures";
+import { piCopy, bbIndustries } from "@/content/productIndustries";
 import { ScenarioPlayer } from "@/components/ScenarioPlayer";
 import { bbCopy, bbScenarios, playerLabels } from "@/content/scenarios";
 import Image from "next/image";
@@ -163,7 +167,9 @@ export default function BusinessBrainPage() {
         </div>
       </section>
 
+      <WatchtowerDemo c={watchtower.en} />
       <ScenarioPlayer id="bb-scenarios" title={bbCopy.en.title} intro={bbCopy.en.intro} scenarios={bbScenarios.en} labels={playerLabels.en} />
+      <IndustryFeatures id="bb-industries" title={piCopy.bb.en.title} intro={piCopy.bb.en.intro} tabsLabel={piCopy.bb.en.tabs} industries={bbIndustries.en} />
       {/* Industry modes + CTA */}
       <section aria-labelledby="bb-industry" className="p-3">
         <div className="flex flex-col gap-4 lg:flex-row">

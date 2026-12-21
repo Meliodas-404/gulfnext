@@ -297,3 +297,6 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) { .scenario-msg, .scenario-img { animation: none; } }
 .hover-stage { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.4s cubic-bezier(.16,1,.3,1); }
 @media (prefers-reduced-motion: reduce) { .hover-stage { transform: none; } }
+@keyframes wt-progress { from { width: 0; } to { width: 100%; } }
+.wt-progress { animation: wt-progress 4.2s linear both; }
+@media (prefers-reduced-motion: reduce) { .wt-progress { animation: none; width: 100%; } }

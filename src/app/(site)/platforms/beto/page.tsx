@@ -1,3 +1,5 @@
+import { IndustryFeatures } from "@/components/IndustryFeatures";
+import { piCopy, betoIndustries } from "@/content/productIndustries";
 import { BetoLoop } from "@/components/BetoLoop";
 import { ScenarioPlayer } from "@/components/ScenarioPlayer";
 import { betoCopy, betoScenarios, playerLabels } from "@/content/scenarios";
@@ -113,6 +115,7 @@ export default function BetoPage() {
       </section>
 
       <ScenarioPlayer id="beto-scenarios" title={betoCopy.en.title} intro={betoCopy.en.intro} scenarios={betoScenarios.en} labels={playerLabels.en} />
+      <IndustryFeatures id="beto-industries" title={piCopy.beto.en.title} intro={piCopy.beto.en.intro} tabsLabel={piCopy.beto.en.tabs} industries={betoIndustries.en} />
       {/* Knowledge hub demo */}
       <section id="knowledge" aria-labelledby="beto-kh" className="section-y">
         <div className="container-x flex flex-col items-center gap-12 lg:flex-row lg:gap-[72px]">

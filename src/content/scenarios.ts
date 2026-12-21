@@ -91,3 +91,70 @@ export const betoScenarios: Record<Loc, Scenario[]> = {
       messages: [{ from: "user", text: "ما قائمة الخروج المستخدمة لجراحة اليوم الواحد؟" }, { from: "ai", text: "قائمة جراحة اليوم الواحد، الإصدار ٣، بخمس خطوات قبل الخروج.", sub: "المصدر: دليل التمريض" }, { from: "event", text: "بيانات المرضى لا تغادر المستشفى" }] },
   ],
 };
+
+import type { WatchtowerCopy } from "@/components/WatchtowerDemo";
+
+export const watchtower: Record<Loc, WatchtowerCopy> = {
+  en: {
+    title: "Last week's sales, in ten seconds.",
+    intro: "A CEO opens Watchtower on Sunday morning. The week is already summed up: what sold, where it dipped and what needs attention. A follow up question is one line in chat.",
+    note: "Illustrative example. Branch names and figures are not real data.",
+    steps: ["Open Watchtower", "Read the week", "Ask a question", "Act on it"],
+    tabWatch: "Watchtower", tabAsk: "Ask", head: "WATCHTOWER · ALL BRANCHES", range: "Last 7 days",
+    kpis: [
+      { label: "Sales", value: "AED 1.24M", delta: "8% vs prior week", up: true },
+      { label: "Orders", value: "3,412", delta: "5% vs prior week", up: true },
+      { label: "Cash collected", value: "AED 0.98M", delta: "3% vs prior week", up: false },
+    ],
+    days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], values: [152, 168, 171, 184, 139, 205, 221], chartLabel: "Daily sales, AED thousands",
+    branchesTitle: "Sales by branch", branches: [
+      { name: "Dubai", share: 92, delta: "+14%", up: true },
+      { name: "Abu Dhabi", share: 74, delta: "+9%", up: true },
+      { name: "Riyadh", share: 58, delta: "−6%", up: false },
+      { name: "Jeddah", share: 46, delta: "+2%", up: true },
+    ],
+    alertsTitle: "Needs your attention", alerts: [
+      { kind: "down", text: "Riyadh fell 18% on Thursday. Two promoters were off shift." },
+      { kind: "stock", text: "Three best sellers will run out in Jeddah by Tuesday." },
+    ],
+    ceo: "CEO", assistant: "BUSINESS BRAIN",
+    chat: [
+      { from: "user", text: "How were sales last week?" },
+      { from: "ai", text: "AED 1.24M, up 8% on the week before. Dubai led with +14%. Riyadh was the only branch down, mostly on Thursday. Team A in Dubai closed the most orders." },
+      { from: "user", text: "Thank Team A, and fix the Jeddah stock." },
+      { from: "event", text: "Thank you note sent to Team A" },
+      { from: "event", text: "Purchase order for Jeddah sent for your approval" },
+    ],
+  },
+  ar: {
+    title: "مبيعات الأسبوع الماضي في عشر ثوانٍ.",
+    intro: "يفتح الرئيس التنفيذي برج المراقبة صباح الأحد، فيجد الأسبوع ملخصاً: ما الذي بيع، وأين انخفضت المبيعات، وما الذي يحتاج إلى انتباهه. والسؤال التالي سطر واحد في المحادثة.",
+    note: "مثال توضيحي. أسماء الفروع والأرقام ليست بيانات حقيقية.",
+    steps: ["افتح برج المراقبة", "اقرأ الأسبوع", "اطرح سؤالاً", "اتخذ إجراءً"],
+    tabWatch: "برج المراقبة", tabAsk: "اسأل", head: "برج المراقبة · جميع الفروع", range: "آخر ٧ أيام",
+    kpis: [
+      { label: "المبيعات", value: "١٫٢٤ مليون درهم", delta: "٨٪ عن الأسبوع السابق", up: true },
+      { label: "الطلبات", value: "٣٬٤١٢", delta: "٥٪ عن الأسبوع السابق", up: true },
+      { label: "النقد المحصل", value: "٠٫٩٨ مليون درهم", delta: "٣٪ عن الأسبوع السابق", up: false },
+    ],
+    days: ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"], values: [152, 168, 171, 184, 139, 205, 221], chartLabel: "المبيعات اليومية بآلاف الدراهم",
+    branchesTitle: "المبيعات حسب الفرع", branches: [
+      { name: "دبي", share: 92, delta: "+١٤٪", up: true },
+      { name: "أبوظبي", share: 74, delta: "+٩٪", up: true },
+      { name: "الرياض", share: 58, delta: "−٦٪", up: false },
+      { name: "جدة", share: 46, delta: "+٢٪", up: true },
+    ],
+    alertsTitle: "يحتاج إلى انتباهك", alerts: [
+      { kind: "down", text: "انخفضت مبيعات الرياض ١٨٪ يوم الخميس بسبب غياب مندوبَين." },
+      { kind: "stock", text: "ثلاثة أصناف من الأكثر مبيعاً ستنفد في جدة بحلول الثلاثاء." },
+    ],
+    ceo: "الرئيس التنفيذي", assistant: "العقل التجاري",
+    chat: [
+      { from: "user", text: "كيف كانت المبيعات الأسبوع الماضي؟" },
+      { from: "ai", text: "١٫٢٤ مليون درهم، بزيادة ٨٪ عن الأسبوع السابق. تصدّرت دبي بزيادة ١٤٪، والرياض الفرع الوحيد المنخفض، خاصة يوم الخميس. الفريق A في دبي أنجز أكبر عدد من الطلبات." },
+      { from: "user", text: "اشكر الفريق A، وعالج مخزون جدة." },
+      { from: "event", text: "أُرسلت رسالة شكر إلى الفريق A" },
+      { from: "event", text: "أُرسل أمر شراء لجدة بانتظار موافقتك" },
+    ],
+  },
+};
