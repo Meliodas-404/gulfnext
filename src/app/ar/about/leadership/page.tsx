@@ -3,7 +3,7 @@ import { Figure } from "@/components/Figure";
 import { site, socials } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
 import { Button } from "@/components/ui";
-import { LeaderCard } from "@/components/LeaderCard";
+import { LeaderRail } from "@/components/LeaderRail";
 import { leaders, leaderHeading, leaderLocation } from "@/content/leaders";
 
 export const metadata = pageMeta({
@@ -58,11 +58,7 @@ export default function LeadershipPageAr() {
         </div>
       </section>
 
-      <section aria-label="الفريق القيادي" className="container-x section-y">
-        <ul className="grid gap-6 lg:grid-cols-2">
-          {leaders.map((l) => <li key={l.id} data-reveal><LeaderCard l={l} locale="ar" /></li>)}
-        </ul>
-      </section>
+      <LeaderRail leaders={leaders} locale="ar" title="فريق القيادة" intro="الأشخاص المسؤولون عن كل مشروع نصممه ونبنيه ونشغّله." />
 
       <section aria-labelledby="principles-title" className="bg-sand-100">
         <div className="container-x section-y flex flex-col gap-10">
