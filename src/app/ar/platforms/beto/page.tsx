@@ -1,3 +1,4 @@
+import { BetoLoop } from "@/components/BetoLoop";
 import { ScenarioPlayer } from "@/components/ScenarioPlayer";
 import { betoCopy, betoScenarios, playerLabels } from "@/content/scenarios";
 import Image from "next/image";
@@ -120,6 +121,7 @@ export default function BetoPageAr() {
       <section id="knowledge" aria-labelledby="beto-kh" className="section-y">
         <div className="container-x flex flex-col items-center gap-12 lg:flex-row lg:gap-[72px]">
           <div data-reveal className="flex flex-col gap-6 lg:w-[480px] lg:shrink-0">
+            <BetoLoop label="بيتو، مساعد الذكاء الاصطناعي الخاص، متحركاً" className="size-28 rounded-full shadow-[0_20px_60px_rgba(241,98,34,0.35)] ring-1 ring-white/10 md:size-36" />
             <Eyebrow>مركز المعرفة</Eyebrow>
             <h2 id="beto-kh" className="h2 text-fg">إجابات مع مصادرها.</h2>
             <p className="text-[17px] leading-7 text-muted">يقرأ مستنداتك ويستشهد بالصفحة الدقيقة.</p>
@@ -131,7 +133,7 @@ export default function BetoPageAr() {
               </p>
             </div>
             <div className="flex gap-3">
-              <Image src="/img/logo-beto.webp" alt="" width={32} height={32} className="size-8 shrink-0 rounded-sm" />
+              <BetoLoop className="size-9 shrink-0 rounded-full" />
               <div className="flex flex-1 flex-col gap-3 rounded-sm border border-line bg-bg p-4">
                 <p className="font-arabic text-[15px] leading-[26px] text-fg">
                   يستحق الموظف الجديد ٢٢ يوم عمل سنوياً بعد إكمال فترة التجربة البالغة ستة أشهر.
