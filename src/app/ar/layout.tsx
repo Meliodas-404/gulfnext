@@ -1,3 +1,4 @@
+import { MotionFX } from "@/components/MotionFX";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { LangDir } from "@/components/LangDir";
@@ -14,6 +15,7 @@ export default function ArabicLayout({ children }: { children: React.ReactNode }
       <LangDir lang="ar" />
       <Nav />
       <main id="main">{children}</main>
+      <MotionFX />
       <Footer />
     </div>
   );

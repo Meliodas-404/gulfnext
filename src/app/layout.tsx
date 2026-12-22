@@ -1,3 +1,4 @@
+import { LoadCurtain } from "@/components/LoadCurtain";
 import type { Metadata, Viewport } from "next";
 import { Inter, Instrument_Sans, IBM_Plex_Sans_Arabic } from "next/font/google";
 import "./globals.css";
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <SmoothScroll />
+        <LoadCurtain />
         {children}
         <CookieBanner />
         <Analytics />

@@ -139,7 +139,7 @@ export function ServiceDetail({ id, s, locale }: { id: ServiceId; s: ServicePage
             return (
               <li key={k} style={{ "--i": i } as React.CSSProperties}>
                 <Link href={L(`/industries/${k}`, locale)} className="group relative flex h-[220px] flex-col justify-end overflow-hidden rounded-sm p-5 lg:h-[280px]">
-                  <Image src={`/img/sector-${k}.webp`} alt="" fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-110" />
+                  <Image src={`/img/tile-${k}.webp`} alt="" fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-110" />
                   <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_35%,rgba(11,31,58,0.9)_100%)]" />
                   <span className="relative flex items-center gap-2 font-display text-lg font-semibold text-white">{nm(k, sec.name)}<ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1" /></span>
                 </Link>
