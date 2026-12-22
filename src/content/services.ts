@@ -16,7 +16,7 @@ export type ServicePage = {
   faqs: { q: string; a: string }[];
 };
 
-const im = (n: string) => `/img/svc-${n}.webp`;
+const im = (n: string) => `/img/hl-${n}.webp`;
 
 export const serviceIds: ServiceId[] = ["software", "ai", "cloud", "security", "teams"];
 

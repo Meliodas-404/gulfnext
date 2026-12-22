@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { Button } from "@/components/ui";
 import { TechIcon } from "@/components/TechIcon";
+import { BrandFrame } from "@/components/BrandFrame";
 import { FaqList } from "@/components/FaqList";
 import { platforms, practices, sectors } from "@/lib/site";
 import { L, arDesc, arNames } from "@/lib/i18n";
@@ -45,9 +46,8 @@ export function ServiceDetail({ id, s, locale }: { id: ServiceId; s: ServicePage
         <h2 id="svc-delivers" className="h2 text-fg">{c.delivers}</h2>
         {s.highlights.map((h, i) => (
           <div key={h.t} className="group grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
-            <div data-reveal className={`relative aspect-[4/3] overflow-hidden rounded-sm shadow-[0_30px_80px_rgba(11,31,58,0.15)] ${i % 2 ? "lg:order-2" : ""}`}>
-              <Image src={h.img} alt={h.alt} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-105" />
-              <span className="absolute start-5 top-5 rounded-sm bg-navy-900/80 px-3 py-1.5 font-display text-sm font-semibold text-white backdrop-blur">0{i + 1}</span>
+            <div data-reveal className={i % 2 ? "lg:order-2" : ""}>
+              <BrandFrame src={h.img} alt={h.alt} n={`0${i + 1}`} caption={h.points[0]} />
             </div>
             <div data-reveal className="flex flex-col gap-5">
               <h3 className="font-display text-[28px] leading-9 font-semibold text-fg md:text-[34px] md:leading-[42px]">{h.t}</h3>
@@ -86,10 +86,7 @@ export function ServiceDetail({ id, s, locale }: { id: ServiceId; s: ServicePage
         <ol className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {c.steps.map(([title, d], i) => (
             <li key={title} data-reveal className="group flex flex-col gap-4">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-sm">
-                <Image src={stepImg[i]} alt="" fill sizes="(min-width:1024px) 25vw, (min-width:768px) 50vw, 100vw" className="object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-110" />
-                <span className="absolute start-4 top-4 rounded-sm bg-navy-900/80 px-2.5 py-1 font-display text-sm font-semibold text-white backdrop-blur">0{i + 1}</span>
-              </div>
+              <BrandFrame src={stepImg[i]} alt="" n={`0${i + 1}`} sizes="(min-width:1024px) 25vw, (min-width:768px) 50vw, 100vw" />
               <div className="flex flex-col gap-2 border-t-2 border-line pt-4 transition-colors duration-300 group-hover:border-primary">
                 <h3 className="font-display text-xl font-bold text-fg">{title}</h3>
                 <p className="text-base leading-6 text-muted">{d}</p>
