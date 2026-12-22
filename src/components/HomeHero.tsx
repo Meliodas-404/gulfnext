@@ -18,11 +18,7 @@ export function HomeHero({ t }: { t: T }) {
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[46%] w-full object-cover object-[50%_62%] opacity-[0.22] mix-blend-screen [mask-image:linear-gradient(to_top,#000_10%,transparent_95%)]" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-40 bg-[linear-gradient(to_top,#050d1a,transparent)]" />
 
-      <div className="container-x relative flex min-h-[100svh] flex-col justify-between gap-10 pt-[120px] pb-10 md:pt-[140px] md:pb-12">
-        <span className="hero-rest inline-flex w-fit items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-[13px] text-white/80 backdrop-blur">
-          <span className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping rounded-full bg-[#43B2E5] opacity-60" /><span className="relative inline-flex size-2 rounded-full bg-[#43B2E5]" /></span>
-          {t.tag}
-        </span>
+      <div className="container-x relative flex min-h-[100svh] flex-col justify-end gap-10 pt-[120px] pb-10 md:pt-[140px] md:pb-12">
 
         <div className="flex flex-col gap-10">
           <h1 id="hero-title" className={`max-w-[1120px] font-display text-[clamp(42px,6.4vw,96px)] font-semibold text-white ${t.rtl ? "leading-[1.2]" : "leading-[1.02] tracking-[-0.03em]"}`}>

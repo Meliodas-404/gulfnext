@@ -1,9 +1,9 @@
 "use client";
 import Image from "next/image";
-import Link from "next/link";
+import { Button } from "@/components/ui";
 import { useState } from "react";
 import clsx from "clsx";
-import { ArrowUpRight, Landmark, GraduationCap, Building2, FileText, ShoppingBag, Truck, Factory, HardHat, HeartPulse, RadioTower, type LucideIcon } from "lucide-react";
+import { Landmark, GraduationCap, Building2, FileText, ShoppingBag, Truck, Factory, HardHat, HeartPulse, RadioTower, type LucideIcon } from "lucide-react";
 import type { IndustryTab } from "@/components/IndustryFeatures";
 
 const icons: Record<string, LucideIcon> = {
@@ -112,9 +112,7 @@ export function ProductExplorer({ title, intro, products, labels }: { title: str
                 );
               })}
             </ol>
-            <Link href={prod.href} className="group mt-2 inline-flex w-fit items-center gap-2 rounded-sm bg-[#43B2E5] px-5 py-3 text-[15px] font-semibold text-navy-900 transition-colors hover:bg-white">
-              {prod.cta}<ArrowUpRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100" />
-            </Link>
+            <div className="mt-2"><Button href={prod.href}>{prod.cta}</Button></div>
           </div>
         </div>
       </div>

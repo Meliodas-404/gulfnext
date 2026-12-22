@@ -400,3 +400,10 @@ html.lenis, html.lenis body { height: auto; }
   }
 }
 @keyframes ai-in-rtl { from { transform: translate3d(8%, 0, 0); } to { transform: none; } }
+/* AI control lens: nodes orbit the core; icons counter-rotate to stay upright */
+@keyframes ai-orbit { to { transform: rotate(360deg); } }
+@keyframes ai-counter { to { transform: rotate(-360deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .ai-orbit { animation: ai-orbit 70s linear infinite; }
+  .ai-orbit .ai-counter { animation: ai-counter 70s linear infinite; }
+}

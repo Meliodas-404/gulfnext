@@ -24,9 +24,17 @@ export default function Home() {
       <Hero />
       <Services />
       <AISection t={{
-        l1: "Artificial", l2: "Intelligence",
-        lead: "We find where AI creates real value in your business, then design, build and run it, in Arabic and English and on infrastructure you control.",
-        tags: ["AI AGENTS AND COPILOTS", "AI STRATEGY", "ARABIC NLP AND SPEECH", "DIGITAL HUMANS", "PRIVATE LLMS"],
+        tag: "GULFNEXT AI",
+        title: "AI that speaks Arabic and runs where your data lives.",
+        lead: "We find where AI creates real value, then design, build and run it, in Arabic and English and on infrastructure you control.",
+        you: "YOU", ai: "AI",
+        caps: [
+          { t: "AI agents and copilots", d: "Assistants that read your documents and systems, draft work and suggest next steps.", q: "Summarise this week's open purchase orders.", a: "12 open orders, 3 overdue. The largest is the steel order for Jeddah, due Thursday." },
+          { t: "Arabic NLP and speech", d: "Understanding Gulf Arabic text, documents and voice, alongside English.", q: "ما هي ساعات عمل الفرع يوم الجمعة؟", a: "يعمل الفرع يوم الجمعة من الساعة 4 عصراً حتى 9 مساءً." },
+          { t: "Digital humans", d: "Joya greets and helps visitors at kiosks and screens, in Arabic and English.", q: "Where is the admissions office?", a: "Building B, ground floor. I have sent the map to your phone." },
+          { t: "Private LLMs", d: "Models running in region or on your own servers with Beto, so data never leaves.", q: "What does our policy say about remote work?", a: "Up to two days a week with manager approval. Source: HR Policy, section 4.2." },
+          { t: "Workflow automation", d: "Routine steps move between systems on their own, with clear logs of what ran.", q: "Process today's supplier invoices.", a: "18 invoices matched to orders and posted. 2 need your review." },
+        ],
         a: ["Explore AI and automation", "/services/ai"], b: ["Meet Joya", "/platforms/joya"],
       }} />
       <Platforms />
