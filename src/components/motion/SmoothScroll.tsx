@@ -233,6 +233,48 @@ export function SmoothScroll() {
         });
       }
 
+
+      // 11. Contact: the choice cards flip in, the form and the offices swing in from opposite sides,
+      //     fields rise one by one, a light follows the pointer over the form, and the send button leans toward the pointer.
+      if (/^(\/ar)?\/contact/.test(pathname)) {
+        const cards = gsap.utils.toArray<HTMLElement>("main [role=radiogroup] > *");
+        if (cards.length) gsap.from(cards, { rotateY: rtl ? 70 : -70, y: 60, transformPerspective: 1000, transformOrigin: rtl ? "100% 50%" : "0% 50%", duration: 1.1, ease: "expo.out", stagger: 0.09, delay: 0.25, clearProps: "transform" });
+
+        const form = document.querySelector<HTMLElement>("main form");
+        const panel = form?.closest<HTMLElement>(".grid > *");
+        const side = panel?.nextElementSibling as HTMLElement | null;
+        [[panel, rtl ? 1 : -1], [side, rtl ? -1 : 1]].forEach(([el, d]) => {
+          if (!(el instanceof HTMLElement)) return;
+          gsap.fromTo(el, { x: (d as number) * 80, rotateY: (d as number) * -10, transformPerspective: 1400 }, {
+            x: 0, rotateY: 0, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "top 55%", scrub: 0.6 },
+          });
+        });
+        if (form) {
+          const fields = Array.from(form.querySelectorAll<HTMLElement>("input, textarea, select, button")).map((f) => f.closest<HTMLElement>("div") ?? f);
+          gsap.from(Array.from(new Set(fields)), { y: 30, duration: 0.8, ease: "power3.out", stagger: 0.06, clearProps: "transform", scrollTrigger: { trigger: form, start: "top 85%", once: true } });
+        }
+        if (window.matchMedia("(pointer: fine)").matches) {
+          if (panel) {
+            const glow = document.createElement("div"); glow.setAttribute("aria-hidden", "true"); glow.className = "fx-glow";
+            if (getComputedStyle(panel).position === "static") panel.style.position = "relative";
+            panel.style.isolation = "isolate"; panel.prepend(glow);
+            const move = (e: PointerEvent) => { const r = panel.getBoundingClientRect(); glow.style.setProperty("--mx", `${e.clientX - r.left}px`); glow.style.setProperty("--my", `${e.clientY - r.top}px`); glow.style.opacity = "1"; };
+            const leave = () => { glow.style.opacity = "0"; };
+            panel.addEventListener("pointermove", move); panel.addEventListener("pointerleave", leave);
+            ScrollTrigger.create({ trigger: panel, onKill: () => { panel.removeEventListener("pointermove", move); panel.removeEventListener("pointerleave", leave); glow.remove(); } });
+          }
+          const send = form?.querySelector<HTMLElement>("button[type=submit]");
+          if (send) {
+            const qx = gsap.quickTo(send, "x", { duration: 0.4, ease: "power3" }), qy = gsap.quickTo(send, "y", { duration: 0.4, ease: "power3" });
+            const zone = send.parentElement ?? send;
+            const move = (e: PointerEvent) => { const r = send.getBoundingClientRect(); qx((e.clientX - r.left - r.width / 2) * 0.25); qy((e.clientY - r.top - r.height / 2) * 0.35); };
+            const leave = () => { qx(0); qy(0); };
+            zone.addEventListener("pointermove", move); zone.addEventListener("pointerleave", leave);
+            ScrollTrigger.create({ trigger: send, onKill: () => { zone.removeEventListener("pointermove", move); zone.removeEventListener("pointerleave", leave); } });
+          }
+        }
+      }
+
       gsap.utils.toArray<HTMLElement>("[data-words]").forEach((el) => {
         const words = el.querySelectorAll<HTMLElement>("[data-w]");
         gsap.fromTo(words, { opacity: 0.18 }, {
