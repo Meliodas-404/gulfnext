@@ -1,3 +1,4 @@
+import { AISection } from "@/components/AISection";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
@@ -26,6 +27,12 @@ export default function HomeAr() {
       <JsonLd data={faqLd} />
       <HeroAr />
       <Services />
+      <AISection t={{
+        rtl: true, l1: "الذكاء", l2: "الاصطناعي",
+        lead: "نحدد أين يصنع الذكاء الاصطناعي قيمة حقيقية في عملك، ثم نصممه ونبنيه ونشغّله بالعربية والإنجليزية وعلى بنية تتحكم بها.",
+        tags: ["وكلاء ومساعدون أذكياء", "استراتيجية الذكاء الاصطناعي", "معالجة العربية والكلام", "البشر الرقميون", "نماذج لغوية خاصة"],
+        a: ["اكتشف الذكاء الاصطناعي والأتمتة", "/ar/services/ai"], b: ["تعرّف على جويا", "/ar/platforms/joya"],
+      }} />
       <Platforms />
       <Industries />
       <WhyGulfNext />

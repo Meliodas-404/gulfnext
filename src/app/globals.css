@@ -389,3 +389,14 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes wt-pan { 0%, 12% { transform: translate3d(0, 0, 0); } 50%, 62% { transform: translate3d(0, -32%, 0); } 100% { transform: translate3d(0, 0, 0); } }
 .wt-pan { animation: wt-pan 22s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .wt-pan { animation: none; } }
+/* AI statement: lines slide in from the side as the section arrives */
+@keyframes ai-in { from { transform: translate3d(-8%, 0, 0); } to { transform: none; } }
+[dir="rtl"] .ai-line { --ai-dir: 1; }
+.ai-line { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ai-line { animation: ai-in linear both; animation-timeline: view(); animation-range: entry 10% cover 40%; }
+    [dir="rtl"] .ai-line { animation-name: ai-in-rtl; }
+  }
+}
+@keyframes ai-in-rtl { from { transform: translate3d(8%, 0, 0); } to { transform: none; } }

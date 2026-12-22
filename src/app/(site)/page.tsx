@@ -1,3 +1,4 @@
+import { AISection } from "@/components/AISection";
 import { pageMeta } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { Hero } from "./_home/Hero";
@@ -22,6 +23,12 @@ export default function Home() {
       <JsonLd data={faqLd} />
       <Hero />
       <Services />
+      <AISection t={{
+        l1: "Artificial", l2: "Intelligence",
+        lead: "We find where AI creates real value in your business, then design, build and run it, in Arabic and English and on infrastructure you control.",
+        tags: ["AI AGENTS AND COPILOTS", "AI STRATEGY", "ARABIC NLP AND SPEECH", "DIGITAL HUMANS", "PRIVATE LLMS"],
+        a: ["Explore AI and automation", "/services/ai"], b: ["Meet Joya", "/platforms/joya"],
+      }} />
       <Platforms />
       <Industries />
       <WhyGulfNext />
