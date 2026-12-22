@@ -6,7 +6,6 @@ import { crumbs, pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
 import { Eyebrow, SectionHead, TextLink } from "@/components/ui";
-import { Socials } from "@/components/Socials";
 import { Portrait } from "@/components/LeaderCard";
 import { leaders, leaderHeading, leaderSub } from "@/content/leaders";
 
@@ -137,14 +136,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Follow us */}
-      <section aria-labelledby="follow-title" className="container-x flex flex-col items-start justify-between gap-6 py-16 md:flex-row md:items-center">
-        <div className="flex flex-col gap-2">
-          <h2 id="follow-title" className="font-display text-2xl font-semibold text-fg">Follow GulfNext Digital</h2>
-          <p className="text-[15px] text-muted">News, case studies and insights from the team.</p>
-        </div>
-        <Socials />
-      </section>
     </>
   );
 }

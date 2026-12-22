@@ -48,17 +48,17 @@ export function CapabilityStage({ title, caps }: { title: string; caps: Cap[] })
   const n = (i: number) => String(i + 1).padStart(2, "0");
 
   return (
-    <section aria-labelledby="svc-cap" className="relative bg-[#070e1a] text-white" data-no-fx>
+    <section aria-labelledby="svc-cap" className="relative bg-[#0c0d10] text-white" data-no-fx>
       {/* Desktop: pinned stage */}
       <div ref={wrap} className="relative hidden lg:block" style={{ height: `${caps.length * 70 + 60}vh` }}>
         <div className="sticky top-0 flex h-svh min-h-[640px] items-center overflow-hidden">
-          <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_60%_at_30%_50%,rgba(67,178,229,0.14),transparent_70%)]" />
+          <div aria-hidden className="absolute inset-0 bg-[radial-gradient(55%_60%_at_30%_50%,rgba(255,255,255,0.05),transparent_70%)]" />
           <div className="container-x relative grid w-full grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] items-center gap-16">
             <div ref={stage} onPointerMove={tilt} onPointerLeave={reset} className="relative aspect-square w-full max-w-[600px]" style={{ perspective: "1200px" }}>
-              <div className="cap-stage absolute inset-0 rounded-[28px] border border-white/10 bg-[radial-gradient(circle_at_var(--gx,50%)_var(--gy,40%),rgba(67,178,229,0.22),rgba(7,14,26,0.2)_55%)]">
+              <div className="cap-stage absolute inset-0 rounded-[28px] border border-white/[0.08] bg-[linear-gradient(160deg,#1a1c21_0%,#111216_55%,#0c0d10_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
                 {caps.map((c, i) => (
-                  <div key={c.img} className={`absolute inset-[8%] transition-[opacity,transform,filter] duration-[900ms] ease-[cubic-bezier(.16,1,.3,1)] ${i === on ? "scale-100 opacity-100 blur-0" : i < on ? "-translate-y-10 scale-90 opacity-0 blur-md" : "translate-y-10 scale-90 opacity-0 blur-md"}`}>
-                    <Image src={c.img} alt="" fill sizes="600px" className="ai-obj object-contain" />
+                  <div key={c.img} className={`absolute inset-[20%] transition-[opacity,transform,filter] duration-[900ms] ease-[cubic-bezier(.16,1,.3,1)] ${i === on ? "scale-100 opacity-100 blur-0" : i < on ? "-translate-y-10 scale-90 opacity-0 blur-md" : "translate-y-10 scale-90 opacity-0 blur-md"}`}>
+                    <Image src={c.img} alt="" fill sizes="360px" className="ai-obj object-contain" />
                   </div>
                 ))}
                 <span className="absolute start-7 top-6 font-mono text-sm text-white/50 tabular-nums">{n(on)} / {n(caps.length - 1)}</span>
@@ -95,8 +95,8 @@ export function CapabilityStage({ title, caps }: { title: string; caps: Cap[] })
         <h2 className="h2 text-white" aria-hidden>{title}</h2>
         <ul className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none]">
           {caps.map((c, i) => (
-            <li key={c.t} className="relative flex w-[78%] shrink-0 snap-start flex-col overflow-hidden rounded-[14px] border border-white/10 bg-[#0b1626] sm:w-[46%]">
-              <div className="relative aspect-square"><Image src={c.img} alt="" fill sizes="80vw" className="ai-obj object-contain p-6" /></div>
+            <li key={c.t} className="relative flex w-[78%] shrink-0 snap-start flex-col overflow-hidden rounded-[14px] border border-white/10 bg-[linear-gradient(160deg,#1a1c21,#0e0f12)] sm:w-[46%]">
+              <div className="relative aspect-square"><Image src={c.img} alt="" fill sizes="80vw" className="ai-obj object-contain p-12" /></div>
               <div className="flex flex-col gap-1.5 p-5 pt-0">
                 <span className="font-mono text-xs text-[#43B2E5]">{n(i)}</span>
                 <h3 className="font-display text-lg font-semibold">{c.t}</h3>

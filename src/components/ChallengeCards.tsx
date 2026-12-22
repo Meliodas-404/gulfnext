@@ -23,10 +23,10 @@ export function ChallengeCards({ items }: { items: { t: string; img: string }[] 
     <ul className="grid gap-4 self-center sm:grid-cols-2" style={{ perspective: "1400px" }} data-no-fx>
       {items.map((x, i) => (
         <li key={x.t} onPointerMove={move} onPointerLeave={leave}
-          className="group relative flex min-h-[280px] flex-col justify-end overflow-hidden rounded-[14px] border border-white/10 bg-[#070e1a] p-6 text-white transition-[transform,border-color] duration-500 ease-[cubic-bezier(.16,1,.3,1)] [transform:rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] hover:border-[#43B2E5]/50">
-          <span aria-hidden className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 bg-[radial-gradient(360px_circle_at_var(--gx,50%)_var(--gy,50%),rgba(67,178,229,0.22),transparent_60%)]" />
+          className="group relative flex min-h-[280px] flex-col justify-end overflow-hidden rounded-[14px] border border-white/[0.08] bg-[linear-gradient(160deg,#1a1c21_0%,#101114_60%,#0c0d10_100%)] p-6 text-white transition-[transform,border-color] duration-500 ease-[cubic-bezier(.16,1,.3,1)] [transform:rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] hover:border-white/25">
+          <span aria-hidden className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 bg-[radial-gradient(360px_circle_at_var(--gx,50%)_var(--gy,50%),rgba(255,255,255,0.08),transparent_60%)]" />
           <div className="absolute inset-x-0 top-0 h-[68%] transition-transform duration-500 ease-out [transform:translate3d(var(--ox,0),var(--oy,0),0)]">
-            <Image src={x.img} alt="" fill sizes="(min-width:640px) 30vw, 90vw" className="ai-obj object-contain p-5" />
+            <Image src={x.img} alt="" fill sizes="(min-width:640px) 30vw, 90vw" className="ai-obj object-contain p-10" />
           </div>
           <span aria-hidden className="relative font-mono text-sm text-[#43B2E5]">{String(i + 1).padStart(2, "0")}</span>
           <p className="relative mt-2 font-display text-[19px] leading-7 font-semibold">{x.t}</p>
