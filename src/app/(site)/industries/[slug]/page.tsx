@@ -1,3 +1,4 @@
+import { ChallengeCards } from "@/components/ChallengeCards";
 import { HeroPhoto } from "@/components/HeroPhoto";
 import { SolutionStory } from "@/components/SolutionStory";
 import { BrandFrame } from "@/components/BrandFrame";
@@ -87,14 +88,7 @@ export default async function IndustryPage({ params }: Params) {
             <Image src={`/img/prob-${s.id}.webp`} alt="" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-105" />
           </div>
         </div>
-        <ul className="grid gap-px self-center border border-line bg-line sm:grid-cols-2">
-          {p.problems.map((x) => (
-            <li key={x} data-reveal className="group flex flex-col gap-3 bg-bg p-6 transition-colors duration-300 hover:bg-surface-2">
-              <span aria-hidden className="font-display text-[28px] leading-none font-semibold text-accent/40 transition-colors group-hover:text-accent">{String(p.problems.indexOf(x) + 1).padStart(2, "0")}</span>
-              <p className="text-[17px] leading-7 text-fg">{x}</p>
-            </li>
-          ))}
-        </ul>
+        <ChallengeCards items={p.problems.map((t, i) => ({ t, img: `/img/chal-${s.id}-${i + 1}.webp` }))} />
       </section>
 
       {/* Solutions */}

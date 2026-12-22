@@ -108,6 +108,7 @@ export default function JoyaPageAr() {
             <Eyebrow>العربية والإنجليزية، بكل سلاسة</Eyebrow>
             <h2 id="joya-conv" className="h2 text-fg">العربية. الإنجليزية. كلتاهما.</h2>
             <p className="max-w-[520px] text-[17px] leading-7 text-muted">تتابع جويا زوارك بأي من اللغتين.</p>
+            <div className="group relative mt-2 aspect-[4/3] w-full max-w-[560px] overflow-hidden rounded-[14px]"><Image src="/img/joya-conv-gcc.webp" alt="زوجان إماراتيان يتحدثان مع جويا على كشك في مركز تسوق في دبي" fill sizes="(min-width:1024px) 560px, 100vw" className="object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-105" /></div>
           </div>
           <ConversationChat />
         </div>
@@ -143,12 +144,16 @@ export default function JoyaPageAr() {
             <p className="text-[15px] leading-6 text-muted">
               اطلع على <Link href={L("/legal#privacy", "ar")} className="text-accent underline underline-offset-2">سياسة الخصوصية</Link> كاملة.
             </p>
+            <div className="group relative mt-3 aspect-[4/3] w-full overflow-hidden rounded-[14px]"><Image src="/img/why-data.webp" alt="مهندس إماراتي يتفقد الخوادم في مركز بيانات في الإمارات" fill sizes="(min-width:1024px) 440px, 100vw" className="object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-105" /></div>
           </div>
           <ul className="flex flex-1 flex-col border-t border-line">
-            {privacy.map((p) => (
-              <li key={p.h} data-reveal className="flex flex-col gap-2 border-b border-line py-6">
+            {privacy.map((p, i) => (
+              <li key={p.h} data-reveal className="group flex items-start gap-5 border-b border-line py-6">
+                <span className="relative size-16 shrink-0 overflow-hidden rounded-[14px] bg-[#070e1a] transition-transform duration-500 group-hover:-rotate-3 group-hover:scale-105"><Image src={`/img/joya-privacy-${i + 1}.webp`} alt="" fill sizes="64px" className="ai-obj object-contain p-1.5" /></span>
+                <div className="flex flex-col gap-2">
                 <h3 className="font-display text-[19px] leading-7 font-bold text-fg">{p.h}</h3>
                 <p className="text-[15px] leading-6 text-muted">{p.p}</p>
+                </div>
               </li>
             ))}
           </ul>

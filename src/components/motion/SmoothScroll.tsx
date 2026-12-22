@@ -275,6 +275,25 @@ export function SmoothScroll() {
         }
       }
 
+
+      // 12. Careers: the team photo starts as a small window under the headline, then the screen holds
+      //     while it opens to fill the view, and the photo itself eases back as it grows.
+      if (/^(\/ar)?\/careers\/?$/.test(pathname) && window.matchMedia("(min-width: 768px)").matches) {
+        const wrap = document.querySelector<HTMLElement>("main > div.container-x");
+        const frame = wrap?.querySelector<HTMLElement>(".overflow-hidden") ?? wrap?.firstElementChild as HTMLElement | null;
+        const img = frame?.querySelector<HTMLElement>("img");
+        if (wrap && frame) {
+          const tl = gsap.timeline({ scrollTrigger: { trigger: wrap, start: "top 12%", end: "+=90%", scrub: 0.7, pin: true } });
+          // clip-path and the CSS scale property only, so the figure's own CSS entrance animations keep working.
+          tl.fromTo(frame, { clipPath: "inset(18% 26% 18% 26% round 32px)" }, { clipPath: "inset(0% 0% 0% 0% round 14px)", ease: "none" }, 0);
+          if (img) { const z = { s: 1.35 }; tl.to(z, { s: 1, ease: "none", onUpdate: () => { img.style.scale = String(z.s); } }, 0); img.style.scale = "1.35"; }
+          if (hero) {
+            const text = hero.querySelector<HTMLElement>("h1")?.parentElement;
+            if (text) gsap.to(text, { y: -120, opacity: 0.2, ease: "none", scrollTrigger: { trigger: wrap, start: "top bottom", end: "top 12%", scrub: 0.6 } });
+          }
+        }
+      }
+
       gsap.utils.toArray<HTMLElement>("[data-words]").forEach((el) => {
         const words = el.querySelectorAll<HTMLElement>("[data-w]");
         gsap.fromTo(words, { opacity: 0.18 }, {

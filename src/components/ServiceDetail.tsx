@@ -15,6 +15,7 @@ const t = {
 };
 const stepImg = ["/img/step-discover.webp", "/img/step-pilot.webp", "/img/step-deploy.webp", "/img/step-scale.webp"];
 
+import { CapabilityStage } from "@/components/CapabilityStage";
 export function ServiceDetail({ id, s, locale }: { id: ServiceId; s: ServicePage; locale: "en" | "ar" }) {
   const c = t[locale];
   const ar = locale === "ar";
@@ -65,20 +66,7 @@ export function ServiceDetail({ id, s, locale }: { id: ServiceId; s: ServicePage
       </section>
 
       {/* Capabilities */}
-      <section aria-labelledby="svc-cap" className="bg-navy-900 text-white">
-        <div className="container-x section-y flex flex-col gap-10">
-          <h2 id="svc-cap" className="h2 text-white">{c.capTitle}</h2>
-          <ul data-rise className="grid gap-px overflow-hidden rounded-sm border border-white/12 bg-white/12 sm:grid-cols-2 lg:grid-cols-3">
-            {s.capabilities.map((x, i) => (
-              <li key={x.t} style={{ "--i": i } as React.CSSProperties} className="group flex flex-col gap-3 bg-navy-900 p-7 transition-colors duration-300 hover:bg-[#13294a]">
-                <span aria-hidden className="font-display text-[28px] leading-none font-semibold text-[#43B2E5]/50 transition-colors group-hover:text-[#43B2E5]">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="font-display text-[20px] leading-7 font-semibold">{x.t}</h3>
-                <p className="text-[15px] leading-6 text-white/70">{x.d}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <CapabilityStage title={c.capTitle} caps={s.capabilities.map((x, i) => ({ ...x, img: `/img/cap-${id}-${i + 1}.webp` }))} />
 
       {/* Process */}
       <section aria-labelledby="svc-process" className="container-x section-y flex flex-col gap-10">
