@@ -121,7 +121,7 @@ export default function BetoPageAr() {
 
       {/* Knowledge hub demo */}
       <ScenarioPlayer id="beto-scenarios" title={betoCopy.ar.title} intro={betoCopy.ar.intro} scenarios={betoScenarios.ar} labels={playerLabels.ar} />
-      <IndustryBands id="beto-band" rtl title="أين يعمل بيتو." more="اعرف المزيد" items={betoIndustries.ar.map((x) => ({ id: x.id, name: x.label, desc: x.lead, href: `#beto-industries-${x.id}`, img: x.features[0].img }))} />
+      <IndustryBands id="beto-band" rtl title="أين يعمل بيتو." more="اعرف المزيد" items={betoIndustries.ar.map((x) => ({ id: x.id, name: x.label, desc: x.lead, href: `#beto-industries-${x.id}`, img: `/img/band-beto-${x.id}.webp` }))} />
       <IndustryFeatures id="beto-industries" title={piCopy.beto.ar.title} intro={piCopy.beto.ar.intro} tabsLabel={piCopy.beto.ar.tabs} industries={betoIndustries.ar} />
       <section id="knowledge" aria-labelledby="beto-kh" className="section-y">
         <div className="container-x flex flex-col items-center gap-12 lg:flex-row lg:gap-[72px]">

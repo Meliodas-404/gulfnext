@@ -116,7 +116,7 @@ export default function BetoPage() {
       </section>
 
       <ScenarioPlayer id="beto-scenarios" title={betoCopy.en.title} intro={betoCopy.en.intro} scenarios={betoScenarios.en} labels={playerLabels.en} />
-      <IndustryBands id="beto-band" title="Where Beto works." more="Learn more" items={betoIndustries.en.map((x) => ({ id: x.id, name: x.label, desc: x.lead, href: `#beto-industries-${x.id}`, img: x.features[0].img }))} />
+      <IndustryBands id="beto-band" title="Where Beto works." more="Learn more" items={betoIndustries.en.map((x) => ({ id: x.id, name: x.label, desc: x.lead, href: `#beto-industries-${x.id}`, img: `/img/band-beto-${x.id}.webp` }))} />
       <IndustryFeatures id="beto-industries" title={piCopy.beto.en.title} intro={piCopy.beto.en.intro} tabsLabel={piCopy.beto.en.tabs} industries={betoIndustries.en} />
       {/* Knowledge hub demo */}
       <section id="knowledge" aria-labelledby="beto-kh" className="section-y">

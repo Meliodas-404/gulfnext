@@ -170,7 +170,7 @@ export default function BusinessBrainPage() {
 
       <WatchtowerDemo c={watchtower.en} />
       <ScenarioPlayer id="bb-scenarios" title={bbCopy.en.title} intro={bbCopy.en.intro} scenarios={bbScenarios.en} labels={playerLabels.en} />
-      <IndustryBands id="bb-band" title="Where Business Brain works." more="Learn more" items={bbIndustries.en.map((x) => ({ id: x.id, name: x.label, desc: x.lead, href: `#bb-industries-${x.id}`, img: x.features[0].img }))} />
+      <IndustryBands id="bb-band" title="Where Business Brain works." more="Learn more" items={bbIndustries.en.map((x) => ({ id: x.id, name: x.label, desc: x.lead, href: `#bb-industries-${x.id}`, img: `/img/band-bb-${x.id}.webp` }))} />
       <IndustryFeatures id="bb-industries" title={piCopy.bb.en.title} intro={piCopy.bb.en.intro} tabsLabel={piCopy.bb.en.tabs} industries={bbIndustries.en} />
       {/* Industry modes + CTA */}
       <section aria-labelledby="bb-industry" className="p-3">

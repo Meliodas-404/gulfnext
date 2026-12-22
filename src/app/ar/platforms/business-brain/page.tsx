@@ -175,7 +175,7 @@ export default function BusinessBrainPageAr() {
       {/* Industry modes + CTA */}
       <WatchtowerDemo c={watchtower.ar} />
       <ScenarioPlayer id="bb-scenarios" title={bbCopy.ar.title} intro={bbCopy.ar.intro} scenarios={bbScenarios.ar} labels={playerLabels.ar} />
-      <IndustryBands id="bb-band" rtl title="أين يعمل العقل التجاري." more="اعرف المزيد" items={bbIndustries.ar.map((x) => ({ id: x.id, name: x.label, desc: x.lead, href: `#bb-industries-${x.id}`, img: x.features[0].img }))} />
+      <IndustryBands id="bb-band" rtl title="أين يعمل العقل التجاري." more="اعرف المزيد" items={bbIndustries.ar.map((x) => ({ id: x.id, name: x.label, desc: x.lead, href: `#bb-industries-${x.id}`, img: `/img/band-bb-${x.id}.webp` }))} />
       <IndustryFeatures id="bb-industries" title={piCopy.bb.ar.title} intro={piCopy.bb.ar.intro} tabsLabel={piCopy.bb.ar.tabs} industries={bbIndustries.ar} />
       <section aria-labelledby="bb-industry" className="p-3">
         <div className="flex flex-col gap-4 lg:flex-row">

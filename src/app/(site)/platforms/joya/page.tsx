@@ -94,7 +94,7 @@ export default function JoyaPage() {
       <FlowSteps id="joya-how" title="From hello to the right answer." lead="Every visit follows the same easy path, from the moment someone walks in to the last follow up question." steps={[{"t": "Visitor approaches", "d": "The optional camera notices someone walking up."}, {"t": "A warm welcome", "d": "Joya says hello and asks how she can help."}, {"t": "Ask a question", "d": "The visitor speaks in Arabic or English, or taps."}, {"t": "Joya understands", "d": "She works out what they need and finds it."}, {"t": "A clear answer", "d": "From your own knowledge, with a token or directions if needed."}]} />
 
       <ScenarioPlayer id="joya-scenarios" title={joyaCopy.en.title} intro={joyaCopy.en.intro} scenarios={joyaScenarios.en} devices={joyaDevices.en} labels={playerLabels.en} />
-      <IndustryBands id="joya-band" title="Where Joya works." more="Learn more" items={joyaIndustries.en.map((x) => ({ id: x.id, name: x.label, desc: x.lead, href: `#joya-industries-${x.id}`, img: x.features[0].img }))} />
+      <IndustryBands id="joya-band" title="Where Joya works." more="Learn more" items={joyaIndustries.en.map((x) => ({ id: x.id, name: x.label, desc: x.lead, href: `#joya-industries-${x.id}`, img: `/img/band-joya-${x.id}.webp` }))} />
       <IndustryFeatures id="joya-industries" title={piCopy.joya.en.title} intro={piCopy.joya.en.intro} tabsLabel={piCopy.joya.en.tabs} industries={joyaIndustries.en} tall />
 
       {/* Conversation */}

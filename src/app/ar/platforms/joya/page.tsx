@@ -98,7 +98,7 @@ export default function JoyaPageAr() {
       <FlowSteps id="joya-how" title="من التحية إلى الإجابة الصحيحة." lead="كل زيارة تتبع المسار السهل نفسه، من لحظة الدخول حتى آخر سؤال." steps={[{"t": "يقترب الزائر", "d": "تلاحظ الكاميرا الاختيارية اقتراب شخص ما."}, {"t": "ترحيب دافئ", "d": "تلقي جويا التحية وتسأل كيف تساعد."}, {"t": "طرح سؤال", "d": "يتحدث الزائر بالعربية أو الإنجليزية، أو يلمس الشاشة."}, {"t": "جويا تفهم", "d": "تحدد ما يحتاجه وتجده."}, {"t": "إجابة واضحة", "d": "من معرفتك، مع رقم انتظار أو اتجاهات عند الحاجة."}]} />
 
       <ScenarioPlayer id="joya-scenarios" title={joyaCopy.ar.title} intro={joyaCopy.ar.intro} scenarios={joyaScenarios.ar} devices={joyaDevices.ar} labels={playerLabels.ar} />
-      <IndustryBands id="joya-band" rtl title="أين تعمل جويا." more="اعرف المزيد" items={joyaIndustries.ar.map((x) => ({ id: x.id, name: x.label, desc: x.lead, href: `#joya-industries-${x.id}`, img: x.features[0].img }))} />
+      <IndustryBands id="joya-band" rtl title="أين تعمل جويا." more="اعرف المزيد" items={joyaIndustries.ar.map((x) => ({ id: x.id, name: x.label, desc: x.lead, href: `#joya-industries-${x.id}`, img: `/img/band-joya-${x.id}.webp` }))} />
       <IndustryFeatures id="joya-industries" title={piCopy.joya.ar.title} intro={piCopy.joya.ar.intro} tabsLabel={piCopy.joya.ar.tabs} industries={joyaIndustries.ar} tall />
 
       {/* Conversation */}
