@@ -43,9 +43,9 @@ const features: { icon: LucideIcon; title: string; desc: string; hl?: boolean }[
 const says = ["مرحباً! Hello! أساعدك بالعربية أو الإنجليزية، كما تفضل.", "رحلات اليوم إلى الرياض في موعدها. هل أعرض لك لوحة المغادرة؟", "يسعدني ذلك. تحدث بشكل طبيعي وسأجيبك بصوت مسموع.", "صباح الخير! لاحظت قدومك. كيف أقدر أساعدك اليوم؟", "رقمك A 027 للشباك 3. الانتظار نحو 6 دقائق.", "للسفر، تشمل بطاقتنا البلاتينية دخول الصالات. هل تريد التفاصيل؟", "ساعات العمل من 9 صباحاً حتى 6 مساءً، من الأحد إلى الخميس.", "سؤال جيد. حفظت هذه الإجابة للزائر التالي.", "أتحدث بهذا الصوت، وأرتدي زيكم، وأتبع هوية علامتكم."];
 
 const deploy = [
-  { n: "01", img: "/img/joya-deploy-kiosk.webp", title: "كشك أرضي", desc: "كاميرا وميكروفون وشاشة لمس وطابعة أرقام", alt: "جويا على كشك أرضي" },
-  { n: "02", img: "/img/joya-deploy-screen.webp", title: "شاشة الاستقبال", desc: "تعمل مع الشاشات الموجودة لديك", alt: "جويا على شاشة الاستقبال" },
-  { n: "03", img: "/img/joya-deploy-phone.webp", title: "الموقع الإلكتروني وواتساب", desc: "جويا نفسها، على موقعك الإلكتروني وواتساب", alt: "جويا على الموقع الإلكتروني وواتساب" },
+  { n: "01", img: "/img/joya-deploy-kiosk-j.webp", title: "كشك أرضي", desc: "كاميرا وميكروفون وشاشة لمس وطابعة أرقام", alt: "جويا على كشك أرضي" },
+  { n: "02", img: "/img/joya-deploy-screen-j.webp", title: "شاشة الاستقبال", desc: "تعمل مع الشاشات الموجودة لديك", alt: "جويا على شاشة الاستقبال" },
+  { n: "03", img: "/img/joya-deploy-phone-j.webp", title: "الموقع الإلكتروني وواتساب", desc: "جويا نفسها، على موقعك الإلكتروني وواتساب", alt: "جويا على الموقع الإلكتروني وواتساب" },
 ];
 
 const faqs = [
@@ -97,7 +97,7 @@ export default function JoyaPageAr() {
       <JoyaLive c={{"pill": "مباشر الآن", "title": "شاهد جويا مباشرة.", "lead": "تعمل جويا بالفعل في مكتب استقبال حقيقي. احجز عرضاً وسيعرضها فريقنا عليك على كشك أو على شاشتك، وهي تجيب عن منتجاتك وخدماتك ومكاتبك.", "steps": [["احجز عرضاً", "اترك بياناتك في صفحة التواصل."], ["نتصل بك", "يتصل بك فريقنا خلال يوم عمل واحد لتحديد موعد."], ["تحدث معها", "شاهد جويا تجيب عن أسئلة حول عملك."]], "cta": "احجز عرضاً", "href": "/ar/contact", "capAr": "أهلاً بك! كيف أقدر أساعدك اليوم؟", "capEn": "Welcome! How can I help you today?", "label": "جويا تتحدث مع زائر"}} />
       <FlowSteps id="joya-how" title="من التحية إلى الإجابة الصحيحة." lead="كل زيارة تتبع المسار السهل نفسه، من لحظة الدخول حتى آخر سؤال." steps={[{"t": "يقترب الزائر", "d": "تلاحظ الكاميرا الاختيارية اقتراب شخص ما."}, {"t": "ترحيب دافئ", "d": "تلقي جويا التحية وتسأل كيف تساعد."}, {"t": "طرح سؤال", "d": "يتحدث الزائر بالعربية أو الإنجليزية، أو يلمس الشاشة."}, {"t": "جويا تفهم", "d": "تحدد ما يحتاجه وتجده."}, {"t": "إجابة واضحة", "d": "من معرفتك، مع رقم انتظار أو اتجاهات عند الحاجة."}]} />
 
-      <ScenarioPlayer id="joya-scenarios" title={joyaCopy.ar.title} intro={joyaCopy.ar.intro} scenarios={joyaScenarios.ar} devices={joyaDevices.ar} labels={playerLabels.ar} />
+      <ScenarioPlayer id="joya-scenarios" title={joyaCopy.ar.title} intro={joyaCopy.ar.intro} scenarios={joyaScenarios.ar} devices={joyaDevices.ar} labels={playerLabels.ar} screen={{ video: "/video/joya-talk-916.mp4", poster: "/img/joya-portrait-bd.webp", label: "جويا على الشاشة تتحدث مع الزائر" }} />
       <IndustryBands id="joya-band" rtl title="أين تعمل جويا." more="اعرف المزيد" items={joyaIndustries.ar.map((x) => ({ id: x.id, name: x.label, desc: x.lead, href: `#joya-industries-${x.id}`, img: `/img/band-joya-${x.id}.webp` }))} />
       <IndustryFeatures id="joya-industries" title={piCopy.joya.ar.title} intro={piCopy.joya.ar.intro} tabsLabel={piCopy.joya.ar.tabs} industries={joyaIndustries.ar} tall />
 

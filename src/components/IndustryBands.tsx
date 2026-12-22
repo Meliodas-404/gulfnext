@@ -65,15 +65,15 @@ export function IndustryBands({ id = "ind-title", title, items, more, all, allHr
   const Next = rtl ? ChevronLeft : ChevronRight;
 
   return (
-    <section ref={sec} aria-labelledby={id} className="relative isolate overflow-hidden bg-navy-900 text-white lg:min-h-svh">
+    <section ref={sec} aria-labelledby={id} className="relative isolate flex flex-col overflow-hidden bg-navy-900 text-white lg:h-svh lg:min-h-[640px]">
       {items.map((it, i) => (
         <Image key={it.id} src={it.img} alt="" aria-hidden fill sizes="100vw"
           className={clsx("-z-10 object-cover object-[50%_35%] transition-[opacity,transform] duration-[900ms] ease-[cubic-bezier(.16,1,.3,1)]", i === active ? "scale-100 opacity-100" : "scale-[1.04] opacity-0")} />
       ))}
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(11,31,58,0.55)_0%,rgba(11,31,58,0.25)_40%,rgba(11,31,58,0.85)_100%)]" />
 
-      <div className="container-x flex items-start justify-between gap-6 pt-16 lg:pt-20">
-        <h2 id={id} className="font-display text-[clamp(48px,8vw,120px)] leading-[0.95] font-semibold tracking-[-0.03em] text-white/90">{title}</h2>
+      <div className="container-x flex shrink-0 items-start justify-between gap-6 pt-16 lg:pt-14">
+        <h2 id={id} className="font-display text-[clamp(44px,6.4vw,104px)] leading-[0.95] font-semibold tracking-[-0.03em] text-white/90">{title}</h2>
         <div className={clsx("hidden items-center gap-2 pt-4 md:flex", pinned && "lg:hidden")}>
           {all && allHref && <Link href={allHref} className="me-3 text-sm font-medium text-white/85 underline-offset-4 hover:underline">{all}</Link>}
           <button type="button" aria-label="Previous" onClick={() => step(-1)} disabled={edge.start}
@@ -83,7 +83,7 @@ export function IndustryBands({ id = "ind-title", title, items, more, all, allHr
         </div>
       </div>
 
-      <ul ref={row} className={clsx("mt-10 flex h-[440px] overflow-x-auto", pinned ? "snap-none" : "snap-x snap-mandatory", " [scrollbar-width:none] lg:h-[calc(100svh-260px)] lg:min-h-[480px] [&::-webkit-scrollbar]:hidden")}>
+      <ul ref={row} className={clsx("mt-8 flex h-[440px] overflow-x-auto", pinned ? "snap-none" : "snap-x snap-mandatory", " [scrollbar-width:none] lg:h-auto lg:min-h-0 lg:flex-1 [&::-webkit-scrollbar]:hidden")}>
         {items.map((it, i) => {
           const on = i === active;
           return (

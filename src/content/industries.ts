@@ -63,7 +63,7 @@ export const profiles: Record<SectorId, Profile> = {
       { t: "Service centres", d: "Joya digital humans that guide visitors and reduce queues." },
     ],
     scene: { src: "/img/sector-government.webp", alt: "A Saudi citizen using a smart government service kiosk in Riyadh" },
-    product: { src: "/img/joya-deploy-kiosk.webp", alt: "Joya on a service centre kiosk" },
+    product: { src: "/img/joya-deploy-kiosk-j.webp", alt: "Joya on a service centre kiosk" },
     fit: [S.software, S.ai, S.security, S.joya, S.beto],
     img: "/img/ind-government.webp", alt: "Government building in a Gulf city",
     faqs: [
@@ -101,7 +101,7 @@ export const profiles: Record<SectorId, Profile> = {
       { t: "Security", d: "Assessments and monitoring designed for health data protection." },
     ],
     scene: { src: "/img/sector-healthcare.webp", alt: "An Emirati nurse helping a patient use a self check in screen in Abu Dhabi" },
-    product: { src: "/img/joya-deploy-kiosk.webp", alt: "Joya guiding visitors at a reception kiosk" },
+    product: { src: "/img/joya-deploy-kiosk-j.webp", alt: "Joya guiding visitors at a reception kiosk" },
     fit: [S.software, S.ai, S.security, S.cloud, S.joya, S.beto],
     img: "/img/ind-healthcare.webp", alt: "Hospital reception and care setting",
     faqs: [

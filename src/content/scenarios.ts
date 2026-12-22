@@ -158,3 +158,30 @@ export const watchtower: Record<Loc, WatchtowerCopy> = {
     ],
   },
 };
+
+import type { WatchtowerRealCopy } from "@/components/WatchtowerReal";
+
+export const watchtowerReal: Record<Loc, WatchtowerRealCopy> = {
+  en: {
+    title: "Your whole business, live in one Watchtower.",
+    intro: "This is the real Business Brain Watchtower. One live map of every branch, shop and rep, what needs action now, today\u2019s numbers and the leaders, with a feed of every order and collection as it happens. Then ask a question or decide from your phone.",
+    note: "Screens from the Business Brain Watchtower demo. It runs on simulated activity: business units, shops, people and figures are invented.",
+    steps: ["Watch it live", "Read the business", "Ask the Brain", "Decide on the go"],
+    tabWatch: "Watch Tower", tabAsk: "Ask Brain",
+    spots: ["What needs action now: cash, claims, credit, check ins", "Today across the company: orders, cash, dealers, stops", "Leaders: the best sales reps, managers and delivery", "The live map: every shop, rep and branch as it happens", "The live feed: every order, check in and collection"],
+    live: "Live · Watchtower", light: "Light", dark: "Dark",
+    phoneAsk: "Ask in Arabic or English. Answers come from your own ledger.",
+    phoneAct: "Decisions waiting for you, ready to approve from the phone.",
+  },
+  ar: {
+    title: "عملك كله مباشرة في برج مراقبة واحد.",
+    intro: "هذا هو برج مراقبة العقل التجاري الحقيقي. خريطة حية لكل فرع ومتجر ومندوب، وما يحتاج إلى إجراء الآن، وأرقام اليوم والمتصدرون، مع سجل لكل طلب وتحصيل لحظة حدوثه. ثم اسأل أو قرّر من جوالك.",
+    note: "شاشات من النسخة التجريبية لبرج مراقبة العقل التجاري. تعمل على نشاط محاكى: الوحدات والمتاجر والأشخاص والأرقام غير حقيقية.",
+    steps: ["شاهده مباشرة", "اقرأ وضع العمل", "اسأل العقل", "قرّر أينما كنت"],
+    tabWatch: "برج المراقبة", tabAsk: "اسأل العقل",
+    spots: ["ما يحتاج إلى إجراء الآن: النقد والمطالبات والائتمان والحضور", "اليوم في الشركة كلها: الطلبات والنقد والموزعون والزيارات", "المتصدرون: أفضل المندوبين والمديرين والتوصيل", "الخريطة الحية: كل متجر ومندوب وفرع لحظة بلحظة", "السجل الحي: كل طلب وحضور وتحصيل"],
+    live: "مباشر · برج المراقبة", light: "فاتح", dark: "داكن",
+    phoneAsk: "اسأل بالعربية أو الإنجليزية، والإجابات من دفاترك.",
+    phoneAct: "قرارات بانتظارك، جاهزة للموافقة من الجوال.",
+  },
+};

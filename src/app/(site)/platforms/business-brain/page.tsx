@@ -1,6 +1,6 @@
 import { IndustryBands } from "@/components/IndustryBands";
-import { WatchtowerDemo } from "@/components/WatchtowerDemo";
-import { watchtower } from "@/content/scenarios";
+import { WatchtowerReal } from "@/components/WatchtowerReal";
+import { watchtowerReal } from "@/content/scenarios";
 import { IndustryFeatures } from "@/components/IndustryFeatures";
 import { piCopy, bbIndustries } from "@/content/productIndustries";
 import { ScenarioPlayer } from "@/components/ScenarioPlayer";
@@ -168,7 +168,7 @@ export default function BusinessBrainPage() {
         </div>
       </section>
 
-      <WatchtowerDemo c={watchtower.en} />
+      <WatchtowerReal c={watchtowerReal.en} />
       <ScenarioPlayer id="bb-scenarios" title={bbCopy.en.title} intro={bbCopy.en.intro} scenarios={bbScenarios.en} labels={playerLabels.en} />
       <IndustryBands id="bb-band" title="Where Business Brain works." more="Learn more" items={bbIndustries.en.map((x) => ({ id: x.id, name: x.label, desc: x.lead, href: `#bb-industries-${x.id}`, img: `/img/band-bb-${x.id}.webp` }))} />
       <IndustryFeatures id="bb-industries" title={piCopy.bb.en.title} intro={piCopy.bb.en.intro} tabsLabel={piCopy.bb.en.tabs} industries={bbIndustries.en} />

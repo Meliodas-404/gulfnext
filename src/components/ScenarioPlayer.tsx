@@ -24,12 +24,14 @@ type Props = {
   devices?: { id: Device; label: string }[];
   defaultDevice?: Device;
   labels: { tabs: string; devices: string; replay: string; note: string; assistant: string };
+  /** When set, the device screen shows this (e.g. Joya talking) and the place photo sits behind the device. */
+  screen?: { video: string; poster: string; label: string };
 };
 
 const deviceIcon: Record<Device, LucideIcon> = { kiosk: Monitor, tabletop: Tablet, mobile: Smartphone };
 
 /** Clickable scenarios that play a short conversation inside a device frame over a scene photo. */
-export function ScenarioPlayer({ id, title, intro, scenarios, devices, defaultDevice = "mobile", labels }: Props) {
+export function ScenarioPlayer({ id, title, intro, scenarios, devices, defaultDevice = "mobile", labels, screen }: Props) {
   const [active, setActive] = useState(0);
   const [device, setDevice] = useState<Device>(devices?.[0]?.id ?? defaultDevice);
   const [run, setRun] = useState(0);
@@ -88,11 +90,22 @@ export function ScenarioPlayer({ id, title, intro, scenarios, devices, defaultDe
           <p className="text-xs text-white/50">{labels.note}</p>
         </div>
 
-        <div className="flex w-full flex-1 flex-col items-center">
+        <div className={clsx("relative flex w-full flex-1 flex-col items-center", screen && "py-8 lg:py-10")}>
+          {screen && (
+            <div aria-hidden className="absolute inset-0 -z-0 overflow-hidden rounded-[18px]">
+              <Image key={s.img} src={s.img} alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="scenario-img scale-110 object-cover blur-[2px]" />
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(11,31,58,0.35)_0%,rgba(11,31,58,0.85)_75%)]" />
+            </div>
+          )}
           <div className={clsx("relative border border-white/15 bg-[linear-gradient(180deg,#1a2233_0%,#0b0f18_100%)] shadow-[0_60px_120px_rgba(11,95,184,0.35)] transition-all duration-500", frame)}>
             <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${active}`}
               className={clsx("relative h-full w-full overflow-hidden", device === "mobile" ? "rounded-[28px]" : "rounded-[8px]")}>
-              <Image key={s.img} src={s.img} alt={s.alt} fill sizes="(min-width: 1024px) 560px, 90vw" className="scenario-img object-cover" />
+              {screen ? (
+                <video src={screen.video} poster={screen.poster} autoPlay muted loop playsInline aria-label={screen.label}
+                  className="absolute inset-0 size-full object-cover object-[50%_18%]" />
+              ) : (
+                <Image key={s.img} src={s.img} alt={s.alt} fill sizes="(min-width: 1024px) 560px, 90vw" className="scenario-img object-cover" />
+              )}
               <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,26,58,0.55)_0%,rgba(6,26,58,0.2)_35%,rgba(5,7,13,0.85)_100%)]" />
               <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4">
                 <span className="rounded-full bg-navy-900/60 px-3 py-1 text-[11px] tracking-[0.08em] text-white backdrop-blur">{s.place}</span>

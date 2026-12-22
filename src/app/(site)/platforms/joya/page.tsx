@@ -39,9 +39,9 @@ const features: { icon: LucideIcon; title: string; desc: string; hl?: boolean }[
 const says = ["مرحباً! Hello! I can help in Arabic or English, whichever you prefer.", "Today's flights to Riyadh are on time. Shall I show the departures board?", "Happy to help. Just speak normally and I will answer out loud.", "Good morning! I saw you coming in. How can I help you today?", "Your token is A 027 for counter 3. The wait is about 6 minutes.", "For travel, our Platinum card includes lounge access. Want the details?", "Our office hours are 9 am to 6 pm, Sunday to Thursday.", "Good question. I have saved this answer for the next visitor.", "I can speak in this voice, wear your uniform and follow your brand."];
 
 const deploy = [
-  { n: "01", img: "/img/joya-deploy-kiosk.webp", title: "Floor kiosk", desc: "Camera, mic, touch and token printer" },
-  { n: "02", img: "/img/joya-deploy-screen.webp", title: "Reception screen", desc: "Works with the displays you already have" },
-  { n: "03", img: "/img/joya-deploy-phone.webp", title: "Website & WhatsApp", desc: "The same Joya, on your website and WhatsApp" },
+  { n: "01", img: "/img/joya-deploy-kiosk-j.webp", title: "Floor kiosk", desc: "Camera, mic, touch and token printer" },
+  { n: "02", img: "/img/joya-deploy-screen-j.webp", title: "Reception screen", desc: "Works with the displays you already have" },
+  { n: "03", img: "/img/joya-deploy-phone-j.webp", title: "Website & WhatsApp", desc: "The same Joya, on your website and WhatsApp" },
 ];
 
 const faqs = [
@@ -93,7 +93,7 @@ export default function JoyaPage() {
       <JoyaLive c={{"pill": "Live now", "title": "See Joya live.", "lead": "Joya already works a real front desk. Book a demo and our team will show her to you, on a kiosk or on your screen, answering about your own products, services and offices.", "steps": [["Book a demo", "Leave your details on the contact page."], ["We call you", "Our team calls within one working day to set a time."], ["Talk to her", "See Joya answer questions about your own business."]], "cta": "Book a demo", "href": "/contact", "capAr": "أهلاً بك! كيف أقدر أساعدك اليوم؟", "capEn": "Welcome! How can I help you today?", "label": "Joya talking to a visitor"}} />
       <FlowSteps id="joya-how" title="From hello to the right answer." lead="Every visit follows the same easy path, from the moment someone walks in to the last follow up question." steps={[{"t": "Visitor approaches", "d": "The optional camera notices someone walking up."}, {"t": "A warm welcome", "d": "Joya says hello and asks how she can help."}, {"t": "Ask a question", "d": "The visitor speaks in Arabic or English, or taps."}, {"t": "Joya understands", "d": "She works out what they need and finds it."}, {"t": "A clear answer", "d": "From your own knowledge, with a token or directions if needed."}]} />
 
-      <ScenarioPlayer id="joya-scenarios" title={joyaCopy.en.title} intro={joyaCopy.en.intro} scenarios={joyaScenarios.en} devices={joyaDevices.en} labels={playerLabels.en} />
+      <ScenarioPlayer id="joya-scenarios" title={joyaCopy.en.title} intro={joyaCopy.en.intro} scenarios={joyaScenarios.en} devices={joyaDevices.en} labels={playerLabels.en} screen={{ video: "/video/joya-talk-916.mp4", poster: "/img/joya-portrait-bd.webp", label: "Joya on the screen talking to the visitor" }} />
       <IndustryBands id="joya-band" title="Where Joya works." more="Learn more" items={joyaIndustries.en.map((x) => ({ id: x.id, name: x.label, desc: x.lead, href: `#joya-industries-${x.id}`, img: `/img/band-joya-${x.id}.webp` }))} />
       <IndustryFeatures id="joya-industries" title={piCopy.joya.en.title} intro={piCopy.joya.en.intro} tabsLabel={piCopy.joya.en.tabs} industries={joyaIndustries.en} tall />
 
