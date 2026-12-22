@@ -71,6 +71,54 @@ export function SmoothScroll() {
         });
       });
 
+      const rtl = document.querySelector("[dir=rtl]") !== null;
+      const main = document.getElementById("main");
+
+      // 1. Hero exit: the first section's text drifts up and eases back as you scroll past it.
+      const hero = main?.querySelector<HTMLElement>("section");
+      const heroText = hero?.querySelector<HTMLElement>("h1")?.parentElement;
+      if (hero && heroText && hero.getBoundingClientRect().top < window.innerHeight) {
+        gsap.to(heroText, {
+          y: -90, opacity: 0.35, ease: "none",
+          scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.6 },
+        });
+      }
+
+      // 2. Dark bands open like a curtain as they arrive (not the first section).
+      gsap.utils.toArray<HTMLElement>("main section.bg-navy-900, main section[class*='bg-[#0e0d10]']").forEach((el) => {
+        if (el === hero) return;
+        gsap.fromTo(el, { clipPath: "inset(5% 4% 0% 4% round 24px)" }, {
+          clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none",
+          scrollTrigger: { trigger: el, start: "top bottom", end: "top 35%", scrub: 0.5 },
+        });
+      });
+
+      // 3. Framed photos tilt up into place.
+      gsap.utils.toArray<HTMLElement>(".brand-frame").forEach((el) => {
+        gsap.fromTo(el, { rotateX: 12, y: 70, scale: 0.94, transformPerspective: 1100, transformOrigin: "50% 100%" }, {
+          rotateX: 0, y: 0, scale: 1, ease: "none",
+          scrollTrigger: { trigger: el, start: "top bottom", end: "top 55%", scrub: 0.6 },
+        });
+      });
+
+      // 4. Numbered lists and step rows slide in one after another (skips items already animated in CSS).
+      gsap.utils.toArray<HTMLElement>("main ol").forEach((ol) => {
+        const items = Array.from(ol.children).filter((li): li is HTMLElement => li instanceof HTMLElement && !li.hasAttribute("data-reveal") && !li.closest("[data-rise]"));
+        if (items.length < 2) return;
+        gsap.from(items, {
+          x: rtl ? 48 : -48, duration: 0.8, ease: "power3.out", stagger: 0.09,
+          scrollTrigger: { trigger: ol, start: "top 85%", once: true },
+        });
+      });
+
+      // 5. Industry band columns stagger up.
+      gsap.utils.toArray<HTMLElement>("main ul.snap-x").forEach((ul) => {
+        gsap.from(ul.children, {
+          y: 70, duration: 0.9, ease: "power3.out", stagger: 0.08,
+          scrollTrigger: { trigger: ul, start: "top 90%", once: true },
+        });
+      });
+
       gsap.utils.toArray<HTMLElement>("[data-words]").forEach((el) => {
         const words = el.querySelectorAll<HTMLElement>("[data-w]");
         gsap.fromTo(words, { opacity: 0.18 }, {
