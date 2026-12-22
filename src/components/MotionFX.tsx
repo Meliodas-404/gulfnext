@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 
 /**
  * Site-wide pointer and heading effects, applied by selector so every page gets them:
- * word-by-word headings, tilt on photo cards and a pointer light on dark bands.
+ * word-by-word headings, and tilt on photo cards.
  * Mouse only; nothing runs for touch or reduce motion.
  */
 export function MotionFX() {
@@ -36,16 +36,8 @@ export function MotionFX() {
       cleanups.push(() => { el.removeEventListener("pointermove", move); el.removeEventListener("pointerleave", leave); });
     });
 
-    // 3. Pointer light on dark sections.
-    main.querySelectorAll<HTMLElement>("section.bg-navy-900, section[class*='bg-[#0e0d10]']").forEach((el) => {
-      el.classList.add("fx-spot");
-      const move = (e: PointerEvent) => { const r = el.getBoundingClientRect(); el.style.setProperty("--mx", `${e.clientX - r.left}px`); el.style.setProperty("--my", `${e.clientY - r.top}px`); };
-      el.addEventListener("pointermove", move);
-      cleanups.push(() => el.removeEventListener("pointermove", move));
-    });
-
     return () => cleanups.forEach((f) => f());
   }, [path]);
 
-  return <div className="scroll-progress" aria-hidden />;
+  return null;
 }

@@ -308,24 +308,12 @@ html.lenis, html.lenis body { height: auto; }
    compositor-only properties, native scroll timelines, all off for reduce motion) ───────── */
 @keyframes img-settle { from { transform: scale(1.14); clip-path: inset(8% 6% 8% 6% round 2px); } to { transform: none; clip-path: inset(0 round 0); } }
 @keyframes word-up { from { transform: translate3d(0, 0.45em, 0) rotate(2deg); } to { transform: none; } }
-@keyframes progress-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-.scroll-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 60; transform-origin: 0 50%; transform: scaleX(0);
-  background: linear-gradient(90deg, var(--teal-600), var(--teal-400)); pointer-events: none; }
-[dir="rtl"] .scroll-progress { transform-origin: 100% 50%; }
 .fx-word { display: inline-block; }
 
-/* Pointer light on dark bands and cards (position set by MotionFX). */
-.fx-spot { position: relative; }
-.fx-spot::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s ease;
-  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgb(67 178 229 / 0.13), transparent 60%); z-index: 1; }
-.fx-spot:hover::after { opacity: 1; }
 .fx-tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0); transition: transform .35s cubic-bezier(.16,1,.3,1); will-change: transform; }
 
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
-    .scroll-progress { animation: progress-grow linear both; animation-timeline: scroll(root); }
-  }
   @supports (animation-timeline: view()) {
     /* Photos in cards settle in from a slight zoom and crop as they enter (hero photos excluded). */
     main .overflow-hidden > img:not([fetchpriority="high"]), main .overflow-hidden > div > img:not([fetchpriority="high"]) {
@@ -337,8 +325,7 @@ html.lenis, html.lenis body { height: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .fx-tilt { transform: none !important; }
-  .fx-spot::after { display: none; }
-}
+  }
 
 /* ───────── Load / refresh intro ───────── */
 .load-curtain { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; pointer-events: none;
