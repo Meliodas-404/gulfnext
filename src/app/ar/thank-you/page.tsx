@@ -1,3 +1,4 @@
+import { HeroPhoto } from "@/components/HeroPhoto";
 import { ArrowUpRight } from "lucide-react";
 import { pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -25,7 +26,8 @@ const steps = [
 
 export default function ThankYouPageAr() {
   return (
-    <section aria-labelledby="ty-title" className="relative overflow-hidden bg-[radial-gradient(ellipse_40%_50%_at_50%_30%,var(--navy)_0%,var(--bg)_70%)] pb-24 pt-40 lg:pb-40 lg:pt-[200px]">
+    <section aria-labelledby="ty-title" className="isolate on-photo relative overflow-hidden pb-24 pt-40 lg:pb-40 lg:pt-[200px]">
+      <HeroPhoto src="/img/home-cta-riyadh.webp" />
       <ConversionPing />
       <div className="container-x relative flex flex-col items-center gap-10 text-center">
         <CheckMark />

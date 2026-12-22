@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { Button } from "@/components/ui";
+import { TechIcon } from "@/components/TechIcon";
 import { FaqList } from "@/components/FaqList";
 import { platforms, practices, sectors } from "@/lib/site";
 import { L, arDesc, arNames } from "@/lib/i18n";
@@ -104,7 +105,7 @@ export function ServiceDetail({ id, s, locale }: { id: ServiceId; s: ServicePage
           <div className="flex flex-col gap-6">
             <h2 id="svc-tech" className="font-display text-[28px] leading-9 font-semibold text-fg">{c.tech}</h2>
             <ul className="flex flex-wrap gap-2.5">
-              {s.tech.map((x) => <li key={x} className="rounded-full border border-line-strong bg-bg px-4 py-2 text-[14px] text-fg transition-colors hover:border-primary hover:text-accent">{x}</li>)}
+              {s.tech.map((x) => <li key={x} className="flex items-center gap-2.5 rounded-sm border border-line bg-bg px-3.5 py-2.5 text-[14px] text-fg shadow-[0_1px_0_rgba(11,31,58,0.04)] transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-primary"><TechIcon name={x} light />{x}</li>)}
             </ul>
           </div>
           <div className="flex flex-col gap-6">

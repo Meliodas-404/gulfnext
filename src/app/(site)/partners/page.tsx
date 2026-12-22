@@ -1,5 +1,5 @@
+import { HeroPhoto } from "@/components/HeroPhoto";
 import Image from "next/image";
-import { Figure } from "@/components/Figure";
 import { pageMeta } from "@/lib/seo";
 import { Button, Eyebrow } from "@/components/ui";
 
@@ -23,7 +23,8 @@ const steps = [
 export default function PartnersPage() {
   return (
     <>
-      <section aria-labelledby="partner-title" className="relative overflow-hidden bg-[radial-gradient(ellipse_60%_70%_at_80%_30%,var(--navy)_0%,var(--bg)_70%)] pb-24 pt-[140px] lg:pt-[170px]">
+      <section aria-labelledby="partner-title" className="relative isolate overflow-hidden on-photo flex min-h-[520px] flex-col justify-end lg:min-h-[600px]  lg: pb-24 pt-[140px] lg:pt-[170px]">
+        <HeroPhoto src="/img/pg-partners.webp" position="50% 40%" />
         <div className="container-x relative flex flex-col gap-12 lg:flex-row lg:items-end lg:gap-16">
           <div className="flex flex-1 flex-col gap-7">
             <div data-reveal><Eyebrow>Partner programme</Eyebrow></div>
@@ -36,8 +37,6 @@ export default function PartnersPage() {
           </div>
         </div>
       </section>
-
-      <div className="container-x pb-16"><Figure src="/img/pg-partners.webp" alt="Two business partners shaking hands across a meeting table in a Gulf office" /></div>
 
       <section aria-labelledby="who-title" className="section-y">
         <div className="container-x flex flex-col gap-16 lg:flex-row lg:gap-20">

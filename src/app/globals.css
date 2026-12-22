@@ -343,3 +343,12 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes mark-fill { to { fill: #43b2e5; } }
 @keyframes mark-out { to { transform: translate3d(0, -18px, 0) scale(.9); opacity: 0; } }
 @keyframes bar-run { to { transform: scaleX(1); } }
+
+/* Hero banner on a photo: light tokens for whatever sits inside (same idea as .header-clear). */
+.on-photo {
+  --text: #ffffff; --body: rgb(255 255 255 / 0.9); --ink: #ffffff;
+  --text-muted: rgb(255 255 255 / 0.78); --text-subtle: rgb(255 255 255 / 0.7);
+  --line: rgb(255 255 255 / 0.2); --line-strong: rgb(255 255 255 / 0.4);
+  --surface: rgb(255 255 255 / 0.08);
+}
+.on-photo .text-accent { color: #43b2e5; }

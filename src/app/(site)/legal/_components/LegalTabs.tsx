@@ -1,4 +1,5 @@
 "use client";
+import { HeroPhoto } from "@/components/HeroPhoto";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type MutableRefObject } from "react";
 import clsx from "clsx";
 import { Eyebrow } from "@/components/ui";
@@ -142,9 +143,10 @@ export function LegalTabs() {
   const toc = doc.sections.map((s) => s.h);
 
   return (
-    <section aria-labelledby="legal-title" className="pb-24 pt-[140px] lg:pb-40 lg:pt-[170px]">
+    <section aria-labelledby="legal-title" className="overflow-x-clip pb-24 pt-[150px] lg:pb-40 lg:pt-[200px]">
       <div className="container-x flex flex-col gap-12">
-        <div className="flex flex-col gap-8 border-b border-line pb-10 lg:flex-row lg:items-end lg:justify-between">
+        <div className="on-photo relative isolate flex min-h-[220px] flex-col gap-8 pb-14 lg:flex-row lg:items-end lg:justify-between">
+          <div aria-hidden className="absolute -top-[200px] bottom-0 left-1/2 -z-10 w-screen -translate-x-1/2"><HeroPhoto src="/img/sec-nda.webp" /></div>
           <div className="flex flex-col gap-5">
             <div data-reveal><Eyebrow>Legal</Eyebrow></div>
             <h1 id="legal-title" data-reveal className="h1 text-fg">{doc.title}</h1>
@@ -217,9 +219,10 @@ function LegalAr({ tab, select, onKey, refs }: {
   // Anchor ids reuse the English headings so deep links match across languages.
   const anchor = (i: number) => `${tab}-${slug(docs[tab].sections[i].h)}`;
   return (
-    <section aria-labelledby="legal-title" className="pb-24 pt-[140px] lg:pb-40 lg:pt-[170px]">
+    <section aria-labelledby="legal-title" className="overflow-x-clip pb-24 pt-[150px] lg:pb-40 lg:pt-[200px]">
       <div className="container-x flex flex-col gap-12">
-        <div className="flex flex-col gap-8 border-b border-line pb-10 lg:flex-row lg:items-end lg:justify-between">
+        <div className="on-photo relative isolate flex min-h-[220px] flex-col gap-8 pb-14 lg:flex-row lg:items-end lg:justify-between">
+          <div aria-hidden className="absolute -top-[200px] bottom-0 left-1/2 -z-10 w-screen -translate-x-1/2"><HeroPhoto src="/img/sec-nda.webp" /></div>
           <div className="flex flex-col gap-5">
             <div data-reveal><Eyebrow>قانوني</Eyebrow></div>
             <h1 id="legal-title" data-reveal className="h1 text-fg">{doc.title}</h1>

@@ -1,4 +1,5 @@
 "use client";
+import { HeroPhoto } from "@/components/HeroPhoto";
 import Image from "next/image";
 import { Figure } from "@/components/Figure";
 import Link from "next/link";
@@ -26,7 +27,8 @@ export function InsightsIndex() {
 
   return (
     <>
-      <section aria-labelledby="insights-title" className="border-b border-line">
+      <section aria-labelledby="insights-title" className="relative isolate overflow-hidden on-photo flex min-h-[460px] flex-col justify-end lg:min-h-[520px]">
+        <HeroPhoto src="/img/pg-insights.webp" />
         <div className="container-x flex flex-col gap-8 pt-[140px] pb-12 lg:flex-row lg:items-end lg:justify-between lg:pt-[170px]">
           <div className="flex flex-col gap-6">
             <span data-reveal className="eyebrow">{s.eyebrow}</span>

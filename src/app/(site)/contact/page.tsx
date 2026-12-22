@@ -1,5 +1,5 @@
+import { HeroPhoto } from "@/components/HeroPhoto";
 import { pageMeta } from "@/lib/seo";
-import { Figure } from "@/components/Figure";
 import { site } from "@/lib/site";
 import { Eyebrow } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
@@ -35,7 +35,8 @@ export default function ContactPage() {
   return (
     <>
       {officeLd.map((d, i) => <JsonLd key={i} data={d} />)}
-      <section aria-labelledby="contact-title" className="relative overflow-hidden pt-[140px] lg:pt-[170px]">
+      <section aria-labelledby="contact-title" className="relative isolate overflow-hidden on-photo flex min-h-[520px] flex-col justify-end lg:min-h-[600px]  lg:pb-20 pt-[140px] lg:pt-[170px]">
+        <HeroPhoto src="/img/pg-contact-office.webp" position="50% 50%" />
         <div className="container-x relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div data-reveal className="flex flex-col gap-6">
             <Eyebrow>Contact</Eyebrow>
@@ -44,7 +45,6 @@ export default function ContactPage() {
           <p data-reveal className="max-w-[380px] text-base leading-[26px] text-muted">A senior person replies within one working day.</p>
         </div>
       </section>
-      <div className="container-x pt-12"><Figure src="/img/pg-contact-office.webp" alt="Office towers in Business Bay, Dubai, at golden hour" ratio="aspect-[16/6]" priority /></div>
       <section aria-label="Contact form and offices" className="pb-24 pt-12 lg:pb-40">
         <ContactForm initial={initial} aside={<Offices />} />
       </section>

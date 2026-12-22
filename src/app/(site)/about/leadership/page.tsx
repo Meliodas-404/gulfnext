@@ -1,3 +1,4 @@
+import { HeroPhoto } from "@/components/HeroPhoto";
 import { crumbs, pageMeta } from "@/lib/seo";
 import { Figure } from "@/components/Figure";
 import { site, socials } from "@/lib/site";
@@ -37,7 +38,8 @@ export default function LeadershipPage() {
       <JsonLd data={crumbs([["About", "/about"], ["Leadership", "/about/leadership"]])} />
       {personLd.map((p, i) => <JsonLd key={i} data={p} />)}
 
-      <section aria-labelledby="leadership-title" className="bg-navy-900 pt-[150px] pb-20 text-white lg:pt-[190px] lg:pb-28">
+      <section aria-labelledby="leadership-title" className="relative isolate overflow-hidden on-photo flex min-h-[520px] flex-col justify-end lg:min-h-[600px]  lg: pt-[150px]  lg:pt-[190px] lg:pb-28">
+        <HeroPhoto src="/img/step-scale.webp" position="50% 40%" />
         <div className="container-x flex flex-col gap-6">
           <h1 id="leadership-title" data-reveal className="h1 max-w-[900px] text-white">The people behind GulfNext</h1>
           <p data-reveal className="max-w-[620px] text-lg leading-[30px] text-white/80">A small leadership team accountable for every system we design, build and run for our clients.</p>

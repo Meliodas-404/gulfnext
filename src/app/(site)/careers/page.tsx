@@ -1,3 +1,4 @@
+import { HeroPhoto } from "@/components/HeroPhoto";
 import { Figure } from "@/components/Figure";
 import { crumbs, pageMeta } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -14,7 +15,8 @@ export default function CareersPage() {
   return (
     <>
       <JsonLd data={crumbs([["Careers", "/careers"]])} />
-      <section aria-labelledby="careers-title" className="border-b border-line bg-[radial-gradient(ellipse_50%_70%_at_85%_20%,var(--navy)_0%,var(--bg)_70%)] pb-[72px] pt-[140px] lg:pt-[170px]">
+      <section aria-labelledby="careers-title" className="relative isolate overflow-hidden on-photo flex min-h-[520px] flex-col justify-end lg:min-h-[600px]  lg: pb-[72px] pt-[140px] lg:pt-[170px]">
+        <HeroPhoto src="/img/eng-team.webp" position="50% 40%" />
         <div className="container-x flex flex-col gap-6">
           <div data-reveal><Eyebrow>Careers</Eyebrow></div>
           <h1 id="careers-title" data-reveal className="h1 max-w-[860px] text-fg">Build the Gulf&apos;s next platforms.</h1>
