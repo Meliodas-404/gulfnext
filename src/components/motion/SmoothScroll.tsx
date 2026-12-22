@@ -119,6 +119,47 @@ export function SmoothScroll() {
         });
       });
 
+      // 6. Inner page heroes get the landing page treatment: the headline rises word by word on load
+      //    and the hero picture slowly zooms out and sinks as you scroll away.
+      const home = pathname === "/" || pathname === "/ar";
+      if (!home && hero) {
+        const h1 = hero.querySelector<HTMLElement>("h1");
+        if (h1 && !h1.dataset.split) {
+          const split = new SplitText(h1, { type: "lines,words", mask: "lines" });
+          h1.dataset.split = "1";
+          gsap.from(split.words, { yPercent: 110, rotate: 3, duration: 1, ease: "expo.out", stagger: 0.045, delay: 0.1 });
+          const rest = h1.parentElement ? Array.from(h1.parentElement.children).filter((c) => c !== h1) : [];
+          if (rest.length) gsap.from(rest, { y: 28, duration: 0.9, ease: "power3.out", stagger: 0.08, delay: 0.45 });
+        }
+        const pic = hero.querySelector<HTMLElement>("img, video");
+        if (pic && pic.getBoundingClientRect().width > window.innerWidth * 0.4) {
+          gsap.fromTo(pic, { scale: 1.12 }, { scale: 1, yPercent: 8, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.6 } });
+        }
+      }
+
+      // 7. Card and tile grids rise into place one after another (transform only, nothing starts hidden).
+      gsap.utils.toArray<HTMLElement>("main section ul").forEach((ul) => {
+        if (ul === hero?.querySelector("ul") || ul.closest("[data-rise], [data-no-fx], nav, header, footer, .snap-x") || ul.classList.contains("snap-x")) return;
+        const items = Array.from(ul.children).filter((li): li is HTMLElement => li instanceof HTMLElement && !li.hasAttribute("data-reveal"));
+        if (items.length < 3 || ul.getBoundingClientRect().height < 120) return;
+        gsap.from(items, {
+          y: 60, rotate: rtl ? -1.2 : 1.2, duration: 0.95, ease: "power3.out", stagger: 0.07, clearProps: "transform",
+          scrollTrigger: { trigger: ul, start: "top 88%", once: true },
+        });
+      });
+
+      // 8. Large photos drift slower than the page, so every section has depth like the landing page.
+      gsap.utils.toArray<HTMLElement>("main section .overflow-hidden").forEach((box) => {
+        if (box.closest("section") === hero || box.closest("[data-no-fx]")) return;
+        const r = box.getBoundingClientRect();
+        if (r.width < window.innerWidth * 0.35 || r.height < 260) return;
+        const img = box.querySelector<HTMLElement>(":scope > img, :scope > div > img, :scope > video");
+        if (!img) return;
+        // Moves with the CSS translate property so it never fights the photo's own transform animations.
+        img.classList.add("fx-par");
+        gsap.fromTo(img, { "--py": "-6%" }, { "--py": "6%", ease: "none", scrollTrigger: { trigger: box, start: "top bottom", end: "bottom top", scrub: 0.5 } });
+      });
+
       gsap.utils.toArray<HTMLElement>("[data-words]").forEach((el) => {
         const words = el.querySelectorAll<HTMLElement>("[data-w]");
         gsap.fromTo(words, { opacity: 0.18 }, {

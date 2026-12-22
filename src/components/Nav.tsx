@@ -99,7 +99,7 @@ function PlatformsMenu({ onClose, locale }: { onClose: () => void; locale: Local
           {platforms.map((p, i) => (
             <Link key={p.name} href={L(p.href, locale)} onClick={onClose} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)}
               className="group flex gap-3.5 rounded-sm p-3 transition-colors hover:bg-surface-2">
-              <Image src={p.logo} alt="" width={40} height={40} className="size-10 shrink-0 rounded-sm" />
+              <Image src={p.logo} alt="" width={40} height={40} className={`size-10 shrink-0 ${p.logo.includes("joya") ? "object-contain" : "rounded-sm"}`} />
               <span className="flex flex-col gap-1">
                 <span className="font-display text-base font-semibold text-fg transition-colors group-hover:text-accent">{tr(p.name, locale)}</span>
                 <span className="text-[13px] leading-5 text-muted">{ar ? arDesc[p.name] : p.desc}</span>

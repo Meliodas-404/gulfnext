@@ -150,7 +150,7 @@ export default async function ArIndustryPage({ params }: Params) {
                     return (
                       <li key={f.href}>
                         <Link href={f.href} className="group flex items-center gap-4 rounded-sm border border-line bg-surface-2 p-4 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-primary">
-                          <Image src={p.logo} alt="" width={52} height={52} className="size-[52px] rounded-sm transition-transform duration-500 group-hover:-rotate-3 group-hover:scale-105" />
+                          <Image src={p.logo} alt="" width={52} height={52} className={`size-[52px] ${p.logo.includes("joya") ? "object-contain" : "rounded-sm"} transition-transform duration-500 group-hover:-rotate-3 group-hover:scale-105`} />
                           <span className="flex flex-1 flex-col gap-0.5"><span className="font-display text-[18px] font-semibold text-fg">{f.label}</span><span className="text-[14px] leading-5 text-muted">{arDesc[p.name] ?? p.desc}</span></span>
                           <ArrowRight aria-hidden className="size-5 text-muted transition-[transform,color] group-hover:translate-x-1 group-hover:text-accent rtl:-scale-x-100 rtl:group-hover:-translate-x-1" />
                         </Link>

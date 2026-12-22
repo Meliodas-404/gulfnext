@@ -44,7 +44,7 @@ export function ProductExplorer({ title, intro, products, labels }: { title: str
                 <button key={x.id} role="tab" aria-selected={on} onClick={() => { setP(i); setInd(0); setFeat(0); }}
                   className={clsx("group flex items-center gap-4 rounded-sm border p-4 text-start transition-[border-color,background-color] duration-300",
                     on ? "border-[#43B2E5] bg-[#43B2E5]/10" : "border-white/15 hover:border-white/40 hover:bg-white/[0.03]")}>
-                  <Image src={x.logo} alt="" width={56} height={56} className="size-12 shrink-0 rounded-sm transition-transform duration-500 group-hover:-rotate-3 group-hover:scale-105 md:size-14" />
+                  <Image src={x.logo} alt="" width={56} height={56} className={`size-12 shrink-0 ${x.logo.includes("joya") ? "object-contain" : "rounded-sm"} transition-transform duration-500 group-hover:-rotate-3 group-hover:scale-105 md:size-14`} />
                   <span className="flex flex-col gap-1">
                     <span className={clsx("font-display text-[24px] leading-7 font-semibold", on ? "text-[#43B2E5]" : "text-white")}>{x.name}</span>
                     <span className="text-[14px] leading-5 text-white/65">{x.tagline}</span>
