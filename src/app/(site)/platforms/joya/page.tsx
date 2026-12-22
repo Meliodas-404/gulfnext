@@ -104,7 +104,7 @@ export default function JoyaPage() {
             <Eyebrow>ARABIC + ENGLISH, NATURALLY</Eyebrow>
             <h2 id="joya-conv" className="h2 text-fg">Arabic. English. Both.</h2>
             <p className="max-w-[520px] text-[17px] leading-7 text-muted">Joya follows your visitors in either language.</p>
-            <div className="group relative mt-2 aspect-[4/3] w-full max-w-[560px] overflow-hidden rounded-[14px]"><Image src="/img/joya-conv-gcc.webp" alt="An Emirati couple talking to Joya on a kiosk in a Dubai mall" fill sizes="(min-width:1024px) 560px, 100vw" className="object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-105" /></div>
+            <div className="group relative mt-2 aspect-[4/3] w-full max-w-[560px] overflow-hidden rounded-[14px]"><Image src="/img/joya-mall-kiosk.webp" alt="An Emirati couple talking to Joya on a kiosk in a Dubai mall" fill sizes="(min-width:1024px) 560px, 100vw" className="object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-105" /></div>
           </div>
           <ConversationChat />
         </div>
