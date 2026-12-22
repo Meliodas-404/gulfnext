@@ -1,7 +1,12 @@
+import { HeroPhoto } from "@/components/HeroPhoto";
+import { SolutionStory } from "@/components/SolutionStory";
+import { BrandFrame } from "@/components/BrandFrame";
+import { solutionImages } from "@/content/industryVisuals";
+import { platforms as sitePlatforms } from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { crumbs, pageMeta } from "@/lib/seo";
 import { sectors, site } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
@@ -64,11 +69,17 @@ export default async function IndustryPage({ params }: Params) {
             <Button href={`/contact?intent=project`}>Talk to us</Button>
             {p.caseStudy && <Button href={p.caseStudy} variant="ghost" icon="none">Read the case study</Button>}
           </div>
+          <nav aria-label="On this page" className="hero-rest flex flex-wrap gap-2 pt-2">
+            <a href="#challenge" className="rounded-full border border-white/25 bg-white/5 px-4 py-2 text-[13px] text-white/85 backdrop-blur transition-colors hover:border-[#43B2E5] hover:text-white">The challenge</a>
+            <a href="#solutions" className="rounded-full border border-white/25 bg-white/5 px-4 py-2 text-[13px] text-white/85 backdrop-blur transition-colors hover:border-[#43B2E5] hover:text-white">How we help</a>
+            <a href="#fit" className="rounded-full border border-white/25 bg-white/5 px-4 py-2 text-[13px] text-white/85 backdrop-blur transition-colors hover:border-[#43B2E5] hover:text-white">What we use</a>
+            <a href="#faq" className="rounded-full border border-white/25 bg-white/5 px-4 py-2 text-[13px] text-white/85 backdrop-blur transition-colors hover:border-[#43B2E5] hover:text-white">Questions</a>
+          </nav>
         </div>
       </section>
 
       {/* Problems */}
-      <section aria-labelledby="problems-title" className="container-x section-y grid gap-12 lg:grid-cols-[1fr_1.2fr]">
+      <section id="challenge" aria-labelledby="problems-title" className="scroll-mt-20 container-x section-y grid gap-12 lg:grid-cols-[1fr_1.2fr]">
         <div data-reveal className="flex flex-col gap-5">
           <Eyebrow>THE CHALLENGE</Eyebrow>
           <h2 id="problems-title" className="h2 text-fg">What slows {s.name.toLowerCase()} teams down.</h2>
@@ -87,56 +98,66 @@ export default async function IndustryPage({ params }: Params) {
       </section>
 
       {/* Solutions */}
-      <section aria-labelledby="solutions-title" className="bg-navy-900 text-white">
-        <div className="container-x section-y flex flex-col gap-12">
-          <div className="flex flex-col gap-5">
-            <h2 id="solutions-title" className="h2 max-w-[760px] text-white">How GulfNext helps {s.name.toLowerCase()}.</h2>
+      <section id="solutions" aria-labelledby="solutions-title" className="scroll-mt-20 bg-navy-900 text-white">
+        <div className="container-x section-y flex flex-col gap-10 lg:gap-4">
+          <div className="flex max-w-[760px] flex-col gap-4 lg:pb-6">
+            <h2 id="solutions-title" className="h2 text-white">How GulfNext helps {s.name.toLowerCase()}.</h2>
+            <p className="text-[17px] leading-7 text-white/70">Four ways we help, from the front desk to the back office. Scroll to walk through each one.</p>
           </div>
-          <div data-reveal className="group relative aspect-[16/9] overflow-hidden rounded-sm md:aspect-[21/8]">
-            <div data-drift className="absolute -inset-y-[10%] inset-x-0"><Image src={`/img/solve-${s.id}.webp`} alt="" fill sizes="100vw" className="object-cover transition-transform duration-[2400ms] ease-out group-hover:scale-[1.04]" /></div>
-            <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgba(11,31,58,0.55)_0%,transparent_60%)] rtl:bg-[linear-gradient(270deg,rgba(11,31,58,0.55)_0%,transparent_60%)]" />
-          </div>
-          <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {p.solutions.map((x) => (
-              <li key={x.t} data-reveal className="group flex flex-col gap-3 rounded-sm border border-white/15 bg-navy-700 p-6 transition-[transform,border-color,background-color] duration-300 hover:-translate-y-1 hover:border-[#43B2E5]/60 hover:bg-navy-700/70">
-                <Check aria-hidden className="size-5 text-[#43B2E5]" />
-                <h3 className="font-display text-xl font-semibold text-white">{x.t}</h3>
-                <p className="text-[15px] leading-6 text-white/75">{x.d}</p>
-              </li>
-            ))}
-          </ul>
+          <SolutionStory items={p.solutions.map((x, i) => ({ ...x, img: solutionImages(s.id as SectorId)[i] }))} />
         </div>
       </section>
 
       {/* Services and platforms */}
-      <section aria-labelledby="fit-title" className="container-x section-y grid gap-10 lg:grid-cols-2">
-        <div data-reveal className="flex flex-col gap-5">
-          <Eyebrow>SERVICES AND PLATFORMS</Eyebrow>
-          <h2 id="fit-title" className="h2 text-fg">What we use.</h2>
-          <figure className={`relative mt-4 aspect-[16/10] w-full overflow-hidden rounded-sm ${p.product.contain ? "bg-sand-100" : "bg-navy-900"}`}>
-            <Image src={p.product.src} alt={p.product.alt} fill sizes="(min-width:1024px) 560px, 100vw" className={p.product.contain ? "object-contain object-top p-4" : "object-cover"} />
-          </figure>
-        </div>
-        <div className="flex flex-col justify-end gap-8">
-          {[["Services", services], ["Our platforms", platforms]].filter(([, l]) => (l as typeof services).length).map(([label, list]) => (
-            <div key={label as string} className="flex flex-col gap-3">
-              <h3 className="font-display text-base font-semibold text-fg">{label as string}</h3>
-              <ul className="flex flex-wrap gap-2">
-                {(list as typeof services).map((f) => (
-                  <li key={f.href}>
-                    <Link href={f.href} className="group inline-flex items-center gap-2 rounded-sm border border-line-strong px-4 py-2.5 text-[15px] text-fg transition-colors hover:border-accent hover:text-accent">
-                      {f.label}<ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+      <section id="fit" aria-labelledby="fit-title" className="container-x section-y scroll-mt-20 flex flex-col gap-10">
+        <h2 id="fit-title" className="h2 text-fg">What we use.</h2>
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14">
+          <div className="flex flex-col gap-8">
+            {services.length > 0 && (
+              <div className="flex flex-col gap-4">
+                <h3 className="font-display text-base font-semibold text-muted">Services</h3>
+                <ul data-rise className="grid gap-3 sm:grid-cols-2">
+                  {services.map((f, i) => {
+                    const id = f.href.split("/").pop();
+                    return (
+                      <li key={f.href} style={{ "--i": i } as React.CSSProperties}>
+                        <Link href={f.href} className="group relative flex h-[170px] flex-col justify-end overflow-hidden rounded-sm p-5">
+                          <Image src={`/img/svc-${id}-hero.webp`} alt="" fill sizes="(min-width:1024px) 22vw, 50vw" className="object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-110" />
+                          <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,31,58,0.1)_20%,rgba(11,31,58,0.9)_100%)]" />
+                          <span className="relative flex items-center gap-2 font-display text-[18px] font-semibold text-white">{f.label}<ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1" /></span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
+            {platforms.length > 0 && (
+              <div className="flex flex-col gap-4">
+                <h3 className="font-display text-base font-semibold text-muted">Our platforms</h3>
+                <ul className="flex flex-col gap-3">
+                  {platforms.map((f) => {
+                    const p = sitePlatforms.find((x) => f.href.endsWith(x.href))!;
+                    return (
+                      <li key={f.href}>
+                        <Link href={f.href} className="group flex items-center gap-4 rounded-sm border border-line bg-surface-2 p-4 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-primary">
+                          <Image src={p.logo} alt="" width={52} height={52} className="size-[52px] rounded-sm transition-transform duration-500 group-hover:-rotate-3 group-hover:scale-105" />
+                          <span className="flex flex-1 flex-col gap-0.5"><span className="font-display text-[18px] font-semibold text-fg">{f.label}</span><span className="text-[14px] leading-5 text-muted">{p.desc}</span></span>
+                          <ArrowRight aria-hidden className="size-5 text-muted transition-[transform,color] group-hover:translate-x-1 group-hover:text-accent rtl:-scale-x-100 rtl:group-hover:-translate-x-1" />
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
+          </div>
+          <div data-reveal><BrandFrame src={p.product.src} alt={p.product.alt} caption={p.product.alt} /></div>
         </div>
       </section>
 
       {/* FAQ */}
-      <section aria-labelledby="sfaq-title" className="bg-sand-100">
+      <section id="faq" aria-labelledby="sfaq-title" className="scroll-mt-20 bg-sand-100">
         <div className="container-x section-y flex flex-col gap-12 lg:flex-row lg:gap-20">
           <div data-reveal className="flex shrink-0 flex-col gap-5 lg:w-[440px]">
             <Eyebrow>FAQ</Eyebrow>
@@ -152,8 +173,8 @@ export default async function IndustryPage({ params }: Params) {
         <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
           {others.map((o) => (
             <li key={o.id}>
-              <Link href={`/industries/${o.id}`} className="group relative flex h-[160px] items-end overflow-hidden rounded-sm p-4">
-                <Image src={profiles[o.id as SectorId].scene.src} alt="" fill sizes="(min-width:1024px) 16vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+              <Link href={`/industries/${o.id}`} className="group relative flex h-[200px] items-end overflow-hidden rounded-sm p-4">
+                <Image src={`/img/tile-${o.id}.webp`} alt="" fill sizes="(min-width:1024px) 16vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                 <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_30%,color-mix(in_oklab,var(--navy-900)_90%,transparent)_100%)]" />
                 <span className="relative font-display text-[17px] font-semibold text-white">{o.name}</span>
               </Link>
@@ -163,7 +184,8 @@ export default async function IndustryPage({ params }: Params) {
       </section>
 
       {/* CTA */}
-      <section aria-labelledby="scta-title" className="bg-navy-900 text-white">
+      <section aria-labelledby="scta-title" className="relative isolate overflow-hidden on-photo text-white">
+        <HeroPhoto src={`/img/band-tile-${s.id}.webp`} />
         <div className="container-x section-y flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
           <h2 id="scta-title" className="h2 max-w-[640px] text-white">Planning a {s.name.toLowerCase()} project?</h2>
           <div className="flex flex-wrap gap-3">
