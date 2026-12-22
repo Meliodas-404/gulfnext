@@ -421,3 +421,7 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 @keyframes why-row { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: none; } }
+
+/* Pointer light on dark bands (SmoothScroll adds the layer on services, industry and product pages). */
+.fx-glow { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .5s;
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgb(67 178 229 / 0.16), transparent 60%); }

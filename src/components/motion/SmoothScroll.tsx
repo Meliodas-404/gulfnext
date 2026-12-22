@@ -160,6 +160,57 @@ export function SmoothScroll() {
         gsap.fromTo(img, { "--py": "-6%" }, { "--py": "6%", ease: "none", scrollTrigger: { trigger: box, start: "top bottom", end: "bottom top", scrub: 0.5 } });
       });
 
+      // 9. Deeper scenes on the services, industry and product pages.
+      if (/^(\/ar)?\/(services|industries|platforms)/.test(pathname)) {
+        const sections = gsap.utils.toArray<HTMLElement>("main section").filter((s) => s !== hero && !s.closest("[data-no-fx]"));
+
+        // a. Wide photos open from a framed window to full width as they scroll in, and the photo eases back.
+        gsap.utils.toArray<HTMLElement>("main section .overflow-hidden").forEach((box) => {
+          if (box.closest("section") === hero || box.closest("[data-no-fx]")) return;
+          const r = box.getBoundingClientRect();
+          if (r.width < window.innerWidth * 0.6 || r.height < 200) return;
+          gsap.fromTo(box, { clipPath: "inset(10% 14% 10% 14% round 28px)" }, {
+            clipPath: "inset(0% 0% 0% 0% round 14px)", ease: "none",
+            scrollTrigger: { trigger: box, start: "top bottom", end: "center 60%", scrub: 0.6 },
+          });
+        });
+
+        // b. Section headings travel sideways a little as the section passes, giving each band its own pace.
+        sections.forEach((s, i) => {
+          const h = s.querySelector<HTMLElement>("h2");
+          if (!h) return;
+          const dir = (i % 2 ? 1 : -1) * (rtl ? -1 : 1);
+          gsap.fromTo(h, { x: dir * 50 }, { x: dir * -20, ease: "none", scrollTrigger: { trigger: s, start: "top bottom", end: "bottom top", scrub: 0.8 } });
+        });
+
+        // c. Side photos in alternating rows swing in on a 3D hinge.
+        gsap.utils.toArray<HTMLElement>("main section[id] .overflow-hidden").forEach((box, i) => {
+          if (box.closest("section") === hero || box.closest("[data-no-fx]")) return;
+          const r = box.getBoundingClientRect();
+          if (r.width >= window.innerWidth * 0.6 || r.width < 220 || r.height < 180) return;
+          gsap.fromTo(box, { rotateY: (i % 2 ? -18 : 18) * (rtl ? -1 : 1), rotateX: 6, scale: 0.9, transformPerspective: 1200 }, {
+            rotateY: 0, rotateX: 0, scale: 1, ease: "none",
+            scrollTrigger: { trigger: box, start: "top bottom", end: "top 45%", scrub: 0.6 },
+          });
+        });
+
+        // d. Dark bands get a soft light that follows the pointer.
+        if (window.matchMedia("(pointer: fine)").matches) {
+          sections.filter((s) => s.matches(".bg-navy-900, [class*='bg-[#07'], [class*='bg-[#0e']")).forEach((s) => {
+            const glow = document.createElement("div");
+            glow.setAttribute("aria-hidden", "true");
+            glow.className = "fx-glow";
+            if (getComputedStyle(s).position === "static") s.style.position = "relative";
+            s.style.isolation = "isolate";
+            s.prepend(glow);
+            const move = (e: PointerEvent) => { const r = s.getBoundingClientRect(); glow.style.setProperty("--mx", `${e.clientX - r.left}px`); glow.style.setProperty("--my", `${e.clientY - r.top}px`); glow.style.opacity = "1"; };
+            const leave = () => { glow.style.opacity = "0"; };
+            s.addEventListener("pointermove", move); s.addEventListener("pointerleave", leave);
+            ScrollTrigger.create({ trigger: s, onKill: () => { s.removeEventListener("pointermove", move); s.removeEventListener("pointerleave", leave); glow.remove(); } });
+          });
+        }
+      }
+
       gsap.utils.toArray<HTMLElement>("[data-words]").forEach((el) => {
         const words = el.querySelectorAll<HTMLElement>("[data-w]");
         gsap.fromTo(words, { opacity: 0.18 }, {
