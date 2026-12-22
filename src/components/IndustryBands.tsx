@@ -4,6 +4,10 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 type Item = { id: string; name: string; desc: string; href: string; img: string };
 
@@ -26,6 +30,32 @@ export function IndustryBands({ id = "ind-title", title, items, more, all, allHr
     return () => { el.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
   }, []);
 
+  // Desktop: pin the band and let vertical scroll walk the columns sideways; the active
+  // column and background follow. Phones keep the swipeable row; reduce motion keeps the arrows.
+  const sec = useRef<HTMLElement>(null);
+  const [pinned, setPinned] = useState(false);
+  useEffect(() => {
+    const el = sec.current, ul = row.current; if (!el || !ul) return;
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+      const n = items.length;
+      const max = () => ul.scrollWidth - ul.clientWidth;
+      if (max() < 8) return;
+      setPinned(true);
+      const st = ScrollTrigger.create({
+        trigger: el, start: "top top", end: () => `+=${Math.max(max(), n * 260)}`, pin: true, pinSpacing: true, scrub: true, anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          const p = self.progress;
+          ul.scrollLeft = (rtl ? -1 : 1) * p * max();
+          setActive(Math.min(n - 1, Math.round(p * (n - 1))));
+        },
+      });
+      return () => { st.kill(); setPinned(false); };
+    });
+    return () => mm.revert();
+  }, [items.length, rtl]);
+
   const step = (dir: 1 | -1) => {
     const el = row.current; if (!el) return;
     const w = (el.querySelector("li") as HTMLElement | null)?.offsetWidth ?? 300;
@@ -35,7 +65,7 @@ export function IndustryBands({ id = "ind-title", title, items, more, all, allHr
   const Next = rtl ? ChevronLeft : ChevronRight;
 
   return (
-    <section aria-labelledby={id} className="relative isolate overflow-hidden bg-navy-900 text-white">
+    <section ref={sec} aria-labelledby={id} className="relative isolate overflow-hidden bg-navy-900 text-white lg:min-h-svh">
       {items.map((it, i) => (
         <Image key={it.id} src={it.img} alt="" aria-hidden fill sizes="100vw"
           className={clsx("-z-10 object-cover object-[50%_35%] transition-[opacity,transform] duration-[900ms] ease-[cubic-bezier(.16,1,.3,1)]", i === active ? "scale-100 opacity-100" : "scale-[1.04] opacity-0")} />
@@ -44,7 +74,7 @@ export function IndustryBands({ id = "ind-title", title, items, more, all, allHr
 
       <div className="container-x flex items-start justify-between gap-6 pt-16 lg:pt-20">
         <h2 id={id} className="font-display text-[clamp(48px,8vw,120px)] leading-[0.95] font-semibold tracking-[-0.03em] text-white/90">{title}</h2>
-        <div className="hidden items-center gap-2 pt-4 md:flex">
+        <div className={clsx("hidden items-center gap-2 pt-4 md:flex", pinned && "lg:hidden")}>
           {all && allHref && <Link href={allHref} className="me-3 text-sm font-medium text-white/85 underline-offset-4 hover:underline">{all}</Link>}
           <button type="button" aria-label="Previous" onClick={() => step(-1)} disabled={edge.start}
             className="grid size-11 place-items-center rounded-full border border-white/40 transition-colors hover:bg-white hover:text-navy-900 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-white"><Prev className="size-5" /></button>
@@ -53,7 +83,7 @@ export function IndustryBands({ id = "ind-title", title, items, more, all, allHr
         </div>
       </div>
 
-      <ul ref={row} className="mt-10 flex h-[440px] snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] lg:h-[520px] [&::-webkit-scrollbar]:hidden">
+      <ul ref={row} className={clsx("mt-10 flex h-[440px] overflow-x-auto", pinned ? "snap-none" : "snap-x snap-mandatory", " [scrollbar-width:none] lg:h-[calc(100svh-260px)] lg:min-h-[480px] [&::-webkit-scrollbar]:hidden")}>
         {items.map((it, i) => {
           const on = i === active;
           return (
