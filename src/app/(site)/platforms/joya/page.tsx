@@ -65,7 +65,7 @@ const jsonLd = [
     "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Joya",
     applicationCategory: "BusinessApplication", operatingSystem: "Kiosk, Web",
     description: "Bilingual Arabic and English AI receptionist and digital human for front desks in the GCC.",
-    url: `${site.url}${path}`, image: `${site.url}/img/logo-joya.webp`, inLanguage: ["ar", "en"],
+    url: `${site.url}${path}`, image: `${site.url}/img/joya-avatar.webp`, inLanguage: ["ar", "en"],
     publisher: { "@type": "Organization", name: site.name, url: site.url },
   },
   {

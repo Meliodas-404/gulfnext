@@ -161,7 +161,7 @@ export function SmoothScroll() {
       });
 
       // 9. Deeper scenes on the services, industry and product pages.
-      if (/^(\/ar)?\/(services|industries|platforms)/.test(pathname)) {
+      if (/^(\/ar)?\/(services|industries|platforms|about)/.test(pathname)) {
         const sections = gsap.utils.toArray<HTMLElement>("main section").filter((s) => s !== hero && !s.closest("[data-no-fx]"));
 
         // a. Wide photos open from a framed window to full width as they scroll in, and the photo eases back.
@@ -209,6 +209,28 @@ export function SmoothScroll() {
             ScrollTrigger.create({ trigger: s, onKill: () => { s.removeEventListener("pointermove", move); s.removeEventListener("pointerleave", leave); glow.remove(); } });
           });
         }
+      }
+
+
+      // 10. About: card, agenda and leader grids fold up in 3D one after another as you scroll,
+      //     and long story paragraphs light up line by line. (Animates the child, since the li has its own CSS rise.)
+      if (/^(\/ar)?\/about/.test(pathname)) {
+        gsap.utils.toArray<HTMLElement>("main section ul").forEach((ul) => {
+          if (ul.closest("section") === hero || ul.closest("nav, footer, [data-no-fx]")) return;
+          const kids = Array.from(ul.children).map((li) => li.firstElementChild).filter((c): c is HTMLElement => c instanceof HTMLElement);
+          if (kids.length < 2) return;
+          kids.forEach((c, i) => {
+            gsap.fromTo(c, { rotateX: 28, y: 90, scale: 0.9, transformPerspective: 1100, transformOrigin: "50% 100%" }, {
+              rotateX: 0, y: 0, scale: 1, ease: "none",
+              scrollTrigger: { trigger: ul, start: `top+=${(i % 5) * 30} bottom`, end: `top+=${(i % 5) * 30} 50%`, scrub: 0.7 },
+            });
+          });
+        });
+        gsap.utils.toArray<HTMLElement>("main section p").forEach((p) => {
+          if (p.closest("section") === hero || (p.textContent || "").length < 120 || p.closest("li, [data-no-fx]")) return;
+          const split = new SplitText(p, { type: "lines" });
+          gsap.fromTo(split.lines, { opacity: 0.2 }, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: p, start: "top 85%", end: "bottom 55%", scrub: true } });
+        });
       }
 
       gsap.utils.toArray<HTMLElement>("[data-words]").forEach((el) => {

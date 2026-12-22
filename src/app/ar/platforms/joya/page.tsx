@@ -69,7 +69,7 @@ const jsonLd = [
     "@context": "https://schema.org", "@type": "SoftwareApplication", name: "جويا", alternateName: "Joya",
     applicationCategory: "BusinessApplication", operatingSystem: "Kiosk, Web",
     description: "موظفة استقبال بالذكاء الاصطناعي وإنسان رقمي يتحدث العربية والإنجليزية لمكاتب الاستقبال في دول الخليج.",
-    url: arUrl, image: `${site.url}/img/logo-joya.webp`, inLanguage: "ar",
+    url: arUrl, image: `${site.url}/img/joya-avatar.webp`, inLanguage: "ar",
     publisher: { "@type": "Organization", name: site.name, url: site.url },
   },
   {

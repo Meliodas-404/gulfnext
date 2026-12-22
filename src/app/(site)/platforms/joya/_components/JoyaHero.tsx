@@ -89,7 +89,7 @@ export function JoyaHero() {
 
         <div className="pointer-events-none relative flex w-full flex-col justify-end gap-8 px-5 pt-[130px] pb-10 md:px-10 lg:w-[680px] lg:justify-center lg:px-16">
           <div className="flex items-center gap-3">
-            <Image src="/img/logo-joya.webp" alt="" width={36} height={36} className="size-9 object-contain" />
+            <Image src="/img/joya-avatar.webp" alt="" width={36} height={36} className="size-9 object-contain" />
             <span className="text-xs font-medium tracking-[0.16em] text-[#F19A4A]">{c.tag}</span>
           </div>
           <h1 id="joya-hero" className="flex flex-col gap-3">
