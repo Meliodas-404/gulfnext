@@ -131,7 +131,8 @@ export function SmoothScroll() {
           const rest = h1.parentElement ? Array.from(h1.parentElement.children).filter((c) => c !== h1) : [];
           if (rest.length) gsap.from(rest, { y: 28, duration: 0.9, ease: "power3.out", stagger: 0.08, delay: 0.45 });
         }
-        const pic = hero.querySelector<HTMLElement>("img, video");
+        // Joya's portrait and the live Beto keep their own framing: zooming would crop them.
+        const pic = hero.querySelector("[data-joya-stage], canvas") ? null : hero.querySelector<HTMLElement>("img, video");
         if (pic && pic.getBoundingClientRect().width > window.innerWidth * 0.4) {
           gsap.fromTo(pic, { scale: 1.12 }, { scale: 1, yPercent: 8, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: 0.6 } });
         }

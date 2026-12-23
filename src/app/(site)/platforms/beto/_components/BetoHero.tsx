@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import clsx from "clsx";
 import { usePathname } from "next/navigation";
+import { BetoBot } from "@/components/BetoBot";
 import { Button } from "@/components/ui";
 import { L, localeFromPath } from "@/lib/i18n";
 
@@ -12,8 +13,8 @@ const layers = ["06 Apps", "05 Security", "04 Agents", "03 Knowledge hub", "02 M
 const layersAr = ["06 التطبيقات", "05 الأمن", "04 الوكلاء", "03 مركز المعرفة", "02 النماذج", "01 البنية التحتية"];
 
 const copy = {
-  en: { tag: "BETO · PRIVATE AI CLOUD FOR ENTERPRISES", h1a: "Your own AI.", h1b: "Your rules.", lead: "A private AI cloud, hosted in the Gulf or on your own servers. Your data, your models, your keys.", chips: ["Private", "Sovereign", "Made for you"], book: "Book a briefing", talk: "Talk to Beto", avatar: "Beto, the private AI assistant avatar", stack: "Beto stack layers" },
-  ar: { tag: "بيتو · سحابة ذكاء اصطناعي خاصة للمؤسسات", h1a: "ذكاؤك الاصطناعي الخاص.", h1b: "بقواعدك أنت.", lead: "سحابة ذكاء اصطناعي خاصة، مستضافة في الخليج أو على خوادمك. بياناتك ونماذجك ومفاتيحك.", chips: ["خاصة", "سيادية", "مصممة لك"], book: "احجز جلسة تعريفية", talk: "تحدث إلى بيتو", avatar: "بيتو، الصورة الرمزية لمساعد الذكاء الاصطناعي الخاص", stack: "طبقات منظومة بيتو" },
+  en: { tag: "BETO · PRIVATE AI CLOUD FOR ENTERPRISES", h1a: "Your own AI.", h1b: "Your rules.", lead: "A private AI cloud, hosted in the Gulf or on your own servers. Your data, your models, your keys.", chips: ["Private", "Sovereign", "Made for you"], book: "Book a briefing", talk: "Talk to Beto", avatar: "Beto, the private AI assistant. Tap to say hello.", stack: "Beto stack layers" },
+  ar: { tag: "بيتو · سحابة ذكاء اصطناعي خاصة للمؤسسات", h1a: "ذكاؤك الاصطناعي الخاص.", h1b: "بقواعدك أنت.", lead: "سحابة ذكاء اصطناعي خاصة، مستضافة في الخليج أو على خوادمك. بياناتك ونماذجك ومفاتيحك.", chips: ["خاصة", "سيادية", "مصممة لك"], book: "احجز جلسة تعريفية", talk: "تحدث إلى بيتو", avatar: "بيتو، مساعد الذكاء الاصطناعي الخاص. انقر لإلقاء التحية.", stack: "طبقات منظومة بيتو" },
 };
 
 /** Always dark stage (both themes), white text. */
@@ -33,16 +34,16 @@ export function BetoHero() {
   }, [paused, reduce]);
 
   return (
-    <section aria-labelledby="beto-hero" className={`relative overflow-hidden ${ar ? "bg-[radial-gradient(ellipse_60%_70%_at_28%_55%,#123a7a_0%,#0a1530_45%,var(--navy-900)_85%)]" : "bg-[radial-gradient(ellipse_60%_70%_at_72%_55%,#123a7a_0%,#0a1530_45%,var(--navy-900)_85%)]"}`}>
+    <section aria-labelledby="beto-hero" className={`relative overflow-hidden ${ar ? "bg-[radial-gradient(ellipse_60%_70%_at_28%_55%,#0D5548_0%,#0B2430_45%,var(--navy-900)_85%)]" : "bg-[radial-gradient(ellipse_60%_70%_at_72%_55%,#0D5548_0%,#0B2430_45%,var(--navy-900)_85%)]"}`}>
       <div className="container-x relative flex flex-col gap-12 pt-[130px] pb-16 lg:pt-[150px] xl:min-h-[880px] xl:flex-row xl:gap-10">
         <div className="flex flex-col justify-between gap-10 xl:w-[640px] xl:shrink-0">
           <div className="flex flex-col gap-7">
             <div className="flex items-center gap-3">
               <Image src="/img/logo-beto.webp" alt="" width={36} height={36} className="size-9 rounded-sm" />
-              <span className="font-mono text-xs tracking-[0.16em] text-primary">{t.tag}</span>
+              <span className="font-mono text-xs tracking-[0.16em] text-[#0BB58C]">{t.tag}</span>
             </div>
-            <h1 id="beto-hero" className="h1 text-white">{t.h1a}<br /><span className="text-[#43B2E5]">{t.h1b}</span></h1>
-            <p className="lead max-w-[540px] text-[#F1EBDD]">{t.lead}</p>
+            <h1 id="beto-hero" className="h1 text-white">{t.h1a}<br /><span className="text-[#0BB58C]">{t.h1b}</span></h1>
+            <p className="lead max-w-[540px] text-[#E3EBEE]">{t.lead}</p>
             <ul className="flex flex-wrap gap-2.5">
               {t.chips.map((c) => (
                 <li key={c} className="rounded-sm border border-white/20 px-3.5 py-2 text-[13px] text-white transition-colors hover:border-primary">{c}</li>
@@ -56,19 +57,13 @@ export function BetoHero() {
         </div>
 
         <div className={ar ? "relative flex flex-1 flex-col items-center justify-end xl:pe-[220px]" : "relative flex flex-1 flex-col items-center justify-end xl:pr-[220px]"}>
-          <motion.div
-            className="relative h-[380px] w-[285px] md:h-[560px] md:w-[420px]"
-            animate={reduce ? undefined : { y: [0, -12, 0] }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <Image src="/img/beto-avatar.webp" alt={t.avatar} fill sizes="420px" className="object-contain" />
-          </motion.div>
+          <BetoBot label={t.avatar} className="z-10 -mb-10 h-[420px] w-full max-w-[380px] md:h-[600px] md:max-w-[480px] md:-mb-14" />
           <motion.div
             aria-hidden
-            className="h-10 w-[300px] rounded-[50%] border-2 border-[#43B2E5] md:w-[440px]"
-            animate={reduce ? undefined : { boxShadow: ["0 0 40px rgba(67,178,229,0.4)", "0 0 80px rgba(67,178,229,0.75)", "0 0 40px rgba(67,178,229,0.4)"] }}
+            className="h-10 w-[300px] rounded-[50%] border-2 border-[#0BB58C] md:w-[440px]"
+            animate={reduce ? undefined : { boxShadow: ["0 0 40px rgba(11,181,140,0.4)", "0 0 80px rgba(11,181,140,0.75)", "0 0 40px rgba(11,181,140,0.4)"] }}
             transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-            style={{ boxShadow: "0 0 60px rgba(67,178,229,0.6)" }}
+            style={{ boxShadow: "0 0 60px rgba(11,181,140,0.6)" }}
           />
         </div>
 

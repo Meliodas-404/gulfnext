@@ -6,7 +6,7 @@ function pick(sector: SectorId, t: string): string {
   if (/patient/.test(x)) return "/img/sector-healthcare.webp";
   if (/guest|concierge/.test(x) && sector === "hospitality") return "/img/sector-hospitality.webp";
   if (/joya|branch|service centre|front door|concierge/.test(x))
-    return sector === "banking" ? "/img/band-joya-banking.webp" : sector === "government" ? "/img/band-joya-government.webp" : "/img/band-joya-corporate.webp";
+    return sector === "banking" ? "/img/band-joya-banking-gn.webp" : sector === "government" ? "/img/band-joya-government-gn.webp" : "/img/band-joya-corporate-gn.webp";
   if (/document ai/.test(x)) return "/img/hl-ai-ocr.webp";
   if (/private ai/.test(x)) return sector === "government" ? "/img/band-beto-government.webp" : sector === "healthcare" ? "/img/band-beto-healthcare.webp" : "/img/band-beto-banking.webp";
   if (/sales assistant|guest messaging/.test(x)) return "/img/hl-ai-agents.webp";

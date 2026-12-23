@@ -9,9 +9,9 @@ type Variant = "primary" | "secondary" | "light" | "ghost" | "link";
 // Base colours, and the colour of the fill that sweeps in from the left on hover.
 const styles: Record<Variant, { base: string; fill: string; hoverText: string }> = {
   primary: { base: "bg-primary text-on-primary", fill: "bg-primary-strong", hoverText: "group-hover:text-white" },
-  light: { base: "bg-white text-[#0B1F3A]", fill: "bg-primary-strong", hoverText: "group-hover:text-white" },
+  light: { base: "bg-white text-[#0C1B29]", fill: "bg-primary-strong", hoverText: "group-hover:text-white" },
   secondary: { base: "border border-line-strong text-fg", fill: "bg-primary-strong", hoverText: "group-hover:text-white" },
-  ghost: { base: "border border-white/30 text-white", fill: "bg-white", hoverText: "group-hover:text-[#0B1F3A]" },
+  ghost: { base: "border border-white/30 text-white", fill: "bg-white", hoverText: "group-hover:text-[#0C1B29]" },
   link: { base: "text-accent px-0! py-0!", fill: "", hoverText: "" },
 };
 

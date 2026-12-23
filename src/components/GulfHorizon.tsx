@@ -40,8 +40,8 @@ export function GulfHorizon({ t }: { t: T }) {
           <span key={p.name} className="gh-pin absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${p.x}%`, top: `${p.y}%` }} dir="ltr">
             <span className="relative flex items-center gap-2">
               <span className="relative grid size-3 place-items-center">
-                <span className="absolute inset-0 animate-ping rounded-full bg-[#43B2E5]/70" />
-                <span className="size-2 rounded-full bg-[#43B2E5] shadow-[0_0_12px_#43B2E5]" />
+                <span className="absolute inset-0 animate-ping rounded-full bg-[#0BB58C]/70" />
+                <span className="size-2 rounded-full bg-[#0BB58C] shadow-[0_0_12px_#0BB58C]" />
               </span>
               <span className="rounded-sm bg-black/50 px-2 py-0.5 text-[12px] font-semibold tracking-[0.04em] backdrop-blur">{p.name}</span>
             </span>

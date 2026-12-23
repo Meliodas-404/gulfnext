@@ -28,7 +28,7 @@ export function ChallengeCards({ items }: { items: { t: string; img: string }[] 
           <div className="absolute inset-x-0 top-0 h-[68%] transition-transform duration-500 ease-out [transform:translate3d(var(--ox,0),var(--oy,0),0)]">
             <Image src={x.img} alt="" fill sizes="(min-width:640px) 30vw, 90vw" className="ai-obj object-contain p-10" />
           </div>
-          <span aria-hidden className="relative font-mono text-sm text-[#43B2E5]">{String(i + 1).padStart(2, "0")}</span>
+          <span aria-hidden className="relative font-mono text-sm text-[#0BB58C]">{String(i + 1).padStart(2, "0")}</span>
           <p className="relative mt-2 font-display text-[19px] leading-7 font-semibold">{x.t}</p>
         </li>
       ))}

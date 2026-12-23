@@ -95,7 +95,7 @@ export default function AboutPageAr() {
               ["إعداد سريع", "فريق محدد يبدأ بسرعة ويتعلم طبيعة عملك."],
               ["تعاون مرن", "تكلفة ثابتة، أو الوقت والمواد، أو فرق مخصصة، أو الدعم."],
             ].map(([t, d], i) => (
-              <li key={t} data-reveal className="group flex flex-col overflow-hidden rounded-sm border border-white/12 bg-white/[0.03] transition-[transform,border-color] duration-500 hover:-translate-y-1 hover:border-[#43B2E5]/50">
+              <li key={t} data-reveal className="group flex flex-col overflow-hidden rounded-sm border border-white/12 bg-white/[0.03] transition-[transform,border-color] duration-500 hover:-translate-y-1 hover:border-[#0BB58C]/50">
                 <div className="relative aspect-[16/10] overflow-hidden"><Image src={whyImg[i]} alt="" fill sizes="(min-width:1024px) 22vw, (min-width:640px) 45vw, 100vw" className="object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-110" /></div>
                 <div className="flex flex-col gap-1.5 p-5">
                 <h3 className="font-display text-lg font-semibold text-white">{t}</h3>
@@ -137,7 +137,7 @@ export default function AboutPageAr() {
             ))}
             <li data-reveal className="col-span-2 lg:col-span-1">
               <Link href="/ar/careers" className="group flex h-full min-h-[300px] flex-col justify-between rounded-sm bg-navy-900 p-7 text-white transition-colors hover:bg-navy-700">
-                <span className="text-sm font-semibold text-[#43B2E5]">الوظائف</span>
+                <span className="text-sm font-semibold text-[#0BB58C]">الوظائف</span>
                 <span className="flex flex-col gap-4">
                   <span className="font-display text-[26px] leading-[34px] font-semibold">ابنِ معنا منصات الخليج القادمة.</span>
                   <span className="inline-flex items-center gap-2 text-[15px] font-semibold">اطّلع على الوظائف المتاحة <ArrowRight aria-hidden className="size-4 transition-transform duration-300 rtl:-scale-x-100 group-hover:-translate-x-1" /></span>

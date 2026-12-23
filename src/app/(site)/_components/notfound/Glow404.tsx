@@ -23,7 +23,7 @@ export function Glow404() {
     <p
       ref={ref}
       aria-hidden
-      className="relative select-none bg-[radial-gradient(circle_at_var(--gx,50%)_var(--gy,45%),#9fdcd6_0%,#43B2E5_18%,#0F6FA6_45%,color-mix(in_oklab,var(--primary-strong)_25%,var(--bg))_80%)] bg-clip-text font-display text-[clamp(140px,22vw,250px)] font-extrabold leading-none tracking-[-0.06em] text-transparent drop-shadow-[0_0_40px_rgba(67,178,229,0.25)]"
+      className="relative select-none bg-[radial-gradient(circle_at_var(--gx,50%)_var(--gy,45%),#B9E6D8_0%,#0BB58C_18%,#087A5F_45%,color-mix(in_oklab,var(--primary-strong)_25%,var(--bg))_80%)] bg-clip-text font-display text-[clamp(140px,22vw,250px)] font-extrabold leading-none tracking-[-0.06em] text-transparent drop-shadow-[0_0_40px_rgba(11,181,140,0.25)]"
     >
       404
     </p>

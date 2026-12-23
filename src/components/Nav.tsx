@@ -36,7 +36,7 @@ type MenuKey = "services" | "industries" | "platforms" | "company";
 type Item = { name: string; href: string; desc: string; Icon: LucideIcon };
 
 // Panels are anchored under their own nav item (the <li> is relative), centred on it.
-const panel = "absolute left-1/2 top-full -translate-x-1/2 overflow-hidden rounded-sm border border-line bg-surface shadow-[0_24px_60px_rgba(11,31,58,0.18)]";
+const panel = "absolute left-1/2 top-full -translate-x-1/2 overflow-hidden rounded-sm border border-line bg-surface shadow-[0_24px_60px_rgba(12,27,41,0.18)]";
 const label = "px-3 pb-2 font-mono text-[11px] tracking-[0.14em] text-muted uppercase";
 const anim = { initial: { opacity: 0, y: -6 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: -6 }, transition: { duration: 0.2, ease: [0.16, 1, 0.3, 1] as const } };
 const arrow = "rtl:-scale-x-100";
@@ -189,7 +189,7 @@ export function Nav() {
         "border-b transition-[background-color,border-color,box-shadow] duration-300",
         overHero && !mobile && open === null
           ? "header-clear border-transparent bg-transparent shadow-none"
-          : clsx("border-line bg-surface", scrolled || mobile ? "shadow-[0_4px_16px_rgba(11,31,58,0.06)]" : "shadow-none"),
+          : clsx("border-line bg-surface", scrolled || mobile ? "shadow-[0_4px_16px_rgba(12,27,41,0.06)]" : "shadow-none"),
       )}>
       {/* Three zones on one grid: brand | navigation | utilities. */}
       <nav aria-label={ar ? "القائمة الرئيسية" : "Main"} className={clsx("relative mx-auto grid max-w-[1440px] grid-cols-[1fr_auto] items-center gap-6 px-5 transition-[height] duration-500 xl:grid-cols-[1fr_auto_1fr] lg:px-8", "h-[72px] xl:px-[76px]")}>

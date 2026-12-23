@@ -71,9 +71,9 @@ export function WatchtowerReal({ c }: { c: WatchtowerRealCopy }) {
           {c.steps.map((s, i) => (
             <li key={s}>
               <button type="button" onClick={() => { setStep(i); setSpot(0); setHold(true); }} aria-current={i === step ? "step" : undefined}
-                className={clsx("flex w-full flex-col gap-2 rounded-sm border p-4 text-start transition-colors", i === step ? "border-[#43B2E5] bg-[#43B2E5]/10" : "border-white/15 hover:border-white/40")}>
+                className={clsx("flex w-full flex-col gap-2 rounded-sm border p-4 text-start transition-colors", i === step ? "border-[#0BB58C] bg-[#0BB58C]/10" : "border-white/15 hover:border-white/40")}>
                 <span className="h-0.5 w-full overflow-hidden rounded bg-white/15">
-                  <span key={`${i}-${step}-${spot}`} className={clsx("block h-full bg-[#43B2E5]", i < step ? "w-full" : i === step ? (hold || still ? "w-full" : "wt-progress") : "w-0")} />
+                  <span key={`${i}-${step}-${spot}`} className={clsx("block h-full bg-[#0BB58C]", i < step ? "w-full" : i === step ? (hold || still ? "w-full" : "wt-progress") : "w-0")} />
                 </span>
                 <span className="text-[13px] text-white/60">0{i + 1}</span>
                 <span className="text-[15px] leading-5 font-semibold">{s}</span>
@@ -86,14 +86,14 @@ export function WatchtowerReal({ c }: { c: WatchtowerRealCopy }) {
           className="relative grid items-center gap-8 lg:grid-cols-[minmax(0,2.4fr)_minmax(0,1fr)]">
           {/* Desktop: Watch Tower command centre */}
           <div className={clsx("transition-[opacity,transform] duration-700", desk ? "opacity-100" : "opacity-40 lg:scale-[0.97]")}>
-            <div className="overflow-hidden rounded-[12px] border border-white/15 bg-[#0b1620] shadow-[0_60px_120px_rgba(11,95,184,0.35)]">
-              <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-[#0f1b26] px-4 py-2.5">
+            <div className="overflow-hidden rounded-[12px] border border-white/15 bg-[#0B1822] shadow-[0_60px_120px_rgba(11,181,140,0.35)]">
+              <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-[#0F1F2B] px-4 py-2.5">
                 <div className="flex gap-1.5"><span className="size-2.5 rounded-full bg-[#ff5f57]" /><span className="size-2.5 rounded-full bg-[#febc2e]" /><span className="size-2.5 rounded-full bg-[#28c840]" /></div>
                 <span className="flex items-center gap-2 text-[12px] text-white/70"><span className="size-2 animate-pulse rounded-full bg-emerald-400" />{c.live}</span>
                 <div className="flex rounded-full bg-white/10 p-0.5 text-[12px]">
                   {(["dark", "light"] as const).map((m) => (
                     <button key={m} type="button" onClick={() => { setTheme(m); setHold(true); }} aria-pressed={theme === m}
-                      className={clsx("rounded-full px-3 py-1 transition-colors", theme === m ? "bg-[#43B2E5] font-semibold text-navy-900" : "text-white/70 hover:text-white")}>{m === "dark" ? c.dark : c.light}</button>
+                      className={clsx("rounded-full px-3 py-1 transition-colors", theme === m ? "bg-[#0BB58C] font-semibold text-navy-900" : "text-white/70 hover:text-white")}>{m === "dark" ? c.dark : c.light}</button>
                   ))}
                 </div>
               </div>
@@ -103,7 +103,7 @@ export function WatchtowerReal({ c }: { c: WatchtowerRealCopy }) {
                     className={clsx("object-cover transition-opacity duration-700", src === shown ? "opacity-100" : "opacity-0")} />
                 ))}
                 {step === 1 && (
-                  <span aria-hidden className="pointer-events-none absolute rounded-[8px] border-2 border-[#43B2E5] shadow-[0_0_0_9999px_rgba(5,12,20,0.55),0_0_30px_rgba(67,178,229,0.6)] transition-all duration-700 ease-[cubic-bezier(.16,1,.3,1)]"
+                  <span aria-hidden className="pointer-events-none absolute rounded-[8px] border-2 border-[#0BB58C] shadow-[0_0_0_9999px_rgba(5,12,20,0.55),0_0_30px_rgba(11,181,140,0.6)] transition-all duration-700 ease-[cubic-bezier(.16,1,.3,1)]"
                     style={{ left: `${sp.x}%`, top: `${sp.y}%`, width: `${sp.w}%`, height: `${sp.h}%` }} />
                 )}
                 {step === 1 && (
@@ -115,7 +115,7 @@ export function WatchtowerReal({ c }: { c: WatchtowerRealCopy }) {
 
           {/* Phone: Ask Brain, then Decide */}
           <div className={clsx("mx-auto w-full max-w-[270px] transition-[opacity,transform] duration-700", desk ? "opacity-40 lg:scale-[0.95]" : "opacity-100")}>
-            <div className="relative aspect-[520/1124] overflow-hidden rounded-[38px] border border-white/15 bg-white shadow-[0_40px_100px_rgba(11,95,184,0.35)]">
+            <div className="relative aspect-[520/1124] overflow-hidden rounded-[38px] border border-white/15 bg-white shadow-[0_40px_100px_rgba(11,181,140,0.35)]">
               <Image src="/img/bb-ui-home.webp" alt="" fill sizes="300px" className={clsx("object-cover transition-opacity duration-500", step <= 1 ? "opacity-100" : "opacity-0")} />
               <Image src="/img/bb-ui-ask.webp" alt="Business Brain Ask Brain on the phone" fill sizes="300px" className={clsx("object-cover transition-opacity duration-500", step === 2 ? "opacity-100" : "opacity-0")} />
               <Image src="/img/bb-ui-decide.webp" alt="Business Brain decisions on the phone" fill sizes="300px" className={clsx("object-cover transition-opacity duration-500", step === 3 ? "opacity-100" : "opacity-0")} />

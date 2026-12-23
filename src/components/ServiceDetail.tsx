@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { Button } from "@/components/ui";
+import { TechOrbit } from "@/components/TechOrbit";
+import { practiceIcons } from "@/app/(site)/services/_components/practiceIcons";
 import { TechIcon } from "@/components/TechIcon";
 import { BrandFrame } from "@/components/BrandFrame";
 import { FaqList } from "@/components/FaqList";
@@ -19,6 +21,7 @@ import { CapabilityStage } from "@/components/CapabilityStage";
 export function ServiceDetail({ id, s, locale }: { id: ServiceId; s: ServicePage; locale: "en" | "ar" }) {
   const c = t[locale];
   const ar = locale === "ar";
+  const Icon = practiceIcons[id];
   const nm = (k: string, fallback: string) => (ar ? arNames[k] ?? fallback : fallback);
 
   return (
@@ -31,7 +34,7 @@ export function ServiceDetail({ id, s, locale }: { id: ServiceId; s: ServicePage
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,color-mix(in_oklab,var(--navy-900)_92%,transparent)_0%,color-mix(in_oklab,var(--navy-900)_60%,transparent)_50%,color-mix(in_oklab,var(--navy-900)_15%,transparent)_100%)] max-md:bg-[color-mix(in_oklab,var(--navy-900)_75%,transparent)] rtl:bg-[linear-gradient(270deg,color-mix(in_oklab,var(--navy-900)_92%,transparent)_0%,color-mix(in_oklab,var(--navy-900)_60%,transparent)_50%,color-mix(in_oklab,var(--navy-900)_15%,transparent)_100%)]" />
         <div className="container-x relative flex flex-col gap-6">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-white/70">
-            <Link href={L("/services", locale)} className="hover:text-white">{c.crumb}</Link><span aria-hidden>/</span><span className="text-[#43B2E5]">{s.name}</span>
+            <Link href={L("/services", locale)} className="hover:text-white">{c.crumb}</Link><span aria-hidden>/</span><span className="text-[#0BB58C]">{s.name}</span>
           </nav>
           <h1 id="svc-title" className="h1 hero-line max-w-[880px] text-white">{s.title}</h1>
           <p className="hero-rest max-w-[620px] text-lg leading-[30px] text-white/85">{s.lead}</p>
@@ -84,17 +87,14 @@ export function ServiceDetail({ id, s, locale }: { id: ServiceId; s: ServicePage
         </ol>
       </section>
 
-      {/* Tech + products */}
-      <section aria-labelledby="svc-tech" className="bg-surface-2">
-        <div className="container-x section-y grid gap-14 lg:grid-cols-2">
-          <div className="flex flex-col gap-6">
-            <h2 id="svc-tech" className="font-display text-[28px] leading-9 font-semibold text-fg">{c.tech}</h2>
-            <ul className="flex flex-wrap gap-2.5">
-              {s.tech.map((x) => <li key={x} className="flex items-center gap-2.5 rounded-sm border border-line bg-bg px-3.5 py-2.5 text-[14px] text-fg shadow-[0_1px_0_rgba(11,31,58,0.04)] transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-primary"><TechIcon name={x} light />{x}</li>)}
-            </ul>
-          </div>
-          <div className="flex flex-col gap-6">
-            <h2 className="font-display text-[28px] leading-9 font-semibold text-fg">{c.products}</h2>
+      {/* Technology: a full screen orbit */}
+      <TechOrbit title={c.tech} img={`/img/svc-${id}-hero.webp`} hub={<Icon className="size-[46%]" strokeWidth={1.5} />}
+        items={s.tech.map((x) => ({ id: x, label: x, icon: <TechIcon name={x} light /> }))} />
+
+      {/* Products */}
+      <section aria-labelledby="svc-products" className="bg-surface-2">
+        <div className="container-x section-y grid gap-10 lg:grid-cols-[440px_1fr] lg:gap-20">
+            <h2 id="svc-products" className="h2 text-fg">{c.products}</h2>
             <ul className="flex flex-col gap-3">
               {s.products.map((k) => {
                 const p = platforms.find((x) => x.href.endsWith(k))!;
@@ -112,7 +112,6 @@ export function ServiceDetail({ id, s, locale }: { id: ServiceId; s: ServicePage
                 );
               })}
             </ul>
-          </div>
         </div>
       </section>
 
@@ -126,7 +125,7 @@ export function ServiceDetail({ id, s, locale }: { id: ServiceId; s: ServicePage
               <li key={k} style={{ "--i": i } as React.CSSProperties}>
                 <Link href={L(`/industries/${k}`, locale)} className="group relative flex h-[220px] flex-col justify-end overflow-hidden rounded-sm p-5 lg:h-[280px]">
                   <Image src={`/img/tile-${k}.webp`} alt="" fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-110" />
-                  <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_35%,rgba(11,31,58,0.9)_100%)]" />
+                  <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_35%,rgba(12,27,41,0.9)_100%)]" />
                   <span className="relative flex items-center gap-2 font-display text-lg font-semibold text-white">{nm(k, sec.name)}<ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1" /></span>
                 </Link>
               </li>
@@ -160,7 +159,7 @@ export function ServiceDetail({ id, s, locale }: { id: ServiceId; s: ServicePage
                 <li key={p.id}>
                   <Link href={L(`/services/${p.id}`, locale)} className="group relative flex h-[160px] flex-col justify-end overflow-hidden rounded-sm p-4">
                     <Image src={`/img/svc-${p.id}-hero.webp`} alt="" fill sizes="(min-width:768px) 25vw, 50vw" className="object-cover opacity-80 transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-110" />
-                    <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_30%,rgba(11,31,58,0.92)_100%)]" />
+                    <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_30%,rgba(12,27,41,0.92)_100%)]" />
                     <span className="relative font-display text-[17px] font-semibold">{nm(p.id, p.name)}</span>
                   </Link>
                 </li>

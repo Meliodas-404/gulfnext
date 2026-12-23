@@ -7,7 +7,7 @@ export function HeroPhoto({ src, position = "50% 50%" }: { src: string; position
       <div data-drift className="absolute -inset-y-[10%] inset-x-0">
         <Image src={src} alt="" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: position }} />
       </div>
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(11,31,58,0.94)_0%,rgba(11,31,58,0.78)_45%,rgba(11,31,58,0.35)_100%)] max-md:bg-[rgba(11,31,58,0.82)] rtl:bg-[linear-gradient(270deg,rgba(11,31,58,0.94)_0%,rgba(11,31,58,0.78)_45%,rgba(11,31,58,0.35)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,27,41,0.94)_0%,rgba(12,27,41,0.78)_45%,rgba(12,27,41,0.35)_100%)] max-md:bg-[rgba(12,27,41,0.82)] rtl:bg-[linear-gradient(270deg,rgba(12,27,41,0.94)_0%,rgba(12,27,41,0.78)_45%,rgba(12,27,41,0.35)_100%)]" />
     </div>
   );
 }

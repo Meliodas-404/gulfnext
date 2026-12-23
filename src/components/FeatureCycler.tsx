@@ -66,7 +66,7 @@ export function FeatureCycler({ id, title, lead, items, img, tag }: {
             <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(14,13,16,0.85)_100%)]" />
             <span className="absolute start-5 top-5 rounded-full bg-black/50 px-3 py-1.5 text-[11px] tracking-[0.12em] text-white backdrop-blur">{tag}</span>
             <div key={i} className="scenario-msg absolute inset-x-5 bottom-5 flex flex-col gap-2 rounded-2xl border border-white/12 bg-[#18171c]/85 p-4 text-white backdrop-blur" aria-live="polite">
-              <span className="text-[11px] tracking-[0.12em] text-[#F19A4A]">{cur.title.toUpperCase()}</span>
+              <span className="text-[11px] tracking-[0.12em] text-[#0BB58C]">{cur.title.toUpperCase()}</span>
               <p className="text-[15px] leading-6">{cur.say}</p>
             </div>
           </div>

@@ -39,5 +39,5 @@ export function TechIcon({ name, light = false }: { name: string; light?: boolea
   const b = brands[name];
   if (b) return <svg viewBox="0 0 24 24" className="size-[18px] shrink-0" aria-hidden fill={light ? `#${b.hex}` : colourOnNavy(b.hex)}><path d={b.path} /></svg>;
   const G = generic[name];
-  return G ? <G aria-hidden className={`size-[18px] shrink-0 ${light ? "text-accent" : "text-[#43B2E5]"}`} strokeWidth={1.7} /> : null;
+  return G ? <G aria-hidden className={`size-[18px] shrink-0 ${light ? "text-accent" : "text-[#0BB58C]"}`} strokeWidth={1.7} /> : null;
 }

@@ -34,7 +34,7 @@ export async function POST(req: Request) {
   const tasks: Promise<unknown>[] = [];
 
   if (process.env.RESEND_API_KEY) {
-    const rows = Object.entries(lead).map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#526070">${k}</td><td style="padding:4px 0">${String(v).replace(/</g, "&lt;")}</td></tr>`).join("");
+    const rows = Object.entries(lead).map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#5A6A7E">${k}</td><td style="padding:4px 0">${String(v).replace(/</g, "&lt;")}</td></tr>`).join("");
     tasks.push(fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },

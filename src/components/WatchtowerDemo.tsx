@@ -53,9 +53,9 @@ export function WatchtowerDemo({ c }: { c: WatchtowerCopy }) {
           {c.steps.map((s, i) => (
             <li key={s}>
               <button type="button" onClick={() => { setStep(i); setHold(true); }} aria-current={i === step ? "step" : undefined}
-                className={clsx("flex w-full flex-col gap-2 rounded-sm border p-4 text-start transition-colors", i === step ? "border-[#43B2E5] bg-[#43B2E5]/10" : "border-white/15 hover:border-white/40")}>
+                className={clsx("flex w-full flex-col gap-2 rounded-sm border p-4 text-start transition-colors", i === step ? "border-[#0BB58C] bg-[#0BB58C]/10" : "border-white/15 hover:border-white/40")}>
                 <span className="h-0.5 w-full overflow-hidden rounded bg-white/15">
-                  <span key={`${i}-${step}`} className={clsx("block h-full bg-[#43B2E5]", i < step ? "w-full" : i === step ? (hold ? "w-full" : "wt-progress") : "w-0")} />
+                  <span key={`${i}-${step}`} className={clsx("block h-full bg-[#0BB58C]", i < step ? "w-full" : i === step ? (hold ? "w-full" : "wt-progress") : "w-0")} />
                 </span>
                 <span className="text-[13px] text-white/60">0{i + 1}</span>
                 <span className="text-[15px] leading-5 font-semibold">{s}</span>
@@ -65,13 +65,13 @@ export function WatchtowerDemo({ c }: { c: WatchtowerCopy }) {
         </ol>
 
         <div ref={box} onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)}
-          className="overflow-hidden rounded-[14px] border border-white/15 bg-[#0f1a30] shadow-[0_60px_120px_rgba(11,95,184,0.35)]">
+          className="overflow-hidden rounded-[14px] border border-white/15 bg-[#0F2230] shadow-[0_60px_120px_rgba(11,181,140,0.35)]">
           {/* window bar */}
           <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
             <div className="flex gap-1.5"><span className="size-2.5 rounded-full bg-white/20" /><span className="size-2.5 rounded-full bg-white/20" /><span className="size-2.5 rounded-full bg-white/20" /></div>
             <div className="flex rounded-full bg-white/5 p-1 text-[13px]">
-              <button type="button" onClick={() => { setStep(1); setHold(true); }} className={clsx("flex items-center gap-1.5 rounded-full px-3 py-1.5", !ask ? "bg-[#43B2E5] font-semibold text-navy-900" : "text-white/70")}><Eye aria-hidden className="size-4" />{c.tabWatch}</button>
-              <button type="button" onClick={() => { setStep(3); setHold(true); }} className={clsx("flex items-center gap-1.5 rounded-full px-3 py-1.5", ask ? "bg-[#43B2E5] font-semibold text-navy-900" : "text-white/70")}><MessageSquare aria-hidden className="size-4" />{c.tabAsk}</button>
+              <button type="button" onClick={() => { setStep(1); setHold(true); }} className={clsx("flex items-center gap-1.5 rounded-full px-3 py-1.5", !ask ? "bg-[#0BB58C] font-semibold text-navy-900" : "text-white/70")}><Eye aria-hidden className="size-4" />{c.tabWatch}</button>
+              <button type="button" onClick={() => { setStep(3); setHold(true); }} className={clsx("flex items-center gap-1.5 rounded-full px-3 py-1.5", ask ? "bg-[#0BB58C] font-semibold text-navy-900" : "text-white/70")}><MessageSquare aria-hidden className="size-4" />{c.tabAsk}</button>
             </div>
             <span className="hidden text-[12px] text-white/50 sm:block">{c.range}</span>
           </div>
@@ -97,7 +97,7 @@ export function WatchtowerDemo({ c }: { c: WatchtowerCopy }) {
                       const low = v === Math.min(...c.values);
                       return (
                         <div key={i} className="flex h-full flex-1 flex-col items-center justify-end gap-2">
-                          <div className={clsx("w-full rounded-t-sm transition-[height] duration-700 ease-[cubic-bezier(.16,1,.3,1)]", low ? "bg-rose-400/80" : v === max ? "bg-[#43B2E5]" : "bg-[#43B2E5]/45")}
+                          <div className={clsx("w-full rounded-t-sm transition-[height] duration-700 ease-[cubic-bezier(.16,1,.3,1)]", low ? "bg-rose-400/80" : v === max ? "bg-[#0BB58C]" : "bg-[#0BB58C]/45")}
                             style={{ height: seen && step >= 1 ? `${(v / max) * 100}%` : "4%", transitionDelay: `${i * 70}ms` }} />
                           <span className="text-[11px] text-white/55">{c.days[i]}</span>
                         </div>
@@ -113,7 +113,7 @@ export function WatchtowerDemo({ c }: { c: WatchtowerCopy }) {
                     {c.branches.map((b, i) => (
                       <li key={b.name} className="flex flex-col gap-1.5">
                         <span className="flex justify-between text-[13px]"><span>{b.name}</span><span className={b.up ? "text-emerald-400" : "text-rose-400"}>{b.delta}</span></span>
-                        <span className="h-1.5 overflow-hidden rounded bg-white/10"><span className="block h-full rounded bg-[#43B2E5] transition-[width] duration-700" style={{ width: seen && step >= 1 ? `${b.share}%` : "0%", transitionDelay: `${300 + i * 90}ms` }} /></span>
+                        <span className="h-1.5 overflow-hidden rounded bg-white/10"><span className="block h-full rounded bg-[#0BB58C] transition-[width] duration-700" style={{ width: seen && step >= 1 ? `${b.share}%` : "0%", transitionDelay: `${300 + i * 90}ms` }} /></span>
                       </li>
                     ))}
                   </ul>
@@ -138,7 +138,7 @@ export function WatchtowerDemo({ c }: { c: WatchtowerCopy }) {
                 {c.chat.slice(0, shown).map((m, i) => (
                   <li key={i} style={{ ["--d" as string]: `${(step === 3 ? Math.max(0, i - 2) : i) * 0.9}s` }}
                     className={clsx("scenario-msg max-w-[85%] rounded-2xl px-4 py-3 text-[14px] leading-6",
-                      m.from === "user" && "self-end rounded-ee-sm bg-[#43B2E5] text-navy-900",
+                      m.from === "user" && "self-end rounded-ee-sm bg-[#0BB58C] text-navy-900",
                       m.from === "ai" && "self-start rounded-es-sm border border-white/15 bg-white/5",
                       m.from === "event" && "flex items-center gap-2 self-center rounded-full bg-emerald-500/15 px-4 py-2 text-[13px] text-emerald-300")}>
                     {m.from === "event" && <CheckCircle2 aria-hidden className="size-4" />}

@@ -71,7 +71,7 @@ export default async function ArIndustryPage({ params }: Params) {
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,color-mix(in_oklab,var(--navy-900)_92%,transparent)_0%,color-mix(in_oklab,var(--navy-900)_60%,transparent)_50%,color-mix(in_oklab,var(--navy-900)_15%,transparent)_100%)] max-md:bg-[color-mix(in_oklab,var(--navy-900)_75%,transparent)]" />
         <div className="container-x relative flex flex-col gap-6">
           <nav aria-label="مسار التنقل" className="flex items-center gap-2 text-sm text-white/70">
-            <Link href={L("/industries", "ar")} className="hover:text-white">القطاعات</Link><span aria-hidden>/</span><span className="text-[#43B2E5]">{nm(s.id)}</span>
+            <Link href={L("/industries", "ar")} className="hover:text-white">القطاعات</Link><span aria-hidden>/</span><span className="text-[#0BB58C]">{nm(s.id)}</span>
           </nav>
           <h1 id="sector-title" data-reveal className="h1 max-w-[880px] text-white">{p.headline}</h1>
           <p data-reveal className="max-w-[600px] text-lg leading-[30px] text-white/85">{p.intro}</p>
@@ -80,10 +80,10 @@ export default async function ArIndustryPage({ params }: Params) {
             {p.caseStudy && <Button href={p.caseStudy} variant="ghost" icon="none">اقرأ دراسة الحالة</Button>}
           </div>
           <nav aria-label="في هذه الصفحة" className="hero-rest flex flex-wrap gap-2 pt-2">
-            <a href="#challenge" className="rounded-full border border-white/25 bg-white/5 px-4 py-2 text-[13px] text-white/85 backdrop-blur transition-colors hover:border-[#43B2E5] hover:text-white">التحدي</a>
-            <a href="#solutions" className="rounded-full border border-white/25 bg-white/5 px-4 py-2 text-[13px] text-white/85 backdrop-blur transition-colors hover:border-[#43B2E5] hover:text-white">كيف نساعد</a>
-            <a href="#fit" className="rounded-full border border-white/25 bg-white/5 px-4 py-2 text-[13px] text-white/85 backdrop-blur transition-colors hover:border-[#43B2E5] hover:text-white">ما نستخدمه</a>
-            <a href="#faq" className="rounded-full border border-white/25 bg-white/5 px-4 py-2 text-[13px] text-white/85 backdrop-blur transition-colors hover:border-[#43B2E5] hover:text-white">أسئلة</a>
+            <a href="#challenge" className="rounded-full border border-white/25 bg-white/5 px-4 py-2 text-[13px] text-white/85 backdrop-blur transition-colors hover:border-[#0BB58C] hover:text-white">التحدي</a>
+            <a href="#solutions" className="rounded-full border border-white/25 bg-white/5 px-4 py-2 text-[13px] text-white/85 backdrop-blur transition-colors hover:border-[#0BB58C] hover:text-white">كيف نساعد</a>
+            <a href="#fit" className="rounded-full border border-white/25 bg-white/5 px-4 py-2 text-[13px] text-white/85 backdrop-blur transition-colors hover:border-[#0BB58C] hover:text-white">ما نستخدمه</a>
+            <a href="#faq" className="rounded-full border border-white/25 bg-white/5 px-4 py-2 text-[13px] text-white/85 backdrop-blur transition-colors hover:border-[#0BB58C] hover:text-white">أسئلة</a>
           </nav>
         </div>
       </section>
@@ -126,7 +126,7 @@ export default async function ArIndustryPage({ params }: Params) {
                       <li key={f.href} style={{ "--i": i } as React.CSSProperties}>
                         <Link href={f.href} className="group relative flex h-[170px] flex-col justify-end overflow-hidden rounded-sm p-5">
                           <Image src={`/img/svc-${id}-hero.webp`} alt="" fill sizes="(min-width:1024px) 22vw, 50vw" className="object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-110" />
-                          <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,31,58,0.1)_20%,rgba(11,31,58,0.9)_100%)]" />
+                          <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,27,41,0.1)_20%,rgba(12,27,41,0.9)_100%)]" />
                           <span className="relative flex items-center gap-2 font-display text-[18px] font-semibold text-white">{f.label}<ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1" /></span>
                         </Link>
                       </li>

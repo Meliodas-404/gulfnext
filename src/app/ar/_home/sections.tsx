@@ -73,7 +73,7 @@ export function Services() {
     <section aria-labelledby="services-title" className="container-x section-y flex flex-col gap-12">
       <SectionHead eyebrow="" title={<span id="services-title">خمس ممارسات، وشريك واحد.</span>}
         aside={<p className="text-[17px] leading-7">نصمم نظامك ونبنيه ثم نشغّله لك. <TextLink href={L("/services", "ar")}>جميع الخدمات</TextLink></p>} />
-      <HoverStage images={practices.map((p) => ({ src: `/img/home-practice-${p.id}.webp`, alt: "", caption: arNames[p.id] ?? p.name }))}>
+      <HoverStage images={practices.map((p) => ({ src: `/img/practice-scene-${p.id === "ai" ? "ai-kiosk" : p.id}.webp`, alt: "", caption: arNames[p.id] ?? p.name }))}>
       <ul data-rise className="border-t border-line">
         {practices.map((p, i) => {
           const { desc, Icon } = practiceDesc[p.id];

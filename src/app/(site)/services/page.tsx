@@ -1,13 +1,15 @@
 import Image from "next/image";
 import { HeroImage } from "@/components/HeroImage";
 import { Figure } from "@/components/Figure";
-import clsx from "clsx";
 import { FileCheck, Clock, Users, Wrench, ShieldCheck, Zap } from "lucide-react";
 import { pageMeta } from "@/lib/seo";
 import { site, practices as sitePractices } from "@/lib/site";
 import { TechIcon } from "@/components/TechIcon";
 import { JsonLd } from "@/components/JsonLd";
-import { Eyebrow, TextLink } from "@/components/ui";
+import { Eyebrow } from "@/components/ui";
+import { ServiceOrbit } from "@/components/ServiceOrbit";
+import { services } from "@/content/services";
+import { ServiceBento } from "@/components/ServiceBento";
 import { PracticeTabs } from "./_components/PracticeTabs";
 import { practiceIcons } from "./_components/practiceIcons";
 import { Faq } from "./_components/Faq";
@@ -21,38 +23,33 @@ export const metadata = pageMeta({
 });
 
 type PracticeId = (typeof sitePractices)[number]["id"];
-type Copy = { title: string; body: string; items: string[]; img?: string; alt?: string };
+type Copy = { title: string; body: string; items: string[] };
 
 const copy: Record<PracticeId, Copy> = {
   software: {
     title: "Software that speaks your market.",
     body: "Apps and enterprise systems, RTL ready, linked to UAE Pass, Nafath and local payments.",
     items: ["Web and mobile apps", "ERP and CRM platforms", "Ecommerce and portals", "API and system integration", "UX and UI design in Arabic and English", "Legacy modernisation"],
-    img: "/img/practice-software.webp", alt: "Glass laptop and phone showing enterprise app screens",
   },
   ai: {
     title: "AI that works in Arabic.",
     body: "Agents, digital humans and automations trained on your own data, fluent in Gulf Arabic and English, and deployed safely.",
     items: ["AI agents and copilots", "Digital humans and kiosks", "Arabic NLP, OCR and speech", "Workflow automation (RPA)", "Predictive analytics", "Private LLM deployment"],
-    img: "/img/practice-ai.webp", alt: "Glossy glass AI head with a glowing neural brain",
   },
   cloud: {
     title: "Cloud that stays in region.",
     body: "Move to in region cloud or private servers, with costs, uptime and data residency under control.",
     items: ["Cloud migration", "UAE and KSA data residency", "DevOps and CI/CD", "Kubernetes and containers", "Private GPU infrastructure", "FinOps and cost control"],
-    img: "/img/practice-cloud.webp", alt: "Glossy blue server rack under a glass cloud",
   },
   security: {
     title: "Security you can prove.",
     body: "Assess, protect and monitor, aligned with UAE IA, NCA ECC and UAE and KSA PDPL requirements.",
     items: ["Security assessments", "Penetration testing", "Security monitoring (SOC)", "PDPL and NCA compliance", "Identity and access (IAM)", "Incident response"],
-    img: "/img/practice-security.webp", alt: "Glass padlock inside a protective dome",
   },
   teams: {
     title: "Your team, extended.",
     body: "Specialists who join your sprints, your tools and your working hours. You lead the work; we handle hiring and retention.",
     items: ["Software engineers", "Project managers", "UI and UX designers", "Data and BI specialists", "QA engineers", "DevOps engineers"],
-    img: "/img/svc-teams-glass.webp", alt: "Glass icon of three people standing together as a team",
   },
 };
 
@@ -142,45 +139,20 @@ export default function ServicesPage() {
 
       <div className="relative">
         <PracticeTabs />
+        <ServiceOrbit title="One partner at the centre."
+          items={practices.map((p) => {
+            const Icon = practiceIcons[p.id];
+            return { id: p.id, label: sitePractices.find((x) => x.id === p.id)!.short, name: p.name, icon: <Icon strokeWidth={1.6} />, img: `/img/svc-${p.id}-hero.webp`, body: services.en[p.id].lead, href: `/services/${p.id}`, cta: "Explore this service" };
+          })} />
 
-        {practices.map((p, i) => {
-          const Icon = practiceIcons[p.id];
-          return (
-            <section key={p.id} id={p.id} aria-labelledby={`${p.id}-title`} className="group scroll-mt-28">
-              <div className={clsx("container-x grid gap-8 py-16 transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] md:py-20 lg:grid-cols-[380px_1fr] lg:gap-16 lg:group-hover:-translate-y-1", i > 0 && "border-t border-line")}>
-                <div data-reveal className="flex flex-col gap-5">
-                  <span className="flex size-16 items-center justify-center rounded-sm border border-line bg-surface text-accent transition-colors duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-white">
-                    <Icon aria-hidden className="icon-draw size-8" strokeWidth={1.5} />
-                  </span>
-                  <p className="font-display text-lg font-semibold text-fg">{p.name}</p>
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-sm shadow-[0_24px_60px_rgba(11,31,58,0.15)]">
-                    <Image src={`/img/home-practice-${p.id}.webp`} alt="" fill sizes="(min-width:1024px) 380px, 100vw" className="object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-105" />
-                  </div>
-                </div>
-                <div className="flex min-w-0 flex-col gap-7">
-                  <h2 id={`${p.id}-title`} data-reveal className="h2 text-fg">{p.title}</h2>
-                  <p data-reveal className="text-[17px] leading-7 text-muted">{p.body}</p>
-                  <ul data-reveal className="grid border-t border-line sm:grid-cols-2">
-                    {p.items.map((it) => (
-                      <li key={it} className="border-b border-line py-3.5 text-[15px] text-fg transition-colors hover:text-accent">
-                        <span aria-hidden className="text-accent">› </span>{it}
-                      </li>
-                    ))}
-                  </ul>
-                  <div data-reveal className="flex flex-wrap items-center gap-8">
-                    <TextLink href={`/services/${p.id}`}>{`Explore ${p.name.toLowerCase()}`}</TextLink>
-                    <TextLink href="#scope">Scope a {p.id === "teams" ? "team" : "project"}</TextLink>
-                    <TextLink href="#engagements" className="text-body!">See engagement models</TextLink>
-                  </div>
-                </div>
-              </div>
-            </section>
-          );
-        })}
+        <ServiceBento locale="en" title="What we build, up close." note="Illustrations with sample content."
+          cards={practices.map((p) => ({ id: p.id, title: p.title, body: p.body, href: `/services/${p.id}` }))}
+          cloudIcons={["AWS", "Microsoft Azure", "Google Cloud", "Kubernetes"].map((x) => <TechIcon key={x} name={x} light />)}
+          cta={{ title: "Have a project in mind?", body: "Tell us what you need. A senior person replies within one working day.", button: "Scope a project" }} />
       </div>
 
       {/* Technology */}
-      <section id="technology" aria-labelledby="tech-title" className="section-y mt-16 scroll-mt-24 bg-navy-900">
+      <section id="technology" aria-labelledby="tech-title" className="section-y scroll-mt-24 bg-navy-900">
         <div className="container-x flex flex-col gap-14">
           <div data-reveal className="flex max-w-[760px] flex-col gap-5">
             <h2 id="tech-title" className="h2 text-white">The stack we build on.</h2>
@@ -271,7 +243,7 @@ export default function ServicesPage() {
             <ol className="flex flex-col gap-4">
               {["Tell us what you need", "A senior person replies within one working day", "Get a clear scope, timeline and quote"].map((t) => (
                 <li key={t} data-reveal className="flex items-center gap-4 text-base text-white/90">
-                  <span aria-hidden className="size-1.5 shrink-0 translate-y-[-2px] rounded-full bg-[#43B2E5]" />{t}
+                  <span aria-hidden className="size-1.5 shrink-0 translate-y-[-2px] rounded-full bg-[#0BB58C]" />{t}
                 </li>
               ))}
             </ol>

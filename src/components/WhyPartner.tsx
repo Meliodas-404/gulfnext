@@ -39,7 +39,7 @@ export function WhyPartner({ title, pillars, ledgers, rtl = false }: { title: st
   const items = l.items;
 
   return (
-    <section id="why-gulfnext" aria-labelledby="why-title" className="relative scroll-mt-28 bg-[#070e1a] text-white">
+    <section id="why-gulfnext" aria-labelledby="why-title" className="relative scroll-mt-28 bg-[#08131D] text-white">
       {/* Scene 1: scroll story */}
       <div ref={story} style={{ height: `${pillars.length * 100 + 40}svh` }} className="relative">
         <div className="sticky top-0 h-svh min-h-[600px] overflow-hidden">
@@ -48,8 +48,8 @@ export function WhyPartner({ title, pillars, ledgers, rtl = false }: { title: st
               <Image src={p.img} alt="" fill sizes="100vw" className="object-cover" style={{ transform: `scale(${1.18 - (i === on ? (prog * pillars.length - i) * 0.12 : 0)})` }} />
             </div>
           ))}
-          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,14,26,0.92)_0%,rgba(7,14,26,0.55)_55%,rgba(7,14,26,0.2)_100%)] rtl:bg-[linear-gradient(270deg,rgba(7,14,26,0.92)_0%,rgba(7,14,26,0.55)_55%,rgba(7,14,26,0.2)_100%)]" />
-          <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(0deg,#070e1a,transparent)]" />
+          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,19,29,0.92)_0%,rgba(8,19,29,0.55)_55%,rgba(8,19,29,0.2)_100%)] rtl:bg-[linear-gradient(270deg,rgba(8,19,29,0.92)_0%,rgba(8,19,29,0.55)_55%,rgba(8,19,29,0.2)_100%)]" />
+          <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(0deg,#08131D,transparent)]" />
 
           <div className="container-x relative flex h-full flex-col justify-between py-24 lg:py-28">
             <h2 id="why-title" className="h2 max-w-[640px] text-white">{title}</h2>
@@ -58,7 +58,7 @@ export function WhyPartner({ title, pillars, ledgers, rtl = false }: { title: st
               <div className="relative min-h-[300px] md:min-h-[360px]">
                 {pillars.map((p, i) => (
                   <div key={p.title} aria-hidden={i !== on} className={`absolute inset-x-0 bottom-0 flex flex-col gap-5 transition-[opacity,transform,filter] duration-700 ease-[cubic-bezier(.16,1,.3,1)] ${i === on ? "translate-y-0 opacity-100 blur-0" : i < on ? "-translate-y-16 opacity-0 blur-sm" : "translate-y-16 opacity-0 blur-sm"}`}>
-                    <span className="font-mono text-sm text-[#43B2E5] tabular-nums">{n(i)} / {n(pillars.length - 1)}</span>
+                    <span className="font-mono text-sm text-[#0BB58C] tabular-nums">{n(i)} / {n(pillars.length - 1)}</span>
                     <h3 className="max-w-[900px] font-display text-[clamp(40px,5.6vw,88px)] leading-[0.95] font-semibold tracking-tight text-white">{p.title}</h3>
                     <p className="max-w-[520px] text-[17px] leading-7 text-white/75 md:text-[19px] md:leading-8">{p.desc}</p>
                   </div>
@@ -71,7 +71,7 @@ export function WhyPartner({ title, pillars, ledgers, rtl = false }: { title: st
                   return (
                     <li key={p.title} className="flex items-center gap-3">
                       <span className="relative h-[3px] w-14 overflow-hidden rounded-full bg-white/15 lg:w-20">
-                        <span className="absolute inset-y-0 start-0 bg-[#43B2E5]" style={{ width: `${fill * 100}%` }} />
+                        <span className="absolute inset-y-0 start-0 bg-[#0BB58C]" style={{ width: `${fill * 100}%` }} />
                       </span>
                       <span className={`hidden text-sm transition-colors lg:inline ${i === on ? "text-white" : "text-white/40"}`}>{p.title}</span>
                     </li>
@@ -89,7 +89,7 @@ export function WhyPartner({ title, pillars, ledgers, rtl = false }: { title: st
           <Image key={`${tab}-${r.img}`} src={r.img} alt="" fill sizes="100vw" aria-hidden
             className={`object-cover blur-[2px] transition-[opacity,transform] duration-[1.2s] ease-[cubic-bezier(.16,1,.3,1)] ${i === row ? "scale-105 opacity-35" : "scale-115 opacity-0"}`} />
         ))}
-        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,#070e1a_0%,rgba(7,14,26,0.7)_30%,rgba(7,14,26,0.85)_100%)]" />
+        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,#08131D_0%,rgba(8,19,29,0.7)_30%,rgba(8,19,29,0.85)_100%)]" />
 
         <div className="container-x section-y relative grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
           <div className="flex flex-col gap-8">
@@ -106,19 +106,19 @@ export function WhyPartner({ title, pillars, ledgers, rtl = false }: { title: st
                 <li key={r.title} style={{ animationDelay: `${i * 70}ms` }} className="animate-[why-row_.7s_cubic-bezier(.16,1,.3,1)_both] border-b border-white/15">
                   <button type="button" onMouseEnter={() => setRow(i)} onFocus={() => setRow(i)} onClick={() => setRow(i)}
                     className="group flex w-full items-baseline gap-5 py-5 text-start md:gap-8">
-                    <span className={`font-mono text-sm tabular-nums transition-colors ${i === row ? "text-[#43B2E5]" : "text-white/35"}`}>{n(i)}</span>
+                    <span className={`font-mono text-sm tabular-nums transition-colors ${i === row ? "text-[#0BB58C]" : "text-white/35"}`}>{n(i)}</span>
                     <span className="flex flex-1 flex-col gap-1">
                       <span className={`font-display text-[clamp(20px,1.8vw,26px)] leading-snug font-semibold transition-[color,transform] duration-500 ${i === row ? "text-white ltr:translate-x-2 rtl:-translate-x-2" : "text-white/55"}`}>{r.title}</span>
                       <span className={`grid transition-[grid-template-rows,opacity] duration-500 ${i === row ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
                         <span className="overflow-hidden"><span className="block pt-1 text-[15px] leading-6 text-white/70 ltr:ps-2 rtl:pe-2">{r.body}</span></span>
                       </span>
                     </span>
-                    <ArrowUpRight aria-hidden className={`size-5 shrink-0 transition-[opacity,transform] duration-500 rtl:-scale-x-100 ${i === row ? "text-[#43B2E5] opacity-100" : "opacity-0"}`} />
+                    <ArrowUpRight aria-hidden className={`size-5 shrink-0 transition-[opacity,transform] duration-500 rtl:-scale-x-100 ${i === row ? "text-[#0BB58C] opacity-100" : "opacity-0"}`} />
                   </button>
                 </li>
               ))}
             </ul>
-            <Link href={l.href} className="group inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[#43B2E5] hover:text-white">
+            <Link href={l.href} className="group inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[#0BB58C] hover:text-white">
               {l.more}<ArrowUpRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100" />
             </Link>
           </div>
@@ -128,7 +128,7 @@ export function WhyPartner({ title, pillars, ledgers, rtl = false }: { title: st
               <Image key={`${tab}-${r.img}-f`} src={r.img} alt="" fill sizes="40vw"
                 className={`object-cover transition-[opacity,transform,clip-path] duration-[1s] ease-[cubic-bezier(.16,1,.3,1)] ${i === row ? "scale-100 opacity-100 [clip-path:inset(0)]" : `scale-110 opacity-0 ${rtl ? "[clip-path:inset(0_100%_0_0)]" : "[clip-path:inset(0_0_0_100%)]"}`}`} />
             ))}
-            <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(0deg,rgba(7,14,26,0.85),transparent)]" />
+            <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(0deg,rgba(8,19,29,0.85),transparent)]" />
             <span className="absolute inset-x-6 bottom-6 font-display text-[22px] font-semibold text-white">{items[row].title}</span>
           </div>
         </div>

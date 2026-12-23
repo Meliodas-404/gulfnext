@@ -152,7 +152,7 @@ export default function ArticlePageAr() {
               </section>
 
               <aside data-reveal aria-label="اقتباس" className="flex flex-col gap-4 rounded-sm bg-navy-900 p-7 text-white md:p-9">
-                <span aria-hidden className="font-display text-5xl leading-none text-[#C8963E]">«</span>
+                <span aria-hidden className="font-display text-5xl leading-none text-[#7AC9B2]">«</span>
                 <p className="font-display text-[22px] leading-8 font-medium md:text-[26px] md:leading-9">أكثر مكان آمن لبيانات العملاء العرب هو البلد الذي جاءت منه. صمّم لذلك أولًا، ثم اختر النموذج.</p>
                 <span className="font-mono text-xs tracking-[0.14em] text-white/70 uppercase">{fa.author}</span>
               </aside>

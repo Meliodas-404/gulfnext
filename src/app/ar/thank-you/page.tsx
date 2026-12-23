@@ -27,7 +27,7 @@ const steps = [
 export default function ThankYouPageAr() {
   return (
     <section aria-labelledby="ty-title" className="isolate on-photo relative overflow-hidden pb-24 pt-40 lg:pb-40 lg:pt-[200px]">
-      <HeroPhoto src="/img/home-cta-riyadh.webp" />
+      <HeroPhoto src="/img/riyadh-night.webp" />
       <ConversionPing />
       <div className="container-x relative flex flex-col items-center gap-10 text-center">
         <CheckMark />
@@ -48,7 +48,7 @@ export default function ThankYouPageAr() {
           <Button href={L("/case-studies", "ar")} variant="secondary" icon="none">اقرأ دراسات الحالة</Button>
           {site.whatsapp && (
             <a href={site.whatsapp} target="_blank" rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-sm border border-[#0F6FA6] bg-[#0E3B2E] px-[26px] py-4 text-[15px] font-semibold text-[#4ADE80] transition-colors hover:border-[#4ADE80]">
+              className="group inline-flex items-center gap-2 rounded-sm border border-[#087A5F] bg-[#0E3B2E] px-[26px] py-4 text-[15px] font-semibold text-[#4ADE80] transition-colors hover:border-[#4ADE80]">
               تحدث عبر واتساب <ArrowUpRight aria-hidden className="size-4 transition-transform rtl:-scale-x-100 group-hover:-translate-y-0.5 group-hover:-translate-x-0.5" />
             </a>
           )}

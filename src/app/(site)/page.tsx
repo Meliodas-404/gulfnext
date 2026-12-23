@@ -28,11 +28,11 @@ export default function Home() {
         title: "AI that speaks Arabic and runs where your data lives.",
         lead: "We find where AI creates real value, then design, build and run it, in Arabic and English and on infrastructure you control.",
         caps: [
-          { t: "AI agents and copilots", d: "Assistants that read your documents and systems, draft work and suggest next steps.", img: "/img/ai-obj-agents.webp" },
-          { t: "Arabic NLP and speech", d: "Gulf Arabic text, documents and voice, understood alongside English.", img: "/img/ai-obj-arabic.webp" },
-          { t: "Digital humans", d: "Joya greets and helps visitors at kiosks and screens, in Arabic and English.", img: "/img/ai-obj-human.webp" },
-          { t: "Private LLMs", d: "Models in region or on your own servers with Beto, so data never leaves.", img: "/img/ai-obj-private.webp" },
-          { t: "Workflow automation", d: "Routine steps move between systems on their own, with clear logs of what ran.", img: "/img/ai-obj-automation.webp" },
+          { t: "AI agents and copilots", d: "Assistants that read your documents and systems, draft work and suggest next steps.", img: "/img/ai-obj-agents-gn.webp" },
+          { t: "Arabic NLP and speech", d: "Gulf Arabic text, documents and voice, understood alongside English.", img: "/img/ai-obj-arabic-gn.webp" },
+          { t: "Digital humans", d: "Joya greets and helps visitors at kiosks and screens, in Arabic and English.", img: "/img/ai-obj-human-gn.webp" },
+          { t: "Private LLMs", d: "Models in region or on your own servers with Beto, so data never leaves.", img: "/img/ai-obj-private-gn.webp" },
+          { t: "Workflow automation", d: "Routine steps move between systems on their own, with clear logs of what ran.", img: "/img/ai-obj-automation-gn.webp" },
         ],
         a: ["Explore AI and automation", "/services/ai"], b: ["Meet Joya", "/platforms/joya"],
       }} />

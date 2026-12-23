@@ -12,6 +12,11 @@ export const joyaDevices: Record<Loc, { id: Device; label: string }[]> = {
   ar: [{ id: "kiosk", label: "كشك" }, { id: "tabletop", label: "شاشة مكتبية" }, { id: "mobile", label: "الجوال" }],
 };
 
+/** Which uniform Joya wears in each place. */
+export const joyaUniforms: Record<string, string> = {
+  hospital: "/img/joya-gcc-government.webp", bank: "/img/joya-gcc-bank.webp", university: "/img/joya-gcc-tradeshow.webp", hotel: "/img/joya-gcc-hotel.webp", gov: "/img/joya-gcc-government.webp",
+};
+
 export const joyaCopy = {
   en: { title: "See Joya at work.", intro: "Pick a device, then a place. Watch how Joya greets and helps a visitor there." },
   ar: { title: "شاهد جويا أثناء العمل.", intro: "اختر الجهاز ثم المكان، وشاهد كيف ترحب جويا بالزائر وتساعده." },
@@ -21,7 +26,7 @@ export const joyaScenarios: Record<Loc, Scenario[]> = {
   en: [
     { id: "hospital", icon: "hospital", title: "Hospital", desc: "Check in, departments and wait times", img: "/img/sector-healthcare.webp", alt: "Hospital reception", place: "HOSPITAL RECEPTION",
       messages: [{ from: "ai", text: "مرحباً. Hello. Do you have an appointment today?" }, { from: "user", text: "Yes, cardiology at 10:30." }, { from: "ai", text: "You are checked in. Cardiology is on floor 2, follow the blue line.", sub: "Expected wait about 10 minutes" }, { from: "event", text: "Token C 014 printed" }] },
-    { id: "bank", icon: "bank", title: "Bank", desc: "Tokens, counter routing and product advice", img: "/img/sector-banking.webp", alt: "Bank branch hall", place: "BANK BRANCH",
+    { id: "bank", icon: "bank", title: "Bank", desc: "Tokens, counter routing and product advice", img: "/img/sector-banking-gn.webp", alt: "Bank branch hall", place: "BANK BRANCH",
       messages: [{ from: "ai", text: "Welcome. How can I help you today?" }, { from: "user", text: "I want to open a savings account." }, { from: "ai", text: "Please bring your Emirates ID. Counter 3 handles new accounts." }, { from: "event", text: "Token A 027 for counter 3" }] },
     { id: "university", icon: "university", title: "University", desc: "Admissions, campus directions and events", img: "/img/pg-careers.webp", alt: "University campus hall", place: "UNIVERSITY CAMPUS",
       messages: [{ from: "ai", text: "Welcome to campus. What are you looking for?" }, { from: "user", text: "Where is the admissions office?" }, { from: "ai", text: "Building B, ground floor. It is open until 4 pm today." }, { from: "event", text: "Map sent to your phone" }] },
@@ -33,7 +38,7 @@ export const joyaScenarios: Record<Loc, Scenario[]> = {
   ar: [
     { id: "hospital", icon: "hospital", title: "المستشفى", desc: "تسجيل الوصول والأقسام وأوقات الانتظار", img: "/img/sector-healthcare.webp", alt: "استقبال المستشفى", place: "استقبال المستشفى",
       messages: [{ from: "ai", text: "مرحباً. هل لديك موعد اليوم؟" }, { from: "user", text: "نعم، قسم القلب الساعة ١٠:٣٠." }, { from: "ai", text: "تم تسجيل وصولك. قسم القلب في الطابق الثاني، اتبع الخط الأزرق.", sub: "الانتظار المتوقع نحو ١٠ دقائق" }, { from: "event", text: "تمت طباعة الرقم C 014" }] },
-    { id: "bank", icon: "bank", title: "البنك", desc: "أرقام الانتظار وتوجيه العملاء ونصائح المنتجات", img: "/img/sector-banking.webp", alt: "قاعة فرع البنك", place: "فرع البنك",
+    { id: "bank", icon: "bank", title: "البنك", desc: "أرقام الانتظار وتوجيه العملاء ونصائح المنتجات", img: "/img/sector-banking-gn.webp", alt: "قاعة فرع البنك", place: "فرع البنك",
       messages: [{ from: "ai", text: "أهلاً بك. كيف أقدر أساعدك اليوم؟" }, { from: "user", text: "أريد فتح حساب توفير." }, { from: "ai", text: "أحضر الهوية الإماراتية من فضلك. الشباك ٣ مخصص للحسابات الجديدة." }, { from: "event", text: "الرقم A 027 للشباك ٣" }] },
     { id: "university", icon: "university", title: "الجامعة", desc: "القبول والاتجاهات داخل الحرم والفعاليات", img: "/img/pg-careers.webp", alt: "قاعة في الحرم الجامعي", place: "الحرم الجامعي",
       messages: [{ from: "ai", text: "أهلاً بك في الحرم الجامعي. عمّ تبحث؟" }, { from: "user", text: "أين مكتب القبول؟" }, { from: "ai", text: "المبنى B، الطابق الأرضي. مفتوح حتى الساعة ٤ عصراً اليوم." }, { from: "event", text: "أُرسلت الخريطة إلى جوالك" }] },

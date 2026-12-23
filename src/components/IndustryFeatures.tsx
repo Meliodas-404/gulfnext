@@ -57,7 +57,7 @@ export function IndustryFeatures({ id, title, intro, industries, tabsLabel, tall
         </div>
 
         <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${ind}`} className={clsx("grid gap-8 lg:gap-14", tall ? "lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)]" : "lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]")}>
-          <div className={clsx("relative w-full overflow-hidden rounded-sm bg-navy-900 shadow-[0_30px_80px_rgba(11,31,58,0.18)]", tall ? "aspect-[4/5]" : "aspect-[4/3]")}>
+          <div className={clsx("relative w-full overflow-hidden rounded-sm bg-navy-900 shadow-[0_30px_80px_rgba(12,27,41,0.18)]", tall ? "aspect-[4/5]" : "aspect-[4/3]")}>
             {industries.flatMap((x, i) => x.features.map((y, j) => {
               const on = i === ind && j === feat;
               return (
@@ -66,7 +66,7 @@ export function IndustryFeatures({ id, title, intro, industries, tabsLabel, tall
                   className={clsx("object-cover transition-[opacity,transform] duration-700 ease-[cubic-bezier(.16,1,.3,1)]", on ? "scale-100 opacity-100" : "scale-[1.05] opacity-0")} />
               );
             }))}
-            <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(11,31,58,0.75)_100%)]" />
+            <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(12,27,41,0.75)_100%)]" />
             <p key={`${ind}-${feat}`} className="scenario-msg absolute start-5 bottom-5 end-5 text-[17px] font-semibold text-white">{f.t}</p>
           </div>
 

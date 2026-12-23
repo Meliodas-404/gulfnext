@@ -38,7 +38,7 @@ export function AISection({ t }: { t: T }) {
 
   return (
     <section ref={sec} aria-labelledby="ai-title" className="relative isolate overflow-hidden bg-[#050b16] text-white lg:flex lg:min-h-svh lg:flex-col lg:justify-center">
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_50%_at_50%_100%,rgba(15,111,166,0.22)_0%,transparent_70%)]" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_50%_at_50%_100%,rgba(8,122,95,0.22)_0%,transparent_70%)]" />
       <div className="container-x flex flex-col gap-12 py-24 lg:py-16">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
           <h2 id="ai-title" className="h2 max-w-[640px] text-white">{t.title}</h2>
@@ -54,9 +54,9 @@ export function AISection({ t }: { t: T }) {
         <div className={clsx("-mx-5 md:-mx-10", !pinned && "overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden")}>
           <div ref={row} className={clsx("flex w-max gap-4 px-5 md:px-10", !pinned && "snap-x snap-mandatory")}>
             {t.caps.map((c, i) => (
-              <article key={c.t} className="ai-card group relative flex h-[440px] w-[78vw] max-w-[320px] shrink-0 snap-start flex-col overflow-hidden rounded-[14px] border border-white/10 bg-[#070e1a] transition-[border-color,box-shadow] duration-500 hover:border-[#43B2E5]/45 hover:shadow-[0_30px_80px_rgba(15,111,166,0.25)] sm:w-[300px] lg:h-[min(520px,60svh)] lg:w-[340px]">
+              <article key={c.t} className="ai-card group relative flex h-[440px] w-[78vw] max-w-[320px] shrink-0 snap-start flex-col overflow-hidden rounded-[14px] border border-white/10 bg-[#08131D] transition-[border-color,box-shadow] duration-500 hover:border-[#0BB58C]/45 hover:shadow-[0_30px_80px_rgba(8,122,95,0.25)] sm:w-[300px] lg:h-[min(520px,60svh)] lg:w-[340px]">
                 <Image src={c.img} alt="" fill sizes="340px" className="ai-obj object-cover object-bottom" style={{ animationDelay: `${i * -1.3}s` }} />
-                <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,#070e1a_0%,rgba(7,14,26,0.85)_28%,transparent_55%)]" />
+                <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,#08131D_0%,rgba(8,19,29,0.85)_28%,transparent_55%)]" />
                 <div aria-hidden className="absolute inset-0 rounded-[14px] bg-[linear-gradient(135deg,rgba(255,255,255,0.08),transparent_40%)]" />
                 <div className="relative flex flex-col gap-2.5 p-6">
                   <h3 className="font-display text-[22px] leading-7 font-semibold text-white">{c.t}</h3>

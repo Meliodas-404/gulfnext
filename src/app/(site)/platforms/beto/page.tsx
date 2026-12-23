@@ -20,7 +20,7 @@ export const metadata = pageMeta({
 
 const runs = [
   { img: "beto-run-hosted", tag: "A · HOSTED", title: "Hosted by us", desc: "We host and run it for you. Fastest way to start." },
-  { img: "beto-run-cloud", tag: "B · YOUR CLOUD", title: "In region cloud", desc: "Deployed in your own UAE or KSA cloud tenancy." },
+  { img: "beto-run-cloud-gn", tag: "B · YOUR CLOUD", title: "In region cloud", desc: "Deployed in your own UAE or KSA cloud tenancy." },
   { img: "beto-run-dc", tag: "C · ON PREMISE", title: "Your data centre", desc: "Runs on your own servers, for regulated teams." },
 ];
 
@@ -165,7 +165,7 @@ export default function BetoPage() {
             </li>
           ))}
         </ul>
-        <div data-reveal className="flex flex-col items-start gap-8 rounded-sm bg-[linear-gradient(120deg,#0F6FA6_0%,var(--navy-900)_100%)] p-8 md:flex-row md:items-center md:justify-between md:p-16">
+        <div data-reveal className="flex flex-col items-start gap-8 rounded-sm bg-[linear-gradient(120deg,#087A5F_0%,var(--navy-900)_100%)] p-8 md:flex-row md:items-center md:justify-between md:p-16">
           <h2 id="beto-cta" className="h2 max-w-[640px] text-white">Own your AI, from day one.</h2>
           <Button href="/contact" variant="light" size="lg">Book a briefing</Button>
         </div>

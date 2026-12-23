@@ -47,7 +47,7 @@ export default function ArIndustriesPage() {
 
       {/* Hero + index */}
       <section aria-labelledby="ind-title" className="relative isolate overflow-hidden on-photo flex min-h-[520px] flex-col justify-end lg:min-h-[600px]  lg: pt-36  lg:pt-[170px] lg:pb-[120px]">
-        <HeroPhoto src="/img/home-cta-riyadh.webp" position="50% 50%" />
+        <HeroPhoto src="/img/riyadh-night.webp" position="50% 78%" />
         <div className="container-x relative grid gap-14 lg:grid-cols-[460px_1fr] lg:gap-[64px] xl:gap-[88px]">
           <div className="flex flex-col gap-7">
             <Eyebrow>القطاعات</Eyebrow>

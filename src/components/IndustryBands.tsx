@@ -70,7 +70,7 @@ export function IndustryBands({ id = "ind-title", title, items, more, all, allHr
         <Image key={it.id} src={it.img} alt="" aria-hidden fill sizes="100vw"
           className={clsx("-z-10 object-cover object-[50%_35%] transition-[opacity,transform] duration-[900ms] ease-[cubic-bezier(.16,1,.3,1)]", i === active ? "scale-100 opacity-100" : "scale-[1.04] opacity-0")} />
       ))}
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(11,31,58,0.55)_0%,rgba(11,31,58,0.25)_40%,rgba(11,31,58,0.85)_100%)]" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(12,27,41,0.55)_0%,rgba(12,27,41,0.25)_40%,rgba(12,27,41,0.85)_100%)]" />
 
       <div className="container-x flex shrink-0 items-start justify-between gap-6 pt-16 lg:pt-14">
         <h2 id={id} className="font-display text-[clamp(44px,6.4vw,104px)] leading-[0.95] font-semibold tracking-[-0.03em] text-white/90">{title}</h2>
@@ -99,7 +99,7 @@ export function IndustryBands({ id = "ind-title", title, items, more, all, allHr
                 <div inert={!on} className={clsx("grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(.16,1,.3,1)]", on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
                   <div className="flex flex-col gap-5 overflow-hidden">
                     <p className="max-w-[360px] text-[16px] leading-7 text-white/90">{it.desc}</p>
-                    <Link href={it.href} scroll={!it.href.startsWith("#")} onClick={() => { if (it.href.startsWith("#")) window.dispatchEvent(new CustomEvent("industry-pick", { detail: it.href.slice(1) })); }} className="group flex w-fit items-center gap-2 text-[18px] font-semibold text-[#43B2E5]">
+                    <Link href={it.href} scroll={!it.href.startsWith("#")} onClick={() => { if (it.href.startsWith("#")) window.dispatchEvent(new CustomEvent("industry-pick", { detail: it.href.slice(1) })); }} className="group flex w-fit items-center gap-2 text-[18px] font-semibold text-[#0BB58C]">
                       {more}<ArrowRight aria-hidden className="size-5 transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1" />
                     </Link>
                   </div>

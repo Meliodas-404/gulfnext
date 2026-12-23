@@ -20,7 +20,7 @@ export const featuredInsight = {
   date: "12 December 2026",
   isoDate: "2026-12-12",
   minutes: 14,
-  image: "/img/insights-book.webp",
+  image: "/img/insights-book-gn.webp",
 };
 
 /** Only fully written articles with their own page. The featured guide is listed separately. */

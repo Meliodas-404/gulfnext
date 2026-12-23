@@ -140,7 +140,7 @@ export default function ArticlePage() {
               </section>
 
               <aside data-reveal aria-label="Quote" className="flex flex-col gap-4 rounded-sm bg-navy-900 p-7 text-white md:p-9">
-                <span aria-hidden className="font-display text-5xl leading-none text-[#C8963E]">“</span>
+                <span aria-hidden className="font-display text-5xl leading-none text-[#7AC9B2]">“</span>
                 <p className="font-display text-[22px] leading-8 font-medium md:text-[26px] md:leading-9">The safest place for Arabic customer data is the country it came from. Design for that first, then choose the model.</p>
                 <span className="font-mono text-xs tracking-[0.14em] text-white/70 uppercase">GulfNext Digital editorial team</span>
               </aside>

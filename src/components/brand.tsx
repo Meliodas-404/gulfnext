@@ -1,65 +1,31 @@
 import clsx from "clsx";
 
-/** The GulfNext chevron, traced from the master logo file (Gulfnext-asset.zip). 95 x 134 box. */
-export const CHEVRON_PATH = "M 0 16.4 L 0 32.7 26.4 49.6 C 41 58.8 52.9 66.4 52.9 66.4 C 52.9 66.5 52.9 66.6 52.9 66.7 C 52.8 66.9 42 73.8 26.4 83.7 C 12 92.9 0.1 100.4 0.1 100.5 C 0 100.5 0 108.1 0 117.3 L 0 134 44.9 105.1 C 95.1 72.8 90.5 75.8 91.4 74.9 C 95.6 70.9 96.2 64.2 92.6 59.5 C 92.1 58.8 90.8 57.6 90.1 57.1 C 89.7 56.9 69.4 44 45 28.5 C 20.5 13 0.3 0.2 0.2 0.1 L -0 -0 0 16.4";
+/** The GulfNext mark, from the 2026 master artwork: the letter G, and the arrow rising out of it. */
+export const MARK_BOX = "0 0 130.68 132.87";
+export const MARK_G = "M35.02,41.06v45.4c0,2.7,2.19,4.9,4.9,4.9h9.44l-14.33,14.45-17.93,18.09c-1.91,1.93-5.03,1.93-6.95,0l-8.71-8.75c-.91-.92-1.43-2.16-1.43-3.46V17.41c0-1.3.52-2.54,1.43-3.46L13.95,1.43c.92-.92,2.16-1.43,3.46-1.43h113.27v36.16H39.91c-2.7,0-4.9,2.19-4.9,4.9Z";
+export const MARK_ARROW = "M130.68,49.78v79.67c0,1.89-1.53,3.42-3.42,3.42h-21.04c-1.89,0-3.42-1.53-3.42-3.42v-28.9l-31.94,31.43H30.76l6.35-6.25,34.92-34.37,13.1-12.89.71-.7h-32.86c-1.89,0-3.42-1.53-3.42-3.42v-21.15c0-1.89,1.53-3.42,3.42-3.42h77.68Z";
 
-/** The GulfNext chevron mark (exact brand geometry). */
-export function Chevron({ className, fill = "currentColor" }: { className?: string; fill?: string }) {
+/** The mark on its own. The G inherits currentColor; the arrow is always emerald unless `mono`. */
+export function Mark({ className, mono = false }: { className?: string; mono?: boolean }) {
   return (
-    <svg viewBox="0 0 95 134" className={className} aria-hidden="true">
-      <path d={CHEVRON_PATH} fill={fill} />
+    <svg viewBox={MARK_BOX} className={className} aria-hidden="true">
+      <path d={MARK_G} fill="currentColor" />
+      <path d={MARK_ARROW} fill={mono ? "currentColor" : "#0BB58C"} />
     </svg>
   );
 }
 
 /**
- * The official GulfNext Digital logo (master artwork from the brand pack): black chevron and wordmark
- * with G and N in brand blue. A white version is used on dark backgrounds. tone="light" forces white;
- * otherwise the header over the hero and dark mode switch to white through CSS (.logo-on-dark).
+ * The official GulfNext Digital logo (2026 brand pack). The white version is used on dark backgrounds:
+ * tone="light" forces it; otherwise the header over the hero and dark mode switch through CSS.
  */
-export function Logo({ className, tone = "dark" }: { className?: string; tone?: "dark" | "light"; full?: boolean }) {
+export function Logo({ className, tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
   return (
-    <span className={clsx("brand-logo relative inline-flex h-9 items-center", tone === "light" && "is-light", className)}>
+    <span className={clsx("brand-logo relative inline-flex h-10 items-center", tone === "light" && "is-light", className)}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand/gulfnext-logo.webp" alt="GulfNext Digital" width={571} height={160} className="logo-dark h-full w-auto" />
+      <img src="/brand/gulfnext-logo-2026.svg" alt="GulfNext Digital" width={514} height={117} className="logo-dark h-full w-auto" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand/gulfnext-logo-light.webp" alt="" aria-hidden width={571} height={160} className="logo-light absolute inset-y-0 start-0 h-full w-auto" />
+      <img src="/brand/gulfnext-logo-2026-light.svg" alt="" aria-hidden width={506} height={115} className="logo-light absolute inset-y-0 start-0 h-full w-auto" />
     </span>
-  );
-}
-
-/**
- * Full GulfNext Digital lockup, as in the master logo: large chevron on the left,
- * one colour (inherits currentColor), wordmark on one line.
- * Use `className` to size it via font size (everything scales in em).
- */
-export function Lockup({ className }: { className?: string; mono?: boolean }) {
-  return (
-    <span className={clsx("inline-flex items-center gap-[0.32em] font-display leading-none font-extrabold tracking-[-0.035em]", className)} aria-label="GulfNext Digital">
-      <Chevron className="h-[1em] w-auto shrink-0" />
-      <span className="whitespace-nowrap">GulfNext <span className="font-semibold">Digital</span></span>
-    </span>
-  );
-}
-
-/** Arabic eight point rosette built from eight chevrons. Decorative. */
-export function Rosette({ className }: { className?: string }) {
-  const arms = [0, 45, 90, 135, 180, 225, 270, 315];
-  return (
-    <svg viewBox="-200 -200 400 400" className={clsx("pointer-events-none", className)} aria-hidden="true">
-      <g fill="none" stroke="#43B2E5" strokeWidth="2">
-        <circle r="38" />
-        <circle r="150" strokeOpacity="0.35" />
-        {arms.map((a) => (
-          <g key={a} transform={`rotate(${a})`}>
-            <g transform="translate(0 -95) rotate(-90) scale(0.42) translate(-47 -67)">
-              <path d={CHEVRON_PATH} />
-            </g>
-          </g>
-        ))}
-        <rect x="-27" y="-27" width="54" height="54" transform="rotate(45)" />
-        <rect x="-27" y="-27" width="54" height="54" />
-      </g>
-    </svg>
   );
 }

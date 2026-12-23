@@ -1,8 +1,8 @@
 import Image from "next/image";
-import { CHEVRON_PATH } from "@/components/brand";
+import { Mark } from "@/components/brand";
 
 /**
- * GulfNext photo frame: a brand-blue gradient border that slowly sweeps around, corner
+ * GulfNext photo frame: an emerald gradient border that slowly sweeps around, corner
  * brackets, a chevron tab with the number, a slow drift on the photo, a light sheen and a
  * floating glass caption. CSS only; still for reduce motion.
  */
@@ -15,13 +15,13 @@ export function BrandFrame({ src, alt, n, caption, sizes = "(min-width:1024px) 5
       <span aria-hidden className="bf-corner bf-bl" /><span aria-hidden className="bf-corner bf-br" />
       <div className={`relative ${ratio} overflow-hidden rounded-[4px] bg-navy-900`}>
         <Image src={src} alt={alt} fill sizes={sizes} className="bf-img object-cover" />
-        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,31,58,0.05)_40%,rgba(11,31,58,0.55)_100%)]" />
+        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(12,27,41,0.05)_40%,rgba(12,27,41,0.55)_100%)]" />
         <span aria-hidden className="bf-sheen" />
         <span aria-hidden className="bf-grid" />
       </div>
       {n && (
         <span className="bf-tab">
-          <svg aria-hidden viewBox="0 0 95 134" className="h-[14px] w-[10px]"><path d={CHEVRON_PATH} fill="#43b2e5" /></svg>
+          <Mark className="h-[14px] w-[14px]" />
           <span>{n}</span>
         </span>
       )}

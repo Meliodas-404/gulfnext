@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * A glossy orb drawn by one shader (Three.js): navy shell, brand blue and cyan currents swirling
+ * A glossy orb drawn by one shader (Three.js): navy shell, emerald and mint currents swirling
  * inside, a soft rim light and fine grain. Drifts slowly, leans toward the pointer, pauses off screen.
  */
 export function AIOrb({ className = "" }: { className?: string }) {
@@ -44,21 +44,21 @@ export function AIOrb({ className = "" }: { className?: string }) {
             float alpha = 0.0;
             // outer glow
             float glow = exp(-max(l - 1.0, 0.0) * 3.2) * 0.55;
-            col += vec3(0.06, 0.32, 0.62) * glow; alpha += glow * 0.8;
+            col += vec3(0.03, 0.45, 0.36) * glow; alpha += glow * 0.8;
             if (l < 1.0) {
               vec3 n = vec3(d, sqrt(1.0 - l * l));
               vec2 q = n.xy * 1.6 + vec2(uTime * 0.05, -uTime * 0.035);
               float f = fbm(q + fbm(q * 1.7 + uTime * 0.08));
-              vec3 deep = vec3(0.012, 0.04, 0.10);
-              vec3 blue = vec3(0.059, 0.435, 0.651);
-              vec3 cyan = vec3(0.30, 0.78, 0.96);
-              vec3 inner = mix(deep, blue, smoothstep(0.25, 0.75, f));
+              vec3 deep = vec3(0.020, 0.055, 0.085);
+              vec3 emerald = vec3(0.031, 0.478, 0.373);
+              vec3 cyan = vec3(0.35, 0.88, 0.72);
+              vec3 inner = mix(deep, emerald, smoothstep(0.25, 0.75, f));
               inner = mix(inner, cyan, smoothstep(0.62, 0.95, f) * (0.6 + 0.4 * n.x));
               vec3 L = normalize(vec3(-0.55, 0.6, 0.6));
               float diff = clamp(dot(n, L), 0.0, 1.0);
               float spec = pow(clamp(dot(reflect(-L, n), vec3(0, 0, 1)), 0.0, 1.0), 40.0);
               float fres = pow(1.0 - n.z, 2.6);
-              vec3 s = inner * (0.35 + 0.85 * diff) + vec3(0.7, 0.9, 1.0) * spec * 0.9 + cyan * fres * 0.7;
+              vec3 s = inner * (0.35 + 0.85 * diff) + vec3(0.80, 1.0, 0.93) * spec * 0.9 + cyan * fres * 0.7;
               float edge = smoothstep(1.0, 0.985, l);
               col = mix(col, s, edge); alpha = mix(alpha, 1.0, edge);
             }

@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Flowing light ribbons in brand blue, drawn by one full-screen shader (Three.js).
+ * Flowing light ribbons in brand emerald, drawn by one full-screen shader (Three.js).
  * Starts after first paint, pauses when the hero is off screen, bends toward the pointer,
  * and renders a single still frame for reduce motion.
  */
@@ -53,13 +53,13 @@ export function HeroRibbons() {
               g += band(p, 0.04 + fi * 0.018, 0.12 + fi * 0.012, 1.6 + fi * 0.22, 0.22 + fi * 0.035, 0.0016 + fi * 0.0005) * (1.0 - fi * 0.1);
             }
             float haze = band(p, 0.06, 0.13, 1.7, 0.2, 0.04) * 0.35;
-            vec3 deep = vec3(0.020, 0.055, 0.115);
-            vec3 blue = vec3(0.059, 0.435, 0.651);
-            vec3 cyan = vec3(0.263, 0.698, 0.898);
+            vec3 deep = vec3(0.027, 0.071, 0.110);
+            vec3 emerald = vec3(0.031, 0.478, 0.373);
+            vec3 cyan = vec3(0.043, 0.710, 0.549);
             vec3 col = deep;
-            col += blue * haze;
-            col += mix(blue, cyan, clamp(g * 0.25, 0.0, 1.0)) * g * 0.22;
-            col += vec3(0.85, 0.95, 1.0) * pow(clamp(g * 0.12, 0.0, 1.0), 3.0);
+            col += emerald * haze;
+            col += mix(emerald, cyan, clamp(g * 0.25, 0.0, 1.0)) * g * 0.22;
+            col += vec3(0.86, 1.0, 0.95) * pow(clamp(g * 0.12, 0.0, 1.0), 3.0);
             float vign = smoothstep(1.25, 0.2, length(vec2((uv.x - 0.5) * 1.2, uv.y - 0.55)));
             col *= mix(0.55, 1.0, vign);
             gl_FragColor = vec4(col, 1.0);

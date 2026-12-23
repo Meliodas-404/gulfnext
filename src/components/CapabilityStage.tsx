@@ -72,7 +72,7 @@ export function CapabilityStage({ title, caps }: { title: string; caps: Cap[] })
                   return (
                     <li key={c.t} className="relative border-b border-white/10">
                       <button type="button" onClick={() => jump(i)} className="flex w-full items-baseline gap-6 py-4 text-start">
-                        <span className={`font-mono text-sm tabular-nums transition-colors ${i === on ? "text-[#43B2E5]" : "text-white/30"}`}>{n(i)}</span>
+                        <span className={`font-mono text-sm tabular-nums transition-colors ${i === on ? "text-[#0BB58C]" : "text-white/30"}`}>{n(i)}</span>
                         <span className="flex flex-1 flex-col">
                           <span className={`font-display text-[clamp(20px,1.7vw,26px)] font-semibold transition-colors duration-300 ${i === on ? "text-white" : "text-white/40"}`}>{c.t}</span>
                           <span className={`grid transition-[grid-template-rows,opacity] duration-500 ${i === on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
@@ -80,7 +80,7 @@ export function CapabilityStage({ title, caps }: { title: string; caps: Cap[] })
                           </span>
                         </span>
                       </button>
-                      <span aria-hidden className="absolute start-0 -bottom-px h-px bg-[#43B2E5]" style={{ width: `${fill * 100}%` }} />
+                      <span aria-hidden className="absolute start-0 -bottom-px h-px bg-[#0BB58C]" style={{ width: `${fill * 100}%` }} />
                     </li>
                   );
                 })}
@@ -98,7 +98,7 @@ export function CapabilityStage({ title, caps }: { title: string; caps: Cap[] })
             <li key={c.t} className="relative flex w-[78%] shrink-0 snap-start flex-col overflow-hidden rounded-[14px] border border-white/10 bg-[linear-gradient(160deg,#1a1c21,#0e0f12)] sm:w-[46%]">
               <div className="relative aspect-square"><Image src={c.img} alt="" fill sizes="80vw" className="ai-obj object-contain p-12" /></div>
               <div className="flex flex-col gap-1.5 p-5 pt-0">
-                <span className="font-mono text-xs text-[#43B2E5]">{n(i)}</span>
+                <span className="font-mono text-xs text-[#0BB58C]">{n(i)}</span>
                 <h3 className="font-display text-lg font-semibold">{c.t}</h3>
                 <p className="text-[14px] leading-6 text-white/70">{c.d}</p>
               </div>

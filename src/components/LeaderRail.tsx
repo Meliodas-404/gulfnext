@@ -67,7 +67,7 @@ export function LeaderRail({ leaders, locale = "en", title, intro }: { leaders: 
                     <Image src={l.photo} alt={ar ? `صورة ${name}` : `Portrait of ${name}`} fill sizes="(min-width:1024px) 25vw, (min-width:640px) 46vw, 78vw"
                       className="object-cover object-top transition-transform duration-[1.2s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-105" />
                   )}
-                  <div aria-hidden className="absolute inset-x-0 bottom-0 h-[65%] bg-[linear-gradient(180deg,rgb(11_31_58/0)_0%,rgb(11_31_58/0.12)_30%,rgb(11_31_58/0.55)_60%,rgb(11_31_58/0.92)_100%)]" />
+                  <div aria-hidden className="absolute inset-x-0 bottom-0 h-[65%] bg-[linear-gradient(180deg,rgb(12_27_41/0)_0%,rgb(12_27_41/0.12)_30%,rgb(12_27_41/0.55)_60%,rgb(12_27_41/0.92)_100%)]" />
                   <figcaption className="absolute inset-x-0 bottom-0 flex flex-col gap-1 p-5 text-white">
                     <span className="font-display text-[20px] leading-7 font-semibold">{name}</span>
                     {role && <span className="text-[14px] leading-5 text-white/80">{role}</span>}

@@ -50,7 +50,7 @@ export default function PartnersPageAr() {
               {types.map((t, i) => (
                 <li key={t} data-reveal className="group relative aspect-[4/3] overflow-hidden rounded-sm">
                   <Image src={typeImg[i]} alt="" fill sizes="(min-width:768px) 20vw, 50vw" className="object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-110" />
-                  <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_35%,rgba(11,31,58,0.9)_100%)]" />
+                  <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_35%,rgba(12,27,41,0.9)_100%)]" />
                   <span className="absolute inset-x-3 bottom-3 text-[15px] leading-5 font-semibold text-white transition-transform duration-500 group-hover:-translate-y-1">{t}</span>
                 </li>
               ))}

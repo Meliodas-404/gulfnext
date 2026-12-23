@@ -1,6 +1,6 @@
 import { LoadCurtain } from "@/components/LoadCurtain";
 import type { Metadata, Viewport } from "next";
-import { Inter, Instrument_Sans, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Outfit, IBM_Plex_Sans_Arabic } from "next/font/google";
 import "./globals.css";
 import { CookieBanner } from "@/components/CookieBanner";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
@@ -9,10 +9,11 @@ import { Analytics } from "@/components/Analytics";
 import { indexable, orgJsonLd, websiteJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+// Outfit is the brand typeface for headings and text (variable: every weight in one file).
+// The automatic Arial fallback also covers Arabic letters and would win over Plex Arabic; globals.css has a Latin only one.
+const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap", adjustFontFallback: false });
 // Arabic font: defined here so every element can use it; preloaded only by the Arabic layout.
 const plexArabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "600", "700"], variable: "--font-plex-arabic", display: "swap", preload: false });
-const heading = Instrument_Sans({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-heading", display: "swap", preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [{ color: "#0B1F3A" }],
+  themeColor: [{ color: "#0C1B29" }],
   width: "device-width",
   initialScale: 1,
 };
@@ -43,7 +44,7 @@ const themeScript = `(function(){var d=document.documentElement;try{d.dataset.th
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" dir="ltr" data-theme="light" suppressHydrationWarning
-      className={`${inter.variable} ${heading.variable} ${plexArabic.variable}`}>
+      className={`${outfit.variable} ${plexArabic.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <JsonLd data={orgJsonLd} />

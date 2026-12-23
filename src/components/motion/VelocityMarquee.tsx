@@ -1,4 +1,4 @@
-import { Chevron } from "../brand";
+import { Mark } from "../brand";
 
 /** Big outlined statement band that reacts to scroll speed. */
 export function VelocityMarquee({ items }: { items: string[] }) {
@@ -7,7 +7,7 @@ export function VelocityMarquee({ items }: { items: string[] }) {
       {items.map((t) => (
         <span key={t} className="flex items-center gap-10">
           <span className="outline-text font-display text-[clamp(56px,9vw,148px)] leading-none font-extrabold tracking-[-0.04em] whitespace-nowrap">{t}</span>
-          <Chevron className="h-[0.5em] w-auto text-primary text-[clamp(56px,9vw,148px)]" />
+          <Mark className="h-[0.5em] w-auto text-fg text-[clamp(56px,9vw,148px)]" />
         </span>
       ))}
     </span>

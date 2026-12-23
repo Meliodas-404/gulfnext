@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** Splits a sentence into words that light up as the user scrolls. Use `<Hl>` for blue words. */
+/** Splits a sentence into words that light up as the user scrolls. Use `<Hl>` for emerald words. */
 export function Words({ parts, className }: { parts: (string | { hl: string })[]; className?: string }) {
   const nodes: ReactNode[] = [];
   parts.forEach((p, i) => {

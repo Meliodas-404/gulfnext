@@ -1,14 +1,16 @@
 import Image from "next/image";
 import { HeroImage } from "@/components/HeroImage";
 import { Figure } from "@/components/Figure";
-import clsx from "clsx";
 import { FileCheck, Clock, Users, Wrench, ShieldCheck, Zap } from "lucide-react";
 import { pageMeta } from "@/lib/seo";
 import { site, practices as sitePractices } from "@/lib/site";
 import { TechIcon } from "@/components/TechIcon";
 import { JsonLd } from "@/components/JsonLd";
-import { Eyebrow, TextLink } from "@/components/ui";
+import { Eyebrow } from "@/components/ui";
 import { tr } from "@/lib/i18n";
+import { ServiceOrbit } from "@/components/ServiceOrbit";
+import { services } from "@/content/services";
+import { ServiceBento } from "@/components/ServiceBento";
 import { PracticeTabs } from "@/app/(site)/services/_components/PracticeTabs";
 import { practiceIcons } from "@/app/(site)/services/_components/practiceIcons";
 import { Faq } from "@/app/(site)/services/_components/Faq";
@@ -24,38 +26,33 @@ export const metadata = pageMeta({
 });
 
 type PracticeId = (typeof sitePractices)[number]["id"];
-type Copy = { title: string; body: string; items: string[]; img?: string; alt?: string };
+type Copy = { title: string; body: string; items: string[] };
 
 const copy: Record<PracticeId, Copy> = {
   software: {
     title: "برمجيات تتحدث لغة سوقك.",
     body: "تطبيقات وأنظمة مؤسسية تدعم الكتابة من اليمين إلى اليسار، ومرتبطة بالهوية الرقمية الإماراتية ونفاذ وأنظمة الدفع المحلية.",
     items: ["تطبيقات الويب والجوال", "أنظمة تخطيط الموارد وإدارة العملاء", "التجارة الإلكترونية والبوابات", "واجهات البرمجة وتكامل الأنظمة", "تصميم تجربة المستخدم والواجهات بالعربية والإنجليزية", "تحديث الأنظمة القديمة"],
-    img: "/img/practice-software.webp", alt: "حاسوب محمول وهاتف زجاجيان يعرضان شاشات تطبيقات مؤسسية",
   },
   ai: {
     title: "ذكاء اصطناعي يعمل بالعربية.",
     body: "وكلاء وبشر رقميون وأتمتة مدربة على بياناتك، تتقن اللهجة الخليجية والإنجليزية، وتُنشر بأمان.",
     items: ["وكلاء ومساعدون ذكيون", "بشر رقميون وأكشاك خدمة", "معالجة اللغة العربية والتعرف على النصوص والكلام", "أتمتة سير العمل (RPA)", "التحليلات التنبؤية", "نشر نماذج لغوية خاصة"],
-    img: "/img/practice-ai.webp", alt: "رأس زجاجي لامع للذكاء الاصطناعي بدماغ عصبي متوهج",
   },
   cloud: {
     title: "سحابة تبقى داخل المنطقة.",
     body: "انتقل إلى سحابة داخل المنطقة أو خوادم خاصة، مع التحكم في التكاليف واستمرارية التشغيل وموقع البيانات.",
     items: ["الترحيل إلى السحابة", "إقامة البيانات في الإمارات والسعودية", "DevOps والتكامل والنشر المستمر", "Kubernetes والحاويات", "بنية تحتية خاصة بوحدات GPU", "إدارة التكاليف السحابية"],
-    img: "/img/practice-cloud.webp", alt: "خزانة خوادم زرقاء لامعة تحت سحابة زجاجية",
   },
   security: {
     title: "أمن يمكنك إثباته.",
     body: "تقييم وحماية ومراقبة وفق معايير ضمان المعلومات في الإمارات وضوابط الهيئة الوطنية للأمن السيبراني وقوانين حماية البيانات الشخصية في الإمارات والسعودية.",
     items: ["التقييمات الأمنية", "اختبار الاختراق", "المراقبة الأمنية (SOC)", "الامتثال لقوانين حماية البيانات وضوابط الهيئة", "إدارة الهوية والصلاحيات (IAM)", "الاستجابة للحوادث"],
-    img: "/img/practice-security.webp", alt: "قفل زجاجي داخل قبة حماية",
   },
   teams: {
     title: "فريقك، بقدرات أوسع.",
     body: "متخصصون ينضمون إلى دوراتك وأدواتك وساعات عملك. أنت تقود العمل، ونحن نتولى التوظيف والاحتفاظ بالكفاءات.",
     items: ["مهندسو برمجيات", "مديرو مشاريع", "مصممو واجهات وتجربة مستخدم", "متخصصو بيانات وذكاء أعمال", "مهندسو ضمان الجودة", "مهندسو DevOps"],
-    img: "/img/svc-teams-glass.webp", alt: "أيقونة زجاجية لثلاثة أشخاص يقفون معًا كفريق",
   },
 };
 
@@ -159,45 +156,20 @@ export default function ArServicesPage() {
 
       <div className="relative">
         <PracticeTabs />
+        <ServiceOrbit title="شريك واحد في المركز."
+          items={practices.map((p) => {
+            const Icon = practiceIcons[p.id];
+            return { id: p.id, label: p.name, name: p.name, icon: <Icon strokeWidth={1.6} />, img: `/img/svc-${p.id}-hero.webp`, body: services.ar[p.id].lead, href: `/ar/services/${p.id}`, cta: "اكتشف هذه الخدمة" };
+          })} />
 
-        {practices.map((p, i) => {
-          const Icon = practiceIcons[p.id];
-          return (
-            <section key={p.id} id={p.id} aria-labelledby={`${p.id}-title`} className="group scroll-mt-28">
-              <div className={clsx("container-x grid gap-8 py-16 transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] md:py-20 lg:grid-cols-[380px_1fr] lg:gap-16 lg:group-hover:-translate-y-1", i > 0 && "border-t border-line")}>
-                <div data-reveal className="flex flex-col gap-5">
-                  <span className="flex size-16 items-center justify-center rounded-sm border border-line bg-surface text-accent transition-colors duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-white">
-                    <Icon aria-hidden className="icon-draw size-8" strokeWidth={1.5} />
-                  </span>
-                  <p className="font-display text-lg font-semibold text-fg">{p.name}</p>
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-sm shadow-[0_24px_60px_rgba(11,31,58,0.15)]">
-                    <Image src={`/img/home-practice-${p.id}.webp`} alt="" fill sizes="(min-width:1024px) 380px, 100vw" className="object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-105" />
-                  </div>
-                </div>
-                <div className="flex min-w-0 flex-col gap-7">
-                  <h2 id={`${p.id}-title`} data-reveal className="h2 text-fg">{p.title}</h2>
-                  <p data-reveal className="text-[17px] leading-7 text-muted">{p.body}</p>
-                  <ul data-reveal className="grid border-t border-line sm:grid-cols-2">
-                    {p.items.map((it) => (
-                      <li key={it} className="border-b border-line py-3.5 text-[15px] text-fg transition-colors hover:text-accent">
-                        <span aria-hidden className="text-accent">‹ </span>{it}
-                      </li>
-                    ))}
-                  </ul>
-                  <div data-reveal className="flex flex-wrap items-center gap-8">
-                    <TextLink href={`/ar/services/${p.id}`}>{`اكتشف ${p.name}`}</TextLink>
-                    <TextLink href="#scope">{p.id === "teams" ? "حدد فريقك" : "حدد مشروعك"}</TextLink>
-                    <TextLink href="#engagements" className="text-body!">نماذج التعاقد</TextLink>
-                  </div>
-                </div>
-              </div>
-            </section>
-          );
-        })}
+        <ServiceBento locale="ar" title="ما نبنيه، عن قرب." note="رسوم توضيحية بمحتوى تجريبي."
+          cards={practices.map((p) => ({ id: p.id, title: p.title, body: p.body, href: `/ar/services/${p.id}` }))}
+          cloudIcons={["AWS", "Microsoft Azure", "Google Cloud", "Kubernetes"].map((x) => <TechIcon key={x} name={x} light />)}
+          cta={{ title: "لديك مشروع؟", body: "أخبرنا بما تحتاجه. يرد عليك شخص من الإدارة خلال يوم عمل واحد.", button: "حدد نطاق مشروعك" }} />
       </div>
 
       {/* Technology */}
-      <section id="technology" aria-labelledby="tech-title" className="section-y mt-16 scroll-mt-24 bg-navy-900">
+      <section id="technology" aria-labelledby="tech-title" className="section-y scroll-mt-24 bg-navy-900">
         <div className="container-x flex flex-col gap-14">
           <div data-reveal className="flex max-w-[760px] flex-col gap-5">
             <h2 id="tech-title" className="h2 text-white">التقنيات التي نبني عليها.</h2>
@@ -288,7 +260,7 @@ export default function ArServicesPage() {
             <ol className="flex flex-col gap-4">
               {["أخبرنا بما تحتاجه", "يرد عليك مختص أول خلال يوم عمل واحد", "احصل على نطاق وجدول زمني وعرض سعر واضح"].map((t) => (
                 <li key={t} data-reveal className="flex items-center gap-4 text-base text-white/90">
-                  <span aria-hidden className="size-1.5 shrink-0 translate-y-[-2px] rounded-full bg-[#43B2E5]" />{t}
+                  <span aria-hidden className="size-1.5 shrink-0 translate-y-[-2px] rounded-full bg-[#0BB58C]" />{t}
                 </li>
               ))}
             </ol>

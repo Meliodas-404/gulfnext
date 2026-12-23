@@ -17,7 +17,7 @@ export function FormGuard({ id = "consent", dark = false }: { id?: string; dark?
       </div>
       <input type="hidden" name="_t" value={t || ""} />
       <label htmlFor={id} className={`flex items-start gap-2.5 text-[13px] leading-5 ${dark ? "text-white/80" : "text-muted"}`}>
-        <input id={id} name="consent" value="yes" type="checkbox" required className="mt-0.5 size-4 shrink-0 accent-[#0F6FA6]" />
+        <input id={id} name="consent" value="yes" type="checkbox" required className="mt-0.5 size-4 shrink-0 accent-[#087A5F]" />
         <span>
           {f.consent}{" "}
           <Link href={L("/legal#privacy", locale)} className={`underline underline-offset-2 ${dark ? "text-white" : "text-accent"}`}>{f.notice}</Link> {f.consentTail}

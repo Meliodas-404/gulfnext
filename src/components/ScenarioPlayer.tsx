@@ -24,8 +24,8 @@ type Props = {
   devices?: { id: Device; label: string }[];
   defaultDevice?: Device;
   labels: { tabs: string; devices: string; replay: string; note: string; assistant: string };
-  /** When set, the device screen shows this (e.g. Joya talking) and the place photo sits behind the device. */
-  screen?: { video: string; poster: string; label: string };
+  /** When set, the device screen shows this cutout (e.g. Joya in the uniform for that place) and the place photo sits behind the device. */
+  screen?: { cutouts: Record<string, string>; fallback: string; label: string };
 };
 
 const deviceIcon: Record<Device, LucideIcon> = { kiosk: Monitor, tabletop: Tablet, mobile: Smartphone };
@@ -62,7 +62,7 @@ export function ScenarioPlayer({ id, title, intro, scenarios, devices, defaultDe
                 const on = d.id === device;
                 return (
                   <button key={d.id} role="radio" aria-checked={on} onClick={() => setDevice(d.id)}
-                    className={clsx("flex items-center gap-2 rounded-full px-4 py-2 text-sm transition-colors", on ? "bg-[#43B2E5] font-semibold text-[var(--navy-900)]" : "text-white/80 hover:bg-white/10")}>
+                    className={clsx("flex items-center gap-2 rounded-full px-4 py-2 text-sm transition-colors", on ? "bg-[#0BB58C] font-semibold text-[var(--navy-900)]" : "text-white/80 hover:bg-white/10")}>
                     <Icon aria-hidden className="size-4" strokeWidth={1.8} />{d.label}
                   </button>
                 );
@@ -77,8 +77,8 @@ export function ScenarioPlayer({ id, title, intro, scenarios, devices, defaultDe
               return (
                 <button key={u.id} role="tab" id={`${id}-tab-${i}`} aria-selected={on} aria-controls={`${id}-panel`} onClick={() => setActive(i)}
                   className={clsx("flex items-center gap-4 border-s-2 border-b border-b-white/10 px-4 py-4 text-start transition-colors duration-300",
-                    on ? "border-s-[#43B2E5] bg-[#43B2E5]/10" : "border-s-transparent hover:bg-white/[0.04]")}>
-                  <Icon aria-hidden strokeWidth={1.7} className={clsx("size-[22px] shrink-0", on ? "text-[#43B2E5]" : "text-[#7d8ba0]")} />
+                    on ? "border-s-[#0BB58C] bg-[#0BB58C]/10" : "border-s-transparent hover:bg-white/[0.04]")}>
+                  <Icon aria-hidden strokeWidth={1.7} className={clsx("size-[22px] shrink-0", on ? "text-[#0BB58C]" : "text-[#7d8ba0]")} />
                   <span className="flex flex-1 flex-col gap-1">
                     <span className={clsx("text-[17px] leading-[22px] font-semibold", on ? "text-white" : "text-[#cbd5e1]")}>{u.title}</span>
                     <span className={clsx("text-sm leading-[18px]", on ? "text-[#a9b6c8]" : "text-[#7d8ba0]")}>{u.desc}</span>
@@ -94,19 +94,23 @@ export function ScenarioPlayer({ id, title, intro, scenarios, devices, defaultDe
           {screen && (
             <div aria-hidden className="absolute inset-0 -z-0 overflow-hidden rounded-[18px]">
               <Image key={s.img} src={s.img} alt="" fill sizes="(min-width:1024px) 50vw, 100vw" className="scenario-img scale-110 object-cover blur-[2px]" />
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(11,31,58,0.35)_0%,rgba(11,31,58,0.85)_75%)]" />
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(12,27,41,0.35)_0%,rgba(12,27,41,0.85)_75%)]" />
             </div>
           )}
-          <div className={clsx("relative border border-white/15 bg-[linear-gradient(180deg,#1a2233_0%,#0b0f18_100%)] shadow-[0_60px_120px_rgba(11,95,184,0.35)] transition-all duration-500", frame)}>
+          <div className={clsx("relative border border-white/15 bg-[linear-gradient(180deg,#17252F_0%,#0A141C_100%)] shadow-[0_60px_120px_rgba(11,181,140,0.35)] transition-all duration-500", frame)}>
             <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${active}`}
               className={clsx("relative h-full w-full overflow-hidden", device === "mobile" ? "rounded-[28px]" : "rounded-[8px]")}>
               {screen ? (
-                <video src={screen.video} poster={screen.poster} autoPlay muted loop playsInline aria-label={screen.label}
-                  className="absolute inset-0 size-full object-cover object-[50%_18%]" />
+                <>
+                  <Image src="/img/joya-gcc-lobby.webp" alt="" fill sizes="560px" className="object-cover" />
+                  <span className={clsx("joya-sway absolute inset-x-0", device === "tabletop" ? "top-[3%] h-[150%]" : "top-[9%] h-full")}>
+                    <Image key={s.id} src={screen.cutouts[s.id] ?? screen.fallback} alt={screen.label} fill sizes="560px" className="scenario-img object-contain object-top" />
+                  </span>
+                </>
               ) : (
                 <Image key={s.img} src={s.img} alt={s.alt} fill sizes="(min-width: 1024px) 560px, 90vw" className="scenario-img object-cover" />
               )}
-              <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,26,58,0.55)_0%,rgba(6,26,58,0.2)_35%,rgba(5,7,13,0.85)_100%)]" />
+              <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,24,36,0.55)_0%,rgba(8,24,36,0.2)_35%,rgba(5,7,13,0.85)_100%)]" />
               <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4">
                 <span className="rounded-full bg-navy-900/60 px-3 py-1 text-[11px] tracking-[0.08em] text-white backdrop-blur">{s.place}</span>
                 <button onClick={() => setRun((r) => r + 1)} aria-label={labels.replay}
@@ -118,10 +122,10 @@ export function ScenarioPlayer({ id, title, intro, scenarios, devices, defaultDe
                 {s.messages.map((m, i) => (
                   <li key={i} style={{ ["--d" as string]: `${i * 0.9}s` }}
                     className={clsx("scenario-msg max-w-[88%] rounded-2xl px-3.5 py-2.5 text-[13px] leading-[18px]",
-                      m.from === "user" && "self-end rounded-ee-sm bg-[#43B2E5] text-[var(--navy-900)]",
+                      m.from === "user" && "self-end rounded-ee-sm bg-[#0BB58C] text-[var(--navy-900)]",
                       m.from === "ai" && "self-start rounded-es-sm border border-white/15 bg-navy-900/85 text-white backdrop-blur",
                       m.from === "event" && "self-center rounded-full bg-white/90 px-3 py-1.5 text-[12px] font-medium text-[var(--navy-900)]")}>
-                    {m.from === "ai" && <span className="mb-0.5 block text-[10px] tracking-[0.1em] text-[#43B2E5]">{labels.assistant}</span>}
+                    {m.from === "ai" && <span className="mb-0.5 block text-[10px] tracking-[0.1em] text-[#0BB58C]">{labels.assistant}</span>}
                     {m.text}
                     {m.sub && <span className="mt-1 block text-[11px] opacity-70">{m.sub}</span>}
                   </li>
@@ -131,8 +135,8 @@ export function ScenarioPlayer({ id, title, intro, scenarios, devices, defaultDe
           </div>
           {device === "kiosk" && devices && (
             <>
-              <div aria-hidden className="h-[90px] w-[80px] border-x border-white/15 bg-[linear-gradient(180deg,#141b29_0%,#0b0f18_100%)]" />
-              <div aria-hidden className="h-3 w-[220px] rounded-sm border border-white/15 bg-[#141b29]" />
+              <div aria-hidden className="h-[90px] w-[80px] border-x border-white/15 bg-[linear-gradient(180deg,#13212C_0%,#0A141C_100%)]" />
+              <div aria-hidden className="h-3 w-[220px] rounded-sm border border-white/15 bg-[#13212C]" />
             </>
           )}
         </div>

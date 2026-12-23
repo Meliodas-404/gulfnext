@@ -5,7 +5,7 @@ import { IndustryBands } from "@/components/IndustryBands";
 import { IndustryFeatures } from "@/components/IndustryFeatures";
 import { piCopy, joyaIndustries } from "@/content/productIndustries";
 import { ScenarioPlayer } from "@/components/ScenarioPlayer";
-import { joyaCopy, joyaScenarios, playerLabels, joyaDevices } from "@/content/scenarios";
+import { joyaCopy, joyaScenarios, joyaUniforms, playerLabels, joyaDevices } from "@/content/scenarios";
 import Image from "next/image";
 import Link from "next/link";
 import { Languages, Globe, Mic, Eye, ListOrdered, ShoppingBag, BookOpen, RefreshCw, Settings, type LucideIcon } from "lucide-react";
@@ -43,9 +43,9 @@ const features: { icon: LucideIcon; title: string; desc: string; hl?: boolean }[
 const says = ["مرحباً! Hello! أساعدك بالعربية أو الإنجليزية، كما تفضل.", "رحلات اليوم إلى الرياض في موعدها. هل أعرض لك لوحة المغادرة؟", "يسعدني ذلك. تحدث بشكل طبيعي وسأجيبك بصوت مسموع.", "صباح الخير! لاحظت قدومك. كيف أقدر أساعدك اليوم؟", "رقمك A 027 للشباك 3. الانتظار نحو 6 دقائق.", "للسفر، تشمل بطاقتنا البلاتينية دخول الصالات. هل تريد التفاصيل؟", "ساعات العمل من 9 صباحاً حتى 6 مساءً، من الأحد إلى الخميس.", "سؤال جيد. حفظت هذه الإجابة للزائر التالي.", "أتحدث بهذا الصوت، وأرتدي زيكم، وأتبع هوية علامتكم."];
 
 const deploy = [
-  { n: "01", img: "/img/joya-deploy-kiosk-j.webp", title: "كشك أرضي", desc: "كاميرا وميكروفون وشاشة لمس وطابعة أرقام", alt: "جويا على كشك أرضي" },
-  { n: "02", img: "/img/joya-deploy-screen-j.webp", title: "شاشة الاستقبال", desc: "تعمل مع الشاشات الموجودة لديك", alt: "جويا على شاشة الاستقبال" },
-  { n: "03", img: "/img/joya-deploy-phone-j.webp", title: "الموقع الإلكتروني وواتساب", desc: "جويا نفسها، على موقعك الإلكتروني وواتساب", alt: "جويا على الموقع الإلكتروني وواتساب" },
+  { n: "01", img: "/img/joya-deploy-kiosk-j-gn.webp", title: "كشك أرضي", desc: "كاميرا وميكروفون وشاشة لمس وطابعة أرقام", alt: "جويا على كشك أرضي" },
+  { n: "02", img: "/img/joya-deploy-screen-j-gn.webp", title: "شاشة الاستقبال", desc: "تعمل مع الشاشات الموجودة لديك", alt: "جويا على شاشة الاستقبال" },
+  { n: "03", img: "/img/joya-deploy-phone-j-gn.webp", title: "الموقع الإلكتروني وواتساب", desc: "جويا نفسها، على موقعك الإلكتروني وواتساب", alt: "جويا على الموقع الإلكتروني وواتساب" },
 ];
 
 const faqs = [
@@ -69,7 +69,7 @@ const jsonLd = [
     "@context": "https://schema.org", "@type": "SoftwareApplication", name: "جويا", alternateName: "Joya",
     applicationCategory: "BusinessApplication", operatingSystem: "Kiosk, Web",
     description: "موظفة استقبال بالذكاء الاصطناعي وإنسان رقمي يتحدث العربية والإنجليزية لمكاتب الاستقبال في دول الخليج.",
-    url: arUrl, image: `${site.url}/img/joya-avatar.webp`, inLanguage: "ar",
+    url: arUrl, image: `${site.url}/img/joya-device-icon.webp`, inLanguage: "ar",
     publisher: { "@type": "Organization", name: site.name, url: site.url },
   },
   {
@@ -93,12 +93,12 @@ export default function JoyaPageAr() {
       <JoyaHero />
 
       {/* Features */}
-      <FeatureCycler id="joya-features" title="مصممة لاستقبال أذكى." lead="تفهم جويا ما يحتاجه كل زائر، وتتحدث معه بشكل طبيعي، وتوصله إلى الإجابة الصحيحة." img="/img/joya-kiosk-bd.webp" tag="جويا في مكتب الاستقبال" items={features.map((f, i) => ({ title: f.title, desc: f.desc, say: says[i] }))} />
-      <JoyaLive c={{"pill": "مباشر الآن", "title": "شاهد جويا مباشرة.", "lead": "تعمل جويا بالفعل في مكتب استقبال حقيقي. احجز عرضاً وسيعرضها فريقنا عليك على كشك أو على شاشتك، وهي تجيب عن منتجاتك وخدماتك ومكاتبك.", "steps": [["احجز عرضاً", "اترك بياناتك في صفحة التواصل."], ["نتصل بك", "يتصل بك فريقنا خلال يوم عمل واحد لتحديد موعد."], ["تحدث معها", "شاهد جويا تجيب عن أسئلة حول عملك."]], "cta": "احجز عرضاً", "href": "/ar/contact", "capAr": "أهلاً بك! كيف أقدر أساعدك اليوم؟", "capEn": "Welcome! How can I help you today?", "label": "جويا تتحدث مع زائر"}} />
-      <FlowSteps id="joya-how" title="من التحية إلى الإجابة الصحيحة." lead="كل زيارة تتبع المسار السهل نفسه، من لحظة الدخول حتى آخر سؤال." steps={[{"t": "يقترب الزائر", "d": "تلاحظ الكاميرا الاختيارية اقتراب شخص ما.", "img": "/img/joya-hero-airport.webp", "alt": "مسافرون يصلون إلى صالة مطار خليجي حيث تنتظر جويا"}, {"t": "ترحيب دافئ", "d": "تلقي جويا التحية وتسأل كيف تساعد.", "img": "/img/joya-mall-kiosk.webp", "alt": "زوجان إماراتيان تستقبلهما جويا عند كشك في مركز تسوق"}, {"t": "طرح سؤال", "d": "يتحدث الزائر بالعربية أو الإنجليزية، أو يلمس الشاشة.", "img": "/img/pi-joya-gov-guidance.webp", "alt": "زائر يسأل جويا في مركز خدمة"}, {"t": "جويا تفهم", "d": "تحدد ما يحتاجه وتجده.", "img": "/img/pi-joya-bank-queue.webp", "alt": "زائرة تتحدث مع جويا عند كشك بنك"}, {"t": "إجابة واضحة", "d": "من معرفتك، مع رقم انتظار أو اتجاهات عند الحاجة.", "img": "/img/pi-joya-gov-tokens.webp", "alt": "زائر يأخذ رقم انتظار من جويا"}]} />
+      <FeatureCycler id="joya-features" title="مصممة لاستقبال أذكى." lead="تفهم جويا ما يحتاجه كل زائر، وتتحدث معه بشكل طبيعي، وتوصله إلى الإجابة الصحيحة." img="/img/joya-kiosk-bd-gn.webp" tag="جويا في مكتب الاستقبال" items={features.map((f, i) => ({ title: f.title, desc: f.desc, say: says[i] }))} />
+      <JoyaLive c={{"title": "شاهد جويا مباشرة.", "lead": "تعمل جويا بالفعل في مكتب استقبال حقيقي. احجز عرضاً وسيعرضها فريقنا عليك على كشك أو على شاشتك، وهي تجيب عن منتجاتك وخدماتك ومكاتبك.", "steps": [["احجز عرضاً", "اترك بياناتك في صفحة التواصل."], ["نتصل بك", "يتصل بك فريقنا خلال يوم عمل واحد لتحديد موعد."], ["تحدث معها", "شاهد جويا تجيب عن أسئلة حول عملك."]], "cta": "احجز عرضاً", "href": "/ar/contact", "capAr": "أهلاً بك! كيف أقدر أساعدك اليوم؟", "capEn": "Welcome! How can I help you today?", "label": "جويا تتحدث مع زائر"}} />
+      <FlowSteps id="joya-how" title="من التحية إلى الإجابة الصحيحة." lead="كل زيارة تتبع المسار السهل نفسه، من لحظة الدخول حتى آخر سؤال." steps={[{"t": "يقترب الزائر", "d": "تلاحظ الكاميرا الاختيارية اقتراب شخص ما.", "img": "/img/joya-hero-airport.webp", "alt": "مسافرون يصلون إلى صالة مطار خليجي حيث تنتظر جويا"}, {"t": "ترحيب دافئ", "d": "تلقي جويا التحية وتسأل كيف تساعد.", "img": "/img/joya-mall-kiosk-gn.webp", "alt": "زوجان إماراتيان تستقبلهما جويا عند كشك في مركز تسوق"}, {"t": "طرح سؤال", "d": "يتحدث الزائر بالعربية أو الإنجليزية، أو يلمس الشاشة.", "img": "/img/pi-joya-gov-guidance-gn.webp", "alt": "زائر يسأل جويا في مركز خدمة"}, {"t": "جويا تفهم", "d": "تحدد ما يحتاجه وتجده.", "img": "/img/pi-joya-bank-queue-gn.webp", "alt": "زائرة تتحدث مع جويا عند كشك بنك"}, {"t": "إجابة واضحة", "d": "من معرفتك، مع رقم انتظار أو اتجاهات عند الحاجة.", "img": "/img/pi-joya-gov-tokens-gn.webp", "alt": "زائر يأخذ رقم انتظار من جويا"}]} />
 
-      <ScenarioPlayer id="joya-scenarios" title={joyaCopy.ar.title} intro={joyaCopy.ar.intro} scenarios={joyaScenarios.ar} devices={joyaDevices.ar} labels={playerLabels.ar} screen={{ video: "/video/joya-talk-916.mp4", poster: "/img/joya-portrait-bd.webp", label: "جويا على الشاشة تتحدث مع الزائر" }} />
-      <IndustryBands id="joya-band" rtl title="أين تعمل جويا." more="اعرف المزيد" items={joyaIndustries.ar.map((x) => ({ id: x.id, name: x.label, desc: x.lead, href: `#joya-industries-${x.id}`, img: `/img/band-joya-${x.id}.webp` }))} />
+      <ScenarioPlayer id="joya-scenarios" title={joyaCopy.ar.title} intro={joyaCopy.ar.intro} scenarios={joyaScenarios.ar} devices={joyaDevices.ar} labels={playerLabels.ar} screen={{ cutouts: joyaUniforms, fallback: "/img/joya-gcc-hotel.webp", label: "جويا على الشاشة تتحدث مع الزائر" }} />
+      <IndustryBands id="joya-band" rtl title="أين تعمل جويا." more="اعرف المزيد" items={joyaIndustries.ar.map((x) => ({ id: x.id, name: x.label, desc: x.lead, href: `#joya-industries-${x.id}`, img: `/img/band-joya-${x.id}-gn.webp` }))} />
       <IndustryFeatures id="joya-industries" title={piCopy.joya.ar.title} intro={piCopy.joya.ar.intro} tabsLabel={piCopy.joya.ar.tabs} industries={joyaIndustries.ar} tall />
 
       {/* Conversation */}
@@ -108,7 +108,7 @@ export default function JoyaPageAr() {
             <Eyebrow>العربية والإنجليزية، بكل سلاسة</Eyebrow>
             <h2 id="joya-conv" className="h2 text-fg">العربية. الإنجليزية. كلتاهما.</h2>
             <p className="max-w-[520px] text-[17px] leading-7 text-muted">تتابع جويا زوارك بأي من اللغتين.</p>
-            <div className="group relative mt-2 aspect-[4/3] w-full max-w-[560px] overflow-hidden rounded-[14px]"><Image src="/img/joya-mall-kiosk.webp" alt="زوجان إماراتيان يتحدثان مع جويا على كشك في مركز تسوق في دبي" fill sizes="(min-width:1024px) 560px, 100vw" className="object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-105" /></div>
+            <div className="group relative mt-2 aspect-[4/3] w-full max-w-[560px] overflow-hidden rounded-[14px]"><Image src="/img/joya-mall-kiosk-gn.webp" alt="زوجان إماراتيان يتحدثان مع جويا على كشك في مركز تسوق في دبي" fill sizes="(min-width:1024px) 560px, 100vw" className="object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-105" /></div>
           </div>
           <ConversationChat />
         </div>
@@ -172,16 +172,16 @@ export default function JoyaPageAr() {
       </section>
 
       {/* Demo form CTA (brand gradient, white text in both themes) */}
-      <section aria-labelledby="joya-cta" className="bg-[linear-gradient(160deg,#0F6FA6_0%,var(--navy-900)_70%)] pt-24 pb-16 lg:pt-40">
+      <section aria-labelledby="joya-cta" className="bg-[linear-gradient(160deg,#087A5F_0%,var(--navy-900)_70%)] pt-24 pb-16 lg:pt-40">
         <div className="container-x flex flex-col gap-12 lg:flex-row lg:gap-20">
           <div data-reveal className="flex flex-1 flex-col gap-7">
-            <span className="font-mono text-xs tracking-[0.16em] text-[#F1EBDD]">[ شاهد جويا مباشرة ]</span>
+            <span className="font-mono text-xs tracking-[0.16em] text-[#E3EBEE]">[ شاهد جويا مباشرة ]</span>
             <h2 id="joya-cta" className="h2 text-white">تحدث إليها بنفسك.</h2>
             <ol className="flex flex-col gap-4">
               {["اترك بياناتك", "نتصل بك خلال يوم عمل واحد", "اسألها أي شيء، بصوتك أو بلمسة"].map((s, i) => (
                 <li key={s} className="flex items-center gap-3.5">
-                  <span className="font-mono text-[13px] text-[#43B2E5]">0{i + 1}</span>
-                  <span className="text-base text-[#F1EBDD]">{s}</span>
+                  <span className="font-mono text-[13px] text-[#0BB58C]">0{i + 1}</span>
+                  <span className="text-base text-[#E3EBEE]">{s}</span>
                 </li>
               ))}
             </ol>

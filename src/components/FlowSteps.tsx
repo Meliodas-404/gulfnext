@@ -71,7 +71,7 @@ export function FlowSteps({ id, title, lead, steps }: { id: string; title: strin
                 ))}
               </ol>
             </div>
-            <div className="relative aspect-[4/3.4] w-full overflow-hidden rounded-[18px] bg-navy-900 shadow-[0_40px_100px_rgba(11,31,58,0.25)]">
+            <div className="relative aspect-[4/3.4] w-full overflow-hidden rounded-[18px] bg-navy-900 shadow-[0_40px_100px_rgba(12,27,41,0.25)]">
               {steps.map((s, k) => s.img && (
                 <div key={s.img} className={clsx("absolute inset-0 transition-[clip-path] duration-[1s] ease-[cubic-bezier(.76,0,.24,1)]",
                   k <= i ? "[clip-path:inset(0_0_0_0)]" : "[clip-path:inset(100%_0_0_0)]")} style={{ zIndex: k }}>
@@ -79,7 +79,7 @@ export function FlowSteps({ id, title, lead, steps }: { id: string; title: strin
                     className={clsx("object-cover transition-transform duration-[1.6s] ease-[cubic-bezier(.16,1,.3,1)]", k === i ? "scale-100" : "scale-110")} />
                 </div>
               ))}
-              <div aria-hidden className="absolute inset-x-0 bottom-0 z-20 h-1/3 bg-[linear-gradient(0deg,rgba(7,14,26,0.8),transparent)]" />
+              <div aria-hidden className="absolute inset-x-0 bottom-0 z-20 h-1/3 bg-[linear-gradient(0deg,rgba(8,19,29,0.8),transparent)]" />
               <div className="absolute inset-x-6 bottom-6 z-30 flex items-end justify-between gap-4">
                 <span key={i} className="animate-[why-row_.6s_cubic-bezier(.16,1,.3,1)_both] font-display text-[22px] font-semibold text-white">{steps[i].t}</span>
                 <span className="font-mono text-sm text-white/70 tabular-nums">{n(i)} / {n(steps.length - 1)}</span>

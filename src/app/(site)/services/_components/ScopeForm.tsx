@@ -38,7 +38,7 @@ const t = {
 };
 
 const field =
-  "h-12 w-full rounded-sm border border-white/15 bg-white/5 px-4 font-sans text-[15px] text-white placeholder:text-white/60 outline-none transition-colors focus:border-[#43B2E5] aria-[invalid=true]:border-[#f87171]";
+  "h-12 w-full rounded-sm border border-white/15 bg-white/5 px-4 font-sans text-[15px] text-white placeholder:text-white/60 outline-none transition-colors focus:border-[#0BB58C] aria-[invalid=true]:border-[#f87171]";
 
 export function ScopeForm() {
   const router = useRouter();

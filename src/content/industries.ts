@@ -43,10 +43,10 @@ export const profiles: Record<SectorId, Profile> = {
       { t: "Branch and contact centre", d: "Joya at branches and on chat to answer routine questions and route customers." },
       { t: "Security and compliance", d: "Assessments, monitoring and evidence packs for regulator and audit reviews." },
     ],
-    scene: { src: "/img/sector-banking.webp", alt: "An Emirati customer using a digital banking kiosk in a Dubai bank branch" },
+    scene: { src: "/img/sector-banking-gn.webp", alt: "An Emirati customer using a digital banking kiosk in a Dubai bank branch" },
     product: { src: "/img/beto-run-dc.webp", alt: "Private AI running on in country servers" },
     fit: [S.ai, S.security, S.cloud, S.beto, S.joya],
-    img: "/img/industries-banking.webp", alt: "Glass bank building above a Gulf city skyline at night",
+    img: "/img/industries-banking-gn.webp", alt: "Glass bank building above a Gulf city skyline at night",
     faqs: [
       { q: "Can banking data stay inside the UAE or KSA?", a: "Yes. We host in UAE or KSA cloud regions or on your own servers, designed around central bank cloud requirements." },
       { q: "Do you integrate with core banking systems?", a: "Yes, through their official APIs and integration layers. We scope each integration with your IT and security teams first." },
@@ -63,7 +63,7 @@ export const profiles: Record<SectorId, Profile> = {
       { t: "Service centres", d: "Joya digital humans that guide visitors and reduce queues." },
     ],
     scene: { src: "/img/sector-government.webp", alt: "A Saudi citizen using a smart government service kiosk in Riyadh" },
-    product: { src: "/img/joya-deploy-kiosk-j.webp", alt: "Joya on a service centre kiosk" },
+    product: { src: "/img/joya-deploy-kiosk-j-gn.webp", alt: "Joya on a service centre kiosk" },
     fit: [S.software, S.ai, S.security, S.joya, S.beto],
     img: "/img/ind-government.webp", alt: "Government building in a Gulf city",
     faqs: [
@@ -101,7 +101,7 @@ export const profiles: Record<SectorId, Profile> = {
       { t: "Security", d: "Assessments and monitoring designed for health data protection." },
     ],
     scene: { src: "/img/sector-healthcare.webp", alt: "An Emirati nurse helping a patient use a self check in screen in Abu Dhabi" },
-    product: { src: "/img/joya-deploy-kiosk-j.webp", alt: "Joya guiding visitors at a reception kiosk" },
+    product: { src: "/img/joya-deploy-kiosk-j-gn.webp", alt: "Joya guiding visitors at a reception kiosk" },
     fit: [S.software, S.ai, S.security, S.cloud, S.joya, S.beto],
     img: "/img/ind-healthcare.webp", alt: "Hospital reception and care setting",
     faqs: [

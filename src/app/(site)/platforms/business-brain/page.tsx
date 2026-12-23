@@ -1,3 +1,4 @@
+import { BrainDesktop } from "@/components/BrainDesktop";
 import { IndustryBands } from "@/components/IndustryBands";
 import { WatchtowerReal } from "@/components/WatchtowerReal";
 import { watchtowerReal } from "@/content/scenarios";
@@ -74,18 +75,18 @@ export default function BusinessBrainPage() {
           </div>
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,7,13,0.75)_0%,rgba(5,7,13,0.85)_60%,var(--navy-900)_100%)]" />
         </div>
-        <div className="container-x relative flex flex-col items-center gap-8 pt-[130px] text-center lg:pt-[150px]">
+        <div className="container-x relative grid items-center gap-14 pt-[130px] pb-16 lg:min-h-svh lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12 lg:pt-[120px] lg:pb-20 xl:gap-16">
+          <div className="flex flex-col items-start gap-7">
           <Image src="/img/bb-orb-256.webp" alt="" width={88} height={88} className="size-[72px] animate-[spin_30s_linear_infinite] lg:size-[88px]" />
-          <span className="font-mono text-xs tracking-[0.16em] text-primary">BUSINESS BRAIN · AI BUSINESS OPERATING SYSTEM</span>
+          <span className="font-mono text-xs tracking-[0.16em] text-[#0BB58C]">BUSINESS BRAIN · AI BUSINESS OPERATING SYSTEM</span>
           <h1 id="bb-hero" className="h1 text-white">Do more.<br />Spend less.</h1>
-          <p className="lead max-w-[620px] text-[#F1EBDD]">The AI business operating system for sales, finance and operations. Arabic and English, priced in AED and SAR.</p>
-          <div className="flex flex-wrap justify-center gap-3">
+          <p className="lead max-w-[620px] text-[#E3EBEE]">The AI business operating system for sales, finance and operations. Arabic and English, priced in AED and SAR.</p>
+          <div className="flex flex-wrap gap-3">
             <Button href="/contact">Book a demo</Button>
             <Button href="/contact?intent=demo" variant="ghost" icon="none">Request pricing</Button>
           </div>
-          <div data-reveal className="relative mt-6 aspect-[380/600] w-[300px] md:w-[380px]">
-            <Image src="/img/bb-shot-home.webp" alt="Business Brain home screen showing sales, cash and stock" fill sizes="380px" className="object-contain object-top drop-shadow-[0_30px_60px_rgba(67,178,229,0.25)]" />
           </div>
+          <BrainDesktop alt="Business Brain command centre on desktop showing sales, cash, stock and agent activity" />
         </div>
       </section>
 
@@ -122,7 +123,7 @@ export default function BusinessBrainPage() {
             </ol>
           </div>
           <div data-reveal className="relative aspect-[400/640] w-full max-w-[400px] shrink-0">
-            <Image src="/img/bb-shot-agents.webp" alt="Agent proposals waiting for approval in Business Brain" fill sizes="400px" className="object-contain object-top drop-shadow-[0_30px_60px_rgba(11,31,58,0.25)]" />
+            <Image src="/img/bb-shot-agents.webp" alt="Agent proposals waiting for approval in Business Brain" fill sizes="400px" className="object-contain object-top drop-shadow-[0_30px_60px_rgba(12,27,41,0.25)]" />
           </div>
         </div>
       </section>
@@ -136,7 +137,7 @@ export default function BusinessBrainPage() {
               <li key={a.title} data-reveal className={clsx("group flex flex-col gap-4 rounded-sm p-7", a.wide ? "bg-primary-strong sm:col-span-2" : "border border-line-strong bg-bg transition-colors hover:border-primary")}>
                 <Image src={`/img/${a.img}.webp`} alt="" width={56} height={56} className="size-14 rounded-sm transition-transform duration-300 group-hover:scale-105" />
                 <h3 className={clsx("font-display text-xl leading-6 font-bold", a.wide ? "text-white" : "text-fg")}>{a.title}</h3>
-                <p className={clsx("text-sm leading-[22px]", a.wide ? "text-[#F1EBDD]" : "text-muted")}>{a.desc}</p>
+                <p className={clsx("text-sm leading-[22px]", a.wide ? "text-[#E3EBEE]" : "text-muted")}>{a.desc}</p>
               </li>
             ))}
           </ul>
@@ -182,11 +183,11 @@ export default function BusinessBrainPage() {
             </div>
             <IndustryModes />
           </div>
-          <div data-reveal className="flex flex-col justify-between gap-12 rounded-sm bg-[linear-gradient(160deg,#0F6FA6_0%,var(--navy-900)_100%)] p-6 md:p-14 lg:flex-1">
+          <div data-reveal className="flex flex-col justify-between gap-12 rounded-sm bg-[linear-gradient(160deg,#087A5F_0%,var(--navy-900)_100%)] p-6 md:p-14 lg:flex-1">
             <Image src="/img/bb-orb-256.webp" alt="" width={72} height={72} className="size-[72px]" />
             <div className="flex flex-col gap-6">
               <p className="h2 text-white">See your company in one brain.</p>
-              <p className="text-base leading-[26px] text-[#F1EBDD]">30 minutes, using your own data.</p>
+              <p className="text-base leading-[26px] text-[#E3EBEE]">30 minutes, using your own data.</p>
               <div><Button href="/contact" variant="light">Book a demo</Button></div>
             </div>
           </div>

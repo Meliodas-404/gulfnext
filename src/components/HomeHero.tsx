@@ -9,14 +9,14 @@ type T = { tag: string; h1: string; lead: string; cta: string; ctaHref: string; 
  */
 export function HomeHero({ t }: { t: T }) {
   return (
-    <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-[#050d1a] text-white">
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_60%_at_70%_40%,#0d2a4d_0%,#050d1a_70%)]" />
+    <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-[#07121C] text-white">
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_60%_at_70%_40%,#0C3B3A_0%,#07121C_70%)]" />
       <HeroRibbons />
       {/* Dubai skyline as a quiet silhouette along the bottom edge */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/img/home-hero-skyline-960.webp" srcSet="/img/home-hero-skyline-960.webp 960w, /img/home-hero-skyline.webp 2000w" sizes="100vw" alt="" aria-hidden
         className="pointer-events-none absolute inset-x-0 bottom-0 h-[46%] w-full object-cover object-[50%_62%] opacity-[0.22] mix-blend-screen [mask-image:linear-gradient(to_top,#000_10%,transparent_95%)]" />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 h-40 bg-[linear-gradient(to_top,#050d1a,transparent)]" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 h-40 bg-[linear-gradient(to_top,#07121C,transparent)]" />
 
       <div className="container-x relative flex min-h-[100svh] flex-col justify-end gap-10 pt-[120px] pb-10 md:pt-[140px] md:pb-12">
 
