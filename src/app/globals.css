@@ -493,3 +493,7 @@ main { overflow-x: clip; }
 
 /* Stands in for Outfit while it loads, at the same size. Latin letters only, so Arabic goes to Plex Arabic. */
 @font-face { font-family: "Outfit Latin Fallback"; src: local("Arial"); unicode-range: U+0000-024F, U+2000-206F, U+20A0-20CF, U+2122; ascent-override: 100.18%; descent-override: 26.05%; line-gap-override: 0.00%; size-adjust: 99.82%; }
+
+/* The glow over the GCC on the globe breathes slowly */
+@media (prefers-reduced-motion: no-preference) { .gcc-pulse { animation: gcc-pulse 3.2s ease-in-out infinite alternate; } }
+@keyframes gcc-pulse { from { opacity: .78; } to { opacity: 1; } }

@@ -123,7 +123,7 @@ export function JoyaHero() {
       <div className="container-x relative grid items-center gap-10 pt-[92px] pb-14 lg:min-h-svh lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16 lg:pt-[96px] lg:pb-6">
         <div className="flex flex-col gap-5 max-lg:order-2">
           <div className="flex items-center gap-3">
-            <Image src="/img/joya-device-icon.webp" alt="" width={36} height={36} className="size-9 object-contain" />
+            <Image src="/img/joya-avatar.webp" alt="" width={36} height={36} className="size-9 object-contain" />
             <span className="text-xs font-medium tracking-[0.16em] text-[#0BB58C]">{c.tag}</span>
           </div>
           <h1 id="joya-hero" className="flex flex-col gap-3">

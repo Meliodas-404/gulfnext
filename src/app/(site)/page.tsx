@@ -42,7 +42,8 @@ export default function Home() {
         title: "Beyond the horizon.",
         lead: "From Dubai and Riyadh we design, build and run technology for organisations across the GCC, in Arabic and English.",
         cta: ["Talk to us", "/contact"],
-        pins: [{ name: "Dubai", x: 65.6, y: 72.6 }, { name: "Riyadh", x: 23.1, y: 84.2 }],
+        names: { SAU: "Saudi Arabia", ARE: "UAE", OMN: "Oman", QAT: "Qatar", BHR: "Bahrain", KWT: "Kuwait" },
+        cities: { riyadh: "Riyadh", dubai: "Dubai" },
       }} />
       <WhyGulfNext />
       <Faq />

@@ -44,11 +44,11 @@ export default function HomeAr() {
       <Platforms />
       <Industries />
       <GulfHorizon t={{
-        rtl: true,
         title: "ما بعد الأفق.",
         lead: "من دبي والرياض نصمم التقنية ونبنيها ونشغّلها للمؤسسات في أنحاء الخليج، بالعربية والإنجليزية.",
         cta: ["تحدث إلينا", "/ar/contact"],
-        pins: [{ name: "دبي", x: 65.6, y: 72.6 }, { name: "الرياض", x: 23.1, y: 84.2 }],
+        names: { SAU: "السعودية", ARE: "الإمارات", OMN: "عُمان", QAT: "قطر", BHR: "البحرين", KWT: "الكويت" },
+        cities: { riyadh: "الرياض", dubai: "دبي" },
       }} />
       <WhyGulfNext />
       <Faq />

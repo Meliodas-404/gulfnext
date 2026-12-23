@@ -62,7 +62,7 @@ export const companyLinks = [
 ] as const;
 
 export const platforms = [
-  { name: "Joya", desc: "AI receptionist and digital human for every front desk", href: "/platforms/joya", logo: "/img/joya-device-icon.webp" },
+  { name: "Joya", desc: "AI receptionist and digital human for every front desk", href: "/platforms/joya", logo: "/img/joya-avatar.webp" },
   { name: "Business Brain", desc: "AI business operating system for sales, finance and operations", href: "/platforms/business-brain", logo: "/img/logo-bb.webp" },
   { name: "Beto", desc: "Private AI cloud, hosted in the Gulf or on your own servers", href: "/platforms/beto", logo: "/img/logo-beto.webp" },
 ];

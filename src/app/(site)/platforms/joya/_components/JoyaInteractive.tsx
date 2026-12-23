@@ -41,7 +41,7 @@ export function ConversationChat() {
     >
       <div className="flex justify-between border-b border-line pb-3.5">
         <div className="flex items-center gap-2.5">
-          <Image src="/img/joya-device-icon.webp" alt="" width={28} height={28} className="size-7 object-contain" />
+          <Image src="/img/joya-avatar.webp" alt="" width={28} height={28} className="size-7 object-contain" />
           <span className="font-display text-[15px] font-bold text-fg">{ar ? "جويا" : "Joya"}</span>
         </div>
         <span className="flex items-center gap-1.5 text-[13px] text-success">
